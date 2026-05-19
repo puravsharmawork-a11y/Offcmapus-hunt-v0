@@ -1097,6 +1097,7 @@ export default function RecruiterOnboarding() {
                     rows={4}
                     hint="This is what makes a good student choose you over the next card."
                   />
+                  )}
 
             {/* ═══════════════════ STEP 3 — Hiring signal ══════════════════ */}
             {currentStep === 3 && (
