@@ -240,30 +240,42 @@ export function ProfileCard({ title, canEdit, children, onSave, saving }) {
 
 export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
   const [form, setForm] = useState({
-    name: startup.name || '',
-    tagline: startup.tagline || '',
-    one_line_pitch: startup.one_line_pitch || '',
-    about: startup.about || '',
-    why_join: startup.why_join || '',
-    website: startup.website || '',
-    industry: startup.industry || '',
-    stage: startup.stage || '',
-    team_size: startup.team_size || '',
-    founded_year: startup.founded_year || '',
-    hq_location: startup.hq_location || '',
-    logo_url: startup.logo_url || '',
-    banner_url: startup.banner_url || '',
-    twitter_url: startup.twitter_url || '',
-    linkedin_url: startup.linkedin_url || '',
+    // ── Brand / identity ──────────────────────────────────────────────────
+    name:             startup.name             || '',
+    tagline:          startup.tagline          || '',
+    one_line_pitch:   startup.one_line_pitch   || '',
+    about:            startup.about            || '',
+    why_join:         startup.why_join         || '',
+    // ── Links ─────────────────────────────────────────────────────────────
+    website:          startup.website          || '',
+    // NOTE: onboarding saves twitter as twitter_handle (no URL), profile
+    // exposes both so either column is populated correctly.
+    twitter_handle:   startup.twitter_handle   || '',
+    twitter_url:      startup.twitter_url      || '',
+    linkedin_url:     startup.linkedin_url     || '',
+    instagram_handle: startup.instagram_handle || '',
     product_hunt_url: startup.product_hunt_url || '',
-    accelerator: startup.accelerator || '',
-    tech_stack: toArray(startup.tech_stack),
-    culture_tags: toArray(startup.culture_tags),
-    traction_users: startup.traction_users || '',
-    revenue_stage: startup.revenue_stage || '',
-    backed_by: startup.backed_by || '',
-    press_mentions: startup.press_mentions || '',
-    founders: normalizeFounders(startup.founders),
+    // ── Basic info ────────────────────────────────────────────────────────
+    industry:         startup.industry         || '',
+    stage:            startup.stage            || '',
+    team_size:        startup.team_size        || '',
+    founded_year:     startup.founded_year     || '',
+    hq_location:      startup.hq_location      || '',
+    // ── Media ─────────────────────────────────────────────────────────────
+    logo_url:         startup.logo_url         || '',
+    banner_url:       startup.banner_url       || '',
+    // ── Extras ────────────────────────────────────────────────────────────
+    accelerator:      startup.accelerator      || '',
+    tech_stack:       toArray(startup.tech_stack),
+    culture_tags:     toArray(startup.culture_tags),
+    traction_users:   startup.traction_users   || '',
+    revenue_stage:    startup.revenue_stage    || '',
+    backed_by:        startup.backed_by        || '',
+    press_mentions:   startup.press_mentions   || '',
+    founders:         normalizeFounders(startup.founders),
+    // ── Hiring signal (set during onboarding, editable here) ─────────────
+    intern_success:   startup.intern_success   || '',
+    hiring_note:      startup.hiring_note      || '',
   });
   const [saving, setSaving] = useState(false);
   const [logoPreview, setLogoPreview] = useState(startup.logo_url || null);
@@ -300,6 +312,11 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
     }
   };
 
+  // Derive display value for Twitter — show whichever field is populated
+  const twitterDisplay = form.twitter_handle
+    ? `@${form.twitter_handle}`
+    : form.twitter_url || null;
+
   return (
     <div style={{ maxWidth: 860, display: 'flex', flexDirection: 'column', gap: 14 }}>
       {!canEdit && (
@@ -309,16 +326,21 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
         </div>
       )}
 
+      {/* ── Brand ──────────────────────────────────────────────────────────── */}
       <ProfileCard title="Brand" canEdit={canEdit} onSave={saveAll} saving={saving}>
         {(editing) => (
           <div>
             <div style={{ position: 'relative', height: 132, borderRadius: 10, overflow: 'hidden', background: bannerPreview ? 'transparent' : 'linear-gradient(135deg, var(--bg-subtle), var(--border))' }}>
-              {bannerPreview ? <img src={bannerPreview} alt="Startup banner" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ fontSize: 11, color: 'var(--text-dim)', fontStyle: 'italic' }}>No banner uploaded</p></div>}
+              {bannerPreview
+                ? <img src={bannerPreview} alt="Startup banner" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p style={{ fontSize: 11, color: 'var(--text-dim)', fontStyle: 'italic' }}>No banner uploaded</p></div>}
               {editing && <label style={{ position: 'absolute', top: 8, right: 8, display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.6)', color: '#fff', fontSize: 10, cursor: 'pointer' }}><Camera size={11} /> Banner<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageChange('banner_url', setBannerPreview)} /></label>}
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 14, marginTop: -28, paddingLeft: 16, marginBottom: 16 }}>
               <div style={{ position: 'relative', flexShrink: 0 }}>
-                {logoPreview ? <img src={logoPreview} alt="Startup logo" style={{ width: 58, height: 58, borderRadius: 10, objectFit: 'cover', border: '3px solid var(--bg-card)' }} /> : <div style={{ width: 58, height: 58, borderRadius: 10, background: 'var(--bg-subtle)', border: '3px solid var(--bg-card)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 700, color: 'var(--text-mid)' }}>{(form.name || '?').slice(0, 2).toUpperCase()}</div>}
+                {logoPreview
+                  ? <img src={logoPreview} alt="Startup logo" style={{ width: 58, height: 58, borderRadius: 10, objectFit: 'cover', border: '3px solid var(--bg-card)' }} />
+                  : <div style={{ width: 58, height: 58, borderRadius: 10, background: 'var(--bg-subtle)', border: '3px solid var(--bg-card)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 700, color: 'var(--text-mid)' }}>{(form.name || '?').slice(0, 2).toUpperCase()}</div>}
                 {editing && <label style={{ position: 'absolute', bottom: -4, right: -4, width: 23, height: 23, borderRadius: '50%', background: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: '2px solid var(--bg-card)' }}><Camera size={10} style={{ color: 'var(--bg)' }} /><input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageChange('logo_url', setLogoPreview)} /></label>}
               </div>
               {!editing && (
@@ -334,16 +356,43 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
                 <div><Label required>Company name</Label><FocusInput value={form.name} onChange={e => set('name')(e.target.value)} placeholder="HUNT Labs" /></div>
                 <div><Label>Tagline</Label><FocusInput value={form.tagline} onChange={e => set('tagline')(e.target.value)} placeholder="Skill-first internships for India" /></div>
                 <div style={{ gridColumn: '1 / -1' }}><Label>One-line pitch</Label><FocusInput value={form.one_line_pitch} onChange={e => set('one_line_pitch')(e.target.value)} placeholder="We build AI tools for D2C brands" /></div>
-                <div><Label>Twitter/X</Label><FocusInput value={form.twitter_url} onChange={e => set('twitter_url')(e.target.value)} placeholder="https://x.com/..." /></div>
-                <div><Label>LinkedIn company page</Label><FocusInput value={form.linkedin_url} onChange={e => set('linkedin_url')(e.target.value)} placeholder="https://linkedin.com/company/..." /></div>
+                <div>
+                  <Label>Twitter / X handle</Label>
+                  <FocusInput
+                    value={form.twitter_handle}
+                    onChange={e => set('twitter_handle')(e.target.value)}
+                    placeholder="yourstartup (without @)"
+                  />
+                </div>
+                <div>
+                  <Label>Twitter / X URL</Label>
+                  <FocusInput
+                    value={form.twitter_url}
+                    onChange={e => set('twitter_url')(e.target.value)}
+                    placeholder="https://x.com/yourstartup"
+                  />
+                </div>
+                <div>
+                  <Label>LinkedIn company page</Label>
+                  <FocusInput value={form.linkedin_url} onChange={e => set('linkedin_url')(e.target.value)} placeholder="https://linkedin.com/company/..." />
+                </div>
+                <div>
+                  <Label>Instagram handle</Label>
+                  <FocusInput
+                    value={form.instagram_handle}
+                    onChange={e => set('instagram_handle')(e.target.value)}
+                    placeholder="yourstartup (without @)"
+                  />
+                </div>
                 <div><Label>Product Hunt</Label><FocusInput value={form.product_hunt_url} onChange={e => set('product_hunt_url')(e.target.value)} placeholder="https://producthunt.com/..." /></div>
                 <div><Label>YC / accelerator</Label><FocusInput value={form.accelerator} onChange={e => set('accelerator')(e.target.value)} placeholder="YC S24, Antler, Techstars..." /></div>
               </div>
             ) : (
               <div style={grid2}>
                 <ReadField label="Pitch" value={form.one_line_pitch} />
-                <ReadField label="Twitter/X" value={form.twitter_url} link />
+                <ReadField label="Twitter/X" value={twitterDisplay} />
                 <ReadField label="LinkedIn" value={form.linkedin_url} link />
+                <ReadField label="Instagram" value={form.instagram_handle ? `@${form.instagram_handle}` : null} />
                 <ReadField label="Product Hunt" value={form.product_hunt_url} link />
                 <ReadField label="Accelerator" value={form.accelerator} />
               </div>
@@ -352,6 +401,7 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
         )}
       </ProfileCard>
 
+      {/* ── Basic Info ─────────────────────────────────────────────────────── */}
       <ProfileCard title="Basic Info" canEdit={canEdit} onSave={saveAll} saving={saving}>
         {(editing) => editing ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -361,7 +411,7 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
               <div><Label>Industry</Label><FocusInput value={form.industry} onChange={e => set('industry')(e.target.value)} placeholder="HR Tech / SaaS" /></div>
               <div><Label>Founded Year</Label><FocusInput type="number" value={form.founded_year} onChange={e => set('founded_year')(e.target.value)} placeholder="2024" /></div>
               <div><Label>Stage</Label><FocusSelect value={form.stage} onChange={e => set('stage')(e.target.value)}><option value="">Select stage</option><option>Pre-seed</option><option>Seed</option><option>Series A</option><option>Series B</option><option>Bootstrapped</option></FocusSelect></div>
-              <div><Label>Team Size</Label><FocusSelect value={form.team_size} onChange={e => set('team_size')(e.target.value)}><option value="">Select size</option><option>1-10</option><option>11-50</option><option>51-200</option><option>200+</option></FocusSelect></div>
+              <div><Label>Team Size</Label><FocusSelect value={form.team_size} onChange={e => set('team_size')(e.target.value)}><option value="">Select size</option><option>Just me</option><option>2–5</option><option>6–15</option><option>16–50</option><option>50+</option></FocusSelect></div>
             </div>
             <div><Label>Internal Tech Stack</Label><ChipList value={form.tech_stack} options={TECH_OPTIONS} onChange={set('tech_stack')} editing /></div>
             <div><Label>Work Culture Tags</Label><ChipList value={form.culture_tags} options={CULTURE_OPTIONS} onChange={set('culture_tags')} editing /></div>
@@ -382,6 +432,7 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
         )}
       </ProfileCard>
 
+      {/* ── About ──────────────────────────────────────────────────────────── */}
       <ProfileCard title="About" canEdit={canEdit} onSave={saveAll} saving={saving}>
         {(editing) => editing ? (
           <FocusTextarea value={form.about} onChange={e => set('about')(e.target.value)} rows={5} placeholder="What do you do, who do you serve, and what problem are you solving?" />
@@ -390,6 +441,7 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
         )}
       </ProfileCard>
 
+      {/* ── Why Join ───────────────────────────────────────────────────────── */}
       <ProfileCard title="Why Join Us" canEdit={canEdit} onSave={saveAll} saving={saving}>
         {(editing) => editing ? (
           <FocusTextarea value={form.why_join} onChange={e => set('why_join')(e.target.value)} rows={5} placeholder="What will interns learn, build, and experience with your team?" />
@@ -398,6 +450,45 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
         )}
       </ProfileCard>
 
+      {/* ── Hiring Signal (from onboarding Step 3) ─────────────────────────── */}
+      <ProfileCard title="Hiring Signal" canEdit={canEdit} onSave={saveAll} saving={saving}>
+        {(editing) => (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div>
+              <Label required>What does success look like for an intern after 3 months?</Label>
+              {editing ? (
+                <FocusTextarea
+                  value={form.intern_success}
+                  onChange={e => set('intern_success')(e.target.value)}
+                  rows={5}
+                  placeholder="e.g. They've shipped at least one feature to production, reviewed 3+ bugs independently, and can explain the system architecture to a new joiner."
+                />
+              ) : (
+                <p style={{ fontSize: 13, color: form.intern_success ? 'var(--text-mid)' : 'var(--text-dim)', lineHeight: 1.7, margin: 0, fontStyle: form.intern_success ? 'normal' : 'italic' }}>
+                  {form.intern_success || 'Not set. This is the most important thing a candidate reads before applying.'}
+                </p>
+              )}
+            </div>
+            <div>
+              <Label>Anything else about how you work? (optional)</Label>
+              {editing ? (
+                <FocusTextarea
+                  value={form.hiring_note}
+                  onChange={e => set('hiring_note')(e.target.value)}
+                  rows={3}
+                  placeholder="e.g. We ship every Friday. Everyone codes, including the founders. Async-first with 2 standups a week."
+                />
+              ) : (
+                <p style={{ fontSize: 13, color: form.hiring_note ? 'var(--text-mid)' : 'var(--text-dim)', lineHeight: 1.7, margin: 0, fontStyle: form.hiring_note ? 'normal' : 'italic' }}>
+                  {form.hiring_note || 'No culture note added yet.'}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </ProfileCard>
+
+      {/* ── Traction ───────────────────────────────────────────────────────── */}
       <ProfileCard title="Traction / Social Proof" canEdit={canEdit} onSave={saveAll} saving={saving}>
         {(editing) => editing ? (
           <div style={grid2}>
@@ -416,6 +507,7 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
         )}
       </ProfileCard>
 
+      {/* ── Founding Team ──────────────────────────────────────────────────── */}
       <ProfileCard title="Founding Team" canEdit={canEdit} onSave={saveAll} saving={saving}>
         {(editing) => <FounderList founders={form.founders} editing={editing} onChange={set('founders')} />}
       </ProfileCard>
@@ -425,13 +517,13 @@ export function StartupProfileForm({ startup, canEdit, onUpdate, showToast }) {
 
 export function RecruiterProfileForm({ recruiter, onUpdate, showToast }) {
   const [form, setForm] = useState({
-    contact_name: recruiter.contact_name || '',
-    email: recruiter.email || '',
-    phone: recruiter.phone || '',
-    title: recruiter.title || '',
-    linkedin_url: recruiter.linkedin_url || '',
-    bio: recruiter.bio || '',
-    role_in_company: recruiter.role_in_company || 'recruiter',
+    contact_name:        recruiter.contact_name        || '',
+    email:               recruiter.email               || '',
+    phone:               recruiter.phone               || '',
+    title:               recruiter.title               || '',
+    linkedin_url:        recruiter.linkedin_url        || '',
+    bio:                 recruiter.bio                 || '',
+    role_in_company:     recruiter.role_in_company     || 'recruiter',
     what_im_looking_for: recruiter.what_im_looking_for || '',
     response_commitment: Boolean(recruiter.response_commitment),
   });
