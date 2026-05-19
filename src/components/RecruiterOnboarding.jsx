@@ -619,7 +619,7 @@ function SidePanel({ form, logoData, currentStep }) {
           )}
           <div className="rec-mono" style={{ fontSize: 9.5, color: 'var(--text-dim)', display: 'flex', gap: 10, paddingTop: 8, borderTop: '1px dashed var(--border-mid)', flexWrap: 'wrap' }}>
             {form.hq_location && <span>📍 {form.hq_location}</span>}
-            {form.website && <span>🌐 website</span>}
+            {form.website && <span>🌐 {form.website.replace(/^https?:\/\//, '')}</span>}
             {form.linkedin_url && <span>in LinkedIn</span>}
             {form.instagram_handle && <span>ig @{form.instagram_handle}</span>}
             {form.twitter_handle && <span>𝕏 @{form.twitter_handle}</span>}
@@ -1097,33 +1097,6 @@ export default function RecruiterOnboarding() {
                     rows={4}
                     hint="This is what makes a good student choose you over the next card."
                   />
-
-                  {/* Live preview */}
-                  {(form.about || form.tagline || form.company_name) && (
-                    <div style={{ padding: 16, border: '1px solid var(--border-mid)', background: 'var(--bg-subtle)' }}>
-                      <p className="rec-kicker rec-kicker-blue" style={{ marginBottom: 10 }}>Preview — how students see you</p>
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                        <div style={{ width: 44, height: 44, overflow: 'hidden', flexShrink: 0, background: 'var(--bg-card)', border: '1px solid var(--border-mid)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          {logoData?.preview
-                            ? <img src={logoData.preview} alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                            : <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-mid)' }}>{(form.company_name || '?').slice(0, 2).toUpperCase()}</span>}
-                        </div>
-                        <div>
-                          <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 2 }}>{form.company_name || 'Your Company'}</p>
-                          <p className="rec-mono" style={{ fontSize: 10, color: 'var(--text-dim)', marginBottom: 6, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                            {STAGE_OPTIONS.find(s => s.value === form.stage)?.label || '—'} · {form.team_size || '—'} · {form.hq_location || '—'}
-                          </p>
-                          {form.tagline && <p style={{ fontSize: 12, color: 'var(--blue)', fontWeight: 500, marginBottom: 4 }}>{form.tagline}</p>}
-                          <p style={{ fontSize: 12, color: 'var(--text-mid)', lineHeight: 1.55 }}>
-                            {form.about ? form.about.slice(0, 160) + (form.about.length > 160 ? '…' : '') : '…'}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
 
             {/* ═══════════════════ STEP 3 — Hiring signal ══════════════════ */}
             {currentStep === 3 && (
