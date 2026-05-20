@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Plus, LogOut, Sun, Moon, X, ChevronRight,
   MapPin, Users, Link2, Trash2,
@@ -7,6 +7,7 @@ import {
   Bookmark, ThumbsDown, Phone, Award, Bell, Lock, MessageSquare,
   LayoutGrid, List, Edit2, Camera, Image as ImageIcon, ChevronDown,
   CheckCircle, Clock, AlertCircle, Eye, AlertTriangle, Star,
+  LifeBuoy, Save, Mail, MessageCircle,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { signOut } from '../../services/supabase';
@@ -36,6 +37,7 @@ export default function RecruiterDashboard() {
   const [editJob, setEditJob]                   = useState(null);
   const [pendingOpenRole, setPendingOpenRole]   = useState(null);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showSupport, setShowSupport] = useState(false);
 
   useEffect(() => { applyTokens(theme); localStorage.setItem('hunt-theme', theme); }, [theme]);
 
@@ -106,6 +108,87 @@ export default function RecruiterDashboard() {
 
   const unreadCount = allApps.filter(a => a.status === 'pending').length;
 
+  // ─── Support Panel ─────────────────────────────────────────────────────────
+  const DEFAULT_SUPPORT_CONTACTS = [
+    { id: 'whatsapp', type: 'whatsapp', label: 'WhatsApp', value: '+91 63671 46875', href: 'https://wa.me/916367146875' },
+    { id: 'email',    type: 'email',    label: 'Email',    value: 'puravsharma.work@gmail.com', href: 'mailto:puravsharma.work@gmail.com' },
+    { id: 'phone',    type: 'phone',    label: 'Call',     value: '+91 63671 46875', href: 'tel:+916367146875' },
+  ];
+
+  function SupportPanel({ onClose }) {
+    const [contacts] = useState(DEFAULT_SUPPORT_CONTACTS);
+    const iconFor = (type) => {
+      if (type === 'whatsapp') return <MessageCircle size={15} />;
+      if (type === 'email')    return <Mail size={15} />;
+      if (type === 'phone')    return <Phone size={15} />;
+      return <MessageCircle size={15} />;
+    };
+    const colorFor = (type) => {
+      if (type === 'whatsapp') return { bg: 'rgba(37,211,102,0.12)', border: 'rgba(37,211,102,0.35)', color: '#25d366' };
+      if (type === 'email')    return { bg: 'rgba(66,133,244,0.12)', border: 'rgba(66,133,244,0.35)', color: '#4285f4' };
+      if (type === 'phone')    return { bg: 'rgba(255,180,0,0.10)',  border: 'rgba(255,180,0,0.30)',  color: '#ffb400' };
+      return { bg: 'var(--bg-subtle)', border: 'var(--border)', color: 'var(--text)' };
+    };
+    return (
+      <>
+        <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.35)', zIndex: 9300 }} />
+        <div style={{
+          position: 'fixed', top: 0, right: 0, height: '100vh', width: 400,
+          background: 'var(--bg-card)', borderLeft: '1px solid var(--border)',
+          zIndex: 9301, display: 'flex', flexDirection: 'column',
+          animation: 'hunt-slide-in 0.2s ease',
+        }}>
+          <style>{`@keyframes hunt-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }`}</style>
+          <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+            <div>
+              <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 4 }}>▲ support</p>
+              <p style={{ fontSize: 20, fontWeight: 600, color: 'var(--text)', margin: 0 }}>Reach out to us</p>
+            </div>
+            <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-dim)', padding: 6 }}>
+              <X size={16} />
+            </button>
+          </div>
+          <div style={{ flex: 1, overflowY: 'auto', padding: 24 }}>
+            <div style={{ marginBottom: 24, padding: '14px 16px', background: 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 8 }}>
+              <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.65 }}>
+                Don't hesitate to reach out — seriously, we're here for you. Whether it's a bug, a question, or just feedback, feel free to drop us a message anytime. We reply fast. 👋
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {contacts.map((contact) => {
+                const col = colorFor(contact.type);
+                return (
+                  <a key={contact.id} href={contact.href}
+                    target={contact.type === 'whatsapp' ? '_blank' : undefined}
+                    rel={contact.type === 'whatsapp' ? 'noopener noreferrer' : undefined}
+                    style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', border: `1px solid ${col.border}`, background: col.bg, textDecoration: 'none', borderRadius: 8, transition: 'transform 0.1s' }}
+                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateX(3px)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateX(0)'; }}
+                  >
+                    <div style={{ width: 38, height: 38, flexShrink: 0, background: `${col.color}22`, border: `1px solid ${col.color}55`, borderRadius: 8, display: 'grid', placeItems: 'center', color: col.color }}>
+                      {iconFor(contact.type)}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <p style={{ fontSize: 9.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: col.color, marginBottom: 3, fontFamily: 'inherit', fontWeight: 600 }}>{contact.label}</p>
+                      <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', margin: 0 }}>{contact.value}</p>
+                    </div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={col.color} strokeWidth="2">
+                      <path d="M7 17L17 7M17 7H7M17 7v10" />
+                    </svg>
+                  </a>
+                );
+              })}
+            </div>
+            <p style={{ marginTop: 28, fontSize: 10.5, color: 'var(--text-dim)', lineHeight: 1.6, textAlign: 'center' }}>
+              We typically respond within a few hours.<br />Your feedback helps us build HUNT better. 🙏
+            </p>
+          </div>
+        </div>
+      </>
+    );
+  }
+  // ─── end SupportPanel ──────────────────────────────────────────────────────
+
   if (loading) return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)', fontFamily: "'DM Sans', system-ui, sans-serif" }}>
       <div style={{ textAlign: 'center' }}>
@@ -144,6 +227,7 @@ export default function RecruiterDashboard() {
 
       {toast && <Toast msg={toast.msg} type={toast.type} />}
       {showSettings && <SettingsModal theme={theme} setTheme={setTheme} onClose={() => setShowSettings(false)} onSignOut={handleSignOut} />}
+      {showSupport && <SupportPanel onClose={() => setShowSupport(false)} />}
       <NotificationDrawer open={showNotifications} onClose={() => setShowNotifications(false)} recruiter={recruiter} />
 
       {recruiter && (
@@ -187,9 +271,11 @@ export default function RecruiterDashboard() {
           </div>
           <div style={{ display: 'flex', gap: 4, padding: '0 2px', marginBottom: 6 }}>
             <button className="hn-item" onClick={() => setShowNotifications(true)} style={{ flex: 1, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', padding: 7, borderRadius: 6, color: 'var(--text-dim)' }}>
-              <span style={{ position: 'relative', display: 'inline-flex' }}>
+              <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Bell size={13} />
-                {unreadCount > 0 && <span style={{ position: 'absolute', top: -3, right: -3, width: 7, height: 7, borderRadius: '50%', background: 'var(--green)', border: '1.5px solid var(--bg-card)' }} />}
+                {unreadCount > 0 && (
+                  <span style={{ position: 'absolute', top: -4, right: -4, width: 7, height: 7, borderRadius: '50%', background: 'var(--green)', border: '1.5px solid var(--bg-card)', display: 'block' }} />
+                )}
               </span>
             </button>
             <button onClick={() => setTheme(t => t === 'light' ? 'dark' : 'light')} className="hn-item" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', padding: 7, borderRadius: 6, color: 'var(--text-dim)' }}>
@@ -215,7 +301,7 @@ export default function RecruiterDashboard() {
                 {[
                   { label: 'Profile',  action: () => { setActiveTab('profile');  setShowAccountMenu(false); } },
                   { label: 'Settings', action: () => { setShowSettings(true);    setShowAccountMenu(false); } },
-                  { label: 'Support',  action: () => { window.open('mailto:support@hunt.so'); setShowAccountMenu(false); } },
+                  { label: 'Support',  action: () => { setShowSupport(true);         setShowAccountMenu(false); } },
                 ].map(item => (
                   <button key={item.label} onClick={item.action} className="hn-item" style={{ display: 'block', width: '100%', textAlign: 'left', padding: '9px 12px', fontSize: 12, color: 'var(--text-mid)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>{item.label}</button>
                 ))}
@@ -241,4 +327,3 @@ export default function RecruiterDashboard() {
     </div>
   );
 }
-
