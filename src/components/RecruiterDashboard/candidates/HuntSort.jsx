@@ -121,7 +121,7 @@ export function HuntSortSnapshot({ app, onStatusChange, onViewFull, onClose, sho
                 <Avatar name={s.full_name} avatarUrl={s.avatar_url} size={38} />
                 <div style={{ minWidth: 0 }}>
                   <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.full_name || 'Student'}</p>
-                  <p style={{ fontSize: 10, color: 'var(--text-dim)', margin: '1px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.college || '—'}{s.year ? ` · Y${s.year}` : ''}</p>
+                  <p style={{ fontSize: 10, color: 'var(--text-dim)', margin: '1px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.college_visible === false ? (s.year ? `Year ${s.year}` : null) : (s.college || null)}{s.college_visible !== false && s.year ? ` · Y${s.year}` : ''}</p>
                 </div>
               </div>
               <div style={{ textAlign: 'right', flexShrink: 0 }}>
@@ -153,7 +153,7 @@ export function HuntSortSnapshot({ app, onStatusChange, onViewFull, onClose, sho
             <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 12 }}>
               {s.github_url    && <a href={s.github_url}    target="_blank" rel="noopener noreferrer" style={{ ...linkChip, fontSize: 10, padding: '3px 8px' }}><Github size={10} /> GitHub</a>}
               {s.resume_url    && <a href={s.resume_url}    target="_blank" rel="noopener noreferrer" style={{ ...linkChip, fontSize: 10, padding: '3px 8px', color: 'var(--text)', borderColor: 'var(--text)' }}>📄 Resume</a>}
-              {s.portfolio_url && <a href={s.portfolio_url} target="_blank" rel="noopener noreferrer" style={{ ...linkChip, fontSize: 10, padding: '3px 8px' }}><ExternalLink size={10} /></a>}
+              {s.portfolio_url && <a href={s.portfolio_url} target="_blank" rel="noopener noreferrer" style={{ ...linkChip, fontSize: 10, padding: '3px 8px' }}><ExternalLink size={10} /> Portfolio</a>}
             </div>
             {app.status && app.status !== 'pending' && (
               <div style={{ marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -241,7 +241,7 @@ export function ApplicantSnapshot({ app, onStatusChange, onClose, compact = fals
               <Avatar name={s.full_name} avatarUrl={s.avatar_url} size={46} />
               <div style={{ minWidth: 0 }}>
                 <p style={{ fontFamily: "'Editorial New', Georgia, serif", fontSize: 16, color: 'var(--text)', margin: 0, fontWeight: 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.full_name || 'Student'}</p>
-                <p style={{ fontSize: 11, color: 'var(--text-dim)', margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.college || '—'} · Year {s.year || '?'}</p>
+                <p style={{ fontSize: 11, color: 'var(--text-dim)', margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.college_visible === false ? (s.year ? `Year ${s.year}` : '—') : `${s.college || '—'}${s.year ? ` · Year ${s.year}` : ''}`}</p>
                 {app.jobs?.role && <p style={{ fontSize: 10, color: 'var(--text-mid)', margin: '4px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Applied for: <strong>{app.jobs.role}</strong></p>}
               </div>
             </div>
