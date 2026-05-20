@@ -186,7 +186,7 @@ export function CandidateProfileDrawer({ student, open, onClose }) {
           {/* Name row — padded to clear the avatar */}
           <div style={{ padding: '36px 20px 12px 86px' }}>
             <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', margin: 0, lineHeight: 1.3 }}>{s.full_name || 'Student'}</p>
-            <p style={{ fontSize: 11, color: 'var(--text-dim)', margin: '2px 0 0' }}>{s.college || '—'}{s.year ? ` · Year ${s.year}` : ''}</p>
+            <p style={{ fontSize: 11, color: 'var(--text-dim)', margin: '2px 0 0' }}>{s.college_visible === false ? (s.year ? `Year ${s.year}` : '') : (s.college || '—')}{s.college_visible !== false && s.year ? ` · Year ${s.year}` : ''}</p>
           </div>
           {/* Tabs */}
           <div style={{ display: 'flex', overflowX: 'auto', borderTop: '1px solid var(--border)', padding: '0 20px', scrollbarWidth: 'none' }}>
@@ -228,7 +228,7 @@ export function CandidateProfileDrawer({ student, open, onClose }) {
                 <p style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Info</p>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                   {[
-                    { label: 'College',         val: s.college },
+                    { label: 'College',         val: s.college_visible === false ? null : s.college },
                     { label: 'Year',            val: s.year ? `Year ${s.year}` : null },
                     { label: 'Availability',    val: s.availability },
                     { label: 'Work Preference', val: s.work_preference },
