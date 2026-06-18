@@ -23,10 +23,10 @@ function SmartRedirect({ user }) {
     if (!user) return;
     (async () => {
       const role = await getExistingRole(user.id, user.email);
-      if      (role === 'student')           setDestination('/studentdashboard');
-      else if (role === 'recruiter')         setDestination('/recruiter/dashboard');
+      if      (role === 'student')            setDestination('/studentdashboard');
+      else if (role === 'recruiter')          setDestination('/recruiter/dashboard');
       else if (role === 'recruiter_waitlist') setDestination('/recruiter/onboarding');
-      else                                   setDestination('/onboarding');
+      else                                    setDestination('/onboarding');
     })();
   }, [user]);
 
@@ -53,8 +53,6 @@ function LoadingScreen() {
 
 // ─── SessionExpiredBanner ──────────────────────────────────────────────────────
 // Shows a small non-intrusive banner when the user's session silently expires.
-// They're redirected to "/" automatically (user → null → SmartRedirect → LandingPage)
-// but without this they'd see a blank screen and not know why.
 function SessionExpiredBanner({ onDismiss }) {
   return (
     <div style={{
@@ -84,10 +82,8 @@ function App() {
     const { data: { subscription } } = onAuthStateChange((event, session) => {
       const newUser = session?.user || null;
 
-      // FIX: Detect session expiry.
-      // When a previously-logged-in user's token expires, Supabase fires
-      // SIGNED_OUT with no session. We show a banner so they know what happened
-      // instead of getting silently kicked to the landing page.
+      // Detect session expiry — when a previously-logged-in user's token
+      // expires, Supabase fires SIGNED_OUT with no session.
       if (event === 'SIGNED_OUT' && user !== null) {
         setSessionExpired(true);
       }
@@ -125,6 +121,13 @@ function App() {
         />
         <Route
           path="/studentdashboard"
+          element={user ? <StudentDashboard /> : <Navigate to="/" replace />}
+        />
+        {/* FIX: /swipe was used by StudentOnboarding's handleStartSwiping()
+            but didn't exist as a route — caused a blank 404 after onboarding.
+            Now aliased to StudentDashboard so both paths work. */}
+        <Route
+          path="/swipe"
           element={user ? <StudentDashboard /> : <Navigate to="/" replace />}
         />
 
