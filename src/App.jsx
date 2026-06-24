@@ -12,7 +12,7 @@ import RecruiterOnboarding from './components/RecruiterOnboarding';
 import RecruiterDashboard from './components/RecruiterDashboard';
 import ApplyPage from './components/ApplyPage';
 import AdminDashboard from './components/AdminDashboard';
-import AboutPage from './pages/AboutPage';
+import AboutPage from './components/AboutPage';
 
 // ─── SmartRedirect ─────────────────────────────────────────────────────────────
 // Runs when a logged-in user hits "/" directly (bookmark, back button, etc.)
