@@ -357,8 +357,34 @@ function HowItWorks({ mode }) {
        { n:'03', title:'Review', body:'Get a ranked shortlist of top candidates. Each comes with a Hunt Score, skill score, project evidence, and a match breakdown.' },
        { n:'04', title:'Hire', body:'Interview, hire, done. Post-placement ratings update both profiles — so the system gets smarter every time.' }];
 
+  // Scroll-reveal: each row ref tracks visibility
+  const rowRefs = useRef([]);
+  const [visible, setVisible] = useState([false, false, false, false]);
+
+  useEffect(() => {
+    const observers = rowRefs.current.map((el, i) => {
+      if (!el) return null;
+      const obs = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(prev => { const next = [...prev]; next[i] = true; return next; });
+          obs.disconnect();
+        }
+      }, { threshold: 0.15 });
+      obs.observe(el);
+      return obs;
+    });
+    return () => observers.forEach(o => o && o.disconnect());
+  }, []);
+
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }} id="how">
+      <style>{`
+        .hunt-how-text {
+          transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1), color 0.7s ease;
+        }
+        .hunt-how-text.faded { opacity: 0.18; transform: translateY(12px); }
+        .hunt-how-text.lit   { opacity: 1;    transform: translateY(0);   }
+      `}</style>
       <div style={css.sectionHead}><span>How It Works</span><span>{isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}</span></div>
       <div style={{ padding:'40px 28px 0' }}>
         <div style={{ fontSize:11, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:10 }}>{isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}</div>
@@ -368,24 +394,39 @@ function HowItWorks({ mode }) {
       </div>
       <div style={{ marginTop:28 }}>
         {steps.map((step, i) => (
-          <div key={i} style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
-            {/* Left: step text */}
-            <div style={{ padding:'32px 28px', borderRight:`1px solid ${T.rule}`, borderTop: i===0 ? `1px solid ${T.rule}` : 'none', display:'flex', alignItems:'flex-start', gap:20 }}>
-              <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, paddingTop:6, flexShrink:0 }}>{step.n} —</div>
+          <div key={i} ref={el => rowRefs.current[i] = el}
+            style={{ display:'grid', gridTemplateColumns:'1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
+            {/* Left: step text — fades in on scroll */}
+            <div style={{ padding:'40px 28px 40px', borderRight:`1px solid ${T.rule}`, display:'flex', alignItems:'flex-start', gap:20 }}>
+              <div className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
+                style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, paddingTop:6, flexShrink:0,
+                  transitionDelay:`${i * 0.04}s` }}>
+                {step.n} —
+              </div>
               <div>
-                <h3 style={{ fontFamily:T.display, fontSize:22, fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 10px', lineHeight:1.1 }}>{step.title}</h3>
-                <p style={{ margin:0, color:T.ink2, fontSize:13, lineHeight:1.6, fontFamily:T.mono, maxWidth:380 }}>{step.body}</p>
+                <h3 className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
+                  style={{ fontFamily:T.display, fontSize:22, fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 10px', lineHeight:1.1,
+                    transitionDelay:`${i * 0.04 + 0.06}s` }}>
+                  {step.title}
+                </h3>
+                <p className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
+                  style={{ margin:0, color:T.ink2, fontSize:13, lineHeight:1.6, fontFamily:T.mono, maxWidth:380,
+                    transitionDelay:`${i * 0.04 + 0.12}s` }}>
+                  {step.body}
+                </p>
               </div>
             </div>
-            {/* Right: square placeholder, no top border except first row */}
-            <div style={{ background:'rgba(255,255,255,0.35)', display:'flex', alignItems:'center', justifyContent:'center', aspectRatio:'1/1', width:'100%', position:'relative', borderTop: i===0 ? `1px solid ${T.rule}` : 'none' }}>
-              <div style={{ position:'absolute', top:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
-              <div style={{ position:'absolute', top:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
-              <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
-              <div style={{ position:'absolute', bottom:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
-              <div style={{ textAlign:'center' }}>
-                <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{step.n} — MEDIA PLACEHOLDER</div>
-                <div style={{ fontSize:12, color:T.ink2, fontFamily:T.mono }}>Image / video / interactive demo</div>
+            {/* Right: individually bordered placeholder — separated per row */}
+            <div style={{ padding:20 }}>
+              <div style={{ background:'rgba(255,255,255,0.55)', border:`1px solid ${T.rule}`, width:'100%', aspectRatio:'1/1', position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                <div style={{ position:'absolute', top:12, left:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
+                <div style={{ position:'absolute', top:12, right:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
+                <div style={{ position:'absolute', bottom:12, left:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
+                <div style={{ position:'absolute', bottom:12, right:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
+                <div style={{ textAlign:'center' }}>
+                  <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{step.n} — MEDIA</div>
+                  <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono }}>Image / video / demo</div>
+                </div>
               </div>
             </div>
           </div>
