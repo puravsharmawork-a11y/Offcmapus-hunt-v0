@@ -145,6 +145,9 @@ function App() {
         <Route path="/apply/:slug" element={<ApplyPage />} />
         <Route path="/admin"       element={<AdminDashboard />} />
 
+        {/* ── landing-page routes ── */}
+        <Route path="/about" element={<AboutPage />} />
+
         {/* Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
