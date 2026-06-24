@@ -221,13 +221,15 @@ function Hero({ mode, onSignIn, onPreBook, onFounder }) {
       <h1 style={{ fontFamily:T.display, fontSize:'clamp(48px,7.5vw,112px)', fontWeight:500, lineHeight:0.9, letterSpacing:'-0.04em', color:T.ink, margin:'0 0 28px', marginLeft:'auto', marginRight:'auto', display:'inline-block', whiteSpace:'nowrap' }}>
         Hiring, <em style={{ fontStyle:'italic', color:T.blue }}>disassembled.</em>
       </h1>
-      <p style={{ fontSize:19, lineHeight:1.65, color:T.ink2, maxWidth:580, margin:'0 auto 14px', fontFamily:T.mono }}>
-        {isStudent
-          ? 'Get hired on what you can actually build — not the resume, not the college, not the LinkedIn theatre. You ship proof. Companies read output. The paperwork gets skipped.'
-          : 'Stop reviewing 400 applications to hire one candidate. HUNT lets startups hire skilled candidates without touching a resume — you get a shortlist of 6, ranked by skill, ready to review in 48 hours.'}
+      <p style={{ fontSize:20, lineHeight:1.7, color:T.ink2, maxWidth:'min(820px,88vw)', margin:'0 auto 14px', fontFamily:T.mono }}>
+        {isStudent ? (
+          <><span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>Get hired on what you can actually build</span>{' — not the resume, not the college, not the LinkedIn theatre. You ship proof. Companies read output. The '}<span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>paperwork gets skipped.</span></>
+        ) : (
+          <><span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>Stop reviewing 400 applications to hire one candidate.</span>{' HUNT lets startups '}<span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>hire</span>{' skilled candidates '}<span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>without touching a resume</span>{' — you get a shortlist of 6, ranked by skill, ready to review in 48 hours.'}</>
+        )}
       </p>
       {isStudent && (
-        <p style={{ fontSize:15, lineHeight:1.65, color:T.ink2, maxWidth:520, margin:'0 auto 36px', fontFamily:T.mono }}>
+        <p style={{ fontSize:16, lineHeight:1.65, color:T.ink2, maxWidth:'min(700px,82vw)', margin:'0 auto 36px', fontFamily:T.mono }}>
           Build your Hunt Score through real projects, skills, and assessments. Let startups discover what you can actually do.
         </p>
       )}
@@ -349,11 +351,11 @@ function HowItWorks({ mode }) {
               </div>
             </div>
             {/* Right: placeholder for image/video/demo */}
-            <div style={{ background:'rgba(255,255,255,0.35)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:180, position:'relative' }}>
-              <div style={{ position:'absolute', top:10, left:10, width:12, height:12, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
-              <div style={{ position:'absolute', top:10, right:10, width:12, height:12, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
-              <div style={{ position:'absolute', bottom:10, left:10, width:12, height:12, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
-              <div style={{ position:'absolute', bottom:10, right:10, width:12, height:12, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
+            <div style={{ background:'rgba(255,255,255,0.35)', display:'flex', alignItems:'center', justifyContent:'center', aspectRatio:'1/1', width:'100%', position:'relative' }}>
+              <div style={{ position:'absolute', top:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
+              <div style={{ position:'absolute', top:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
+              <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
+              <div style={{ position:'absolute', bottom:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
               <div style={{ textAlign:'center' }}>
                 <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{step.n} — MEDIA PLACEHOLDER</div>
                 <div style={{ fontSize:12, color:T.ink2, fontFamily:T.mono }}>Image / video / interactive demo</div>
@@ -370,19 +372,9 @@ function HowItWorks({ mode }) {
 function DemoSection({ mode }) {
   const isStudent = mode === 'candidate';
   return (
-    <section style={{ borderBottom:`1px solid ${T.rule}` }} id="roles-sec">
-      <div style={css.sectionHead}><span>Product Demo</span><span>Interactive</span></div>
-      <div style={{ padding:'40px 28px 0' }}>
-        <div style={{ fontSize:11, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:10 }}>{isStudent ? 'Try it yourself' : 'See it in action'}</div>
-        <h2 style={{ fontFamily:T.display, fontSize:'clamp(26px,4vw,44px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 10px', lineHeight:1.05 }}>
-          {isStudent ? <>This is what <em style={{ fontStyle:'italic', color:T.blue }}>swiping feels like.</em></> : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>}
-        </h2>
-        <p style={{ fontSize:13, color:T.ink2, maxWidth:440, lineHeight:1.6, marginBottom:28, fontFamily:T.mono }}>
-          {isStudent ? 'Explore jobs, swipe on matches, see your score breakdown before you apply.' : 'See exactly what recruiters see. Rank, pass, or schedule in one click.'}
-        </p>
-      </div>
-      <div style={{ padding:'0 28px 40px' }}>
-        <div style={{ background:T.paper2, borderBottom:`1px solid ${T.rule}`, padding:'10px 16px', display:'flex', alignItems:'center', gap:8 }}>
+    <section style={{ borderBottom:`1px solid ${T.rule}`, overflow:'visible' }} id="roles-sec">
+      <div style={{ padding:'0 28px 0' }}>
+        <div style={{ background:T.paper2, borderBottom:`1px solid ${T.rule}`, borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, borderTop:`1px solid ${T.rule}`, padding:'10px 16px', display:'flex', alignItems:'center', gap:8, marginTop:'-1px' }}>
           <div style={{ display:'flex', gap:5 }}>
             {['#FF5F57','#FEBC2E','#28C840'].map((c,i)=><div key={i} style={{ width:10, height:10, borderRadius:'50%', background:c }}/>)}
           </div>
@@ -390,7 +382,7 @@ function DemoSection({ mode }) {
             {isStudent ? 'hunt.so/swipe' : 'hunt.so/recruiter/demo'}
           </div>
         </div>
-        <div style={{ border:`1px solid ${T.rule}`, background:'rgba(255,255,255,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:480, position:'relative' }}>
+        <div style={{ border:`1px solid ${T.rule}`, borderTop:'none', background:'rgba(255,255,255,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, position:'relative' }}>
           <div style={{ position:'absolute', top:10, left:10, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
           <div style={{ position:'absolute', top:10, right:10, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
           <div style={{ position:'absolute', bottom:10, left:10, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
@@ -513,13 +505,13 @@ function Testimonials() {
           const before = tm.quote.split(tm.hl)[0];
           const after  = tm.quote.split(tm.hl)[1];
           return (
-            <div key={tm.id} className="hunt-tscroll" style={{ minWidth:'clamp(280px,33vw,380px)', padding:'28px 24px', borderRight:`1px solid ${T.rule}`, display:'flex', flexDirection:'column', justifyContent:'space-between', minHeight:260, scrollSnapAlign:'start', flexShrink:0, position:'relative' }}>
-              <div style={{ fontSize:9.5, color:T.ink2, letterSpacing:'0.15em', fontFamily:T.mono, position:'absolute', top:12, right:16 }}>{tm.id}</div>
-              <div style={{ fontFamily:T.display, fontSize:19, letterSpacing:'-0.015em', fontWeight:500, lineHeight:1.25 }}>
+            <div key={tm.id} className="hunt-tscroll" style={{ width:340, minWidth:340, padding:'32px 28px', borderRight:`1px solid ${T.rule}`, display:'flex', flexDirection:'column', justifyContent:'space-between', height:280, scrollSnapAlign:'start', flexShrink:0, position:'relative', background:T.paper }}>
+              <div style={{ fontSize:9.5, color:T.ink2, letterSpacing:'0.15em', fontFamily:T.mono, position:'absolute', top:14, right:18 }}>{tm.id}</div>
+              <div style={{ fontFamily:T.display, fontSize:18, letterSpacing:'-0.015em', fontWeight:500, lineHeight:1.3 }}>
                 "{before}<span style={{ background:T.hl, padding:'0 3px' }}>{tm.hl}</span>{after}"
               </div>
-              <div style={{ display:'flex', gap:12, alignItems:'center', marginTop:24 }}>
-                <div style={{ width:38, height:38, background:T.blue, color:T.paper, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:T.mono, fontSize:11, flexShrink:0 }}>{tm.initials}</div>
+              <div style={{ display:'flex', gap:12, alignItems:'center', marginTop:20, paddingTop:18, borderTop:`1px solid ${T.rule}` }}>
+                <div style={{ width:36, height:36, background:T.blue, color:T.paper, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:T.mono, fontSize:11, flexShrink:0 }}>{tm.initials}</div>
                 <div>
                   <div style={{ fontSize:13, fontFamily:T.mono }}>{tm.name}</div>
                   <div style={{ fontSize:11, color:T.ink2, marginTop:2, fontFamily:T.mono }}>{tm.role}</div>
@@ -735,9 +727,8 @@ export default function LandingPage() {
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
         <Hero mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} onFounder={handleTalkToFounder}/>
         <DemoSection mode={mode}/>
-        <Stats mode={mode}/>
-        {/* Marquee sits right after stats */}
         <Marquee/>
+        <Stats mode={mode}/>
         <Problem mode={mode}/>
         <HowItWorks mode={mode}/>
         <HuntScore/>
