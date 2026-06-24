@@ -218,16 +218,16 @@ function Hero({ mode, onSignIn, onPreBook, onFounder }) {
         {isStudent ? 'Where skills speak louder than credentials' : 'Save time and reduce hiring uncertainty'}
         <span style={{ width:20, height:1, background:T.ink2, display:'inline-block' }}/>
       </div>
-      <h1 style={{ fontFamily:T.display, fontSize:'clamp(56px,9vw,120px)', fontWeight:500, lineHeight:0.88, letterSpacing:'-0.035em', color:T.ink, margin:'0 0 20px', maxWidth:900, marginLeft:'auto', marginRight:'auto' }}>
-        Hiring,<br/><em style={{ fontStyle:'italic', color:T.blue }}>disassembled.</em>
+      <h1 style={{ fontFamily:T.display, fontSize:'clamp(48px,7.5vw,112px)', fontWeight:500, lineHeight:0.9, letterSpacing:'-0.04em', color:T.ink, margin:'0 0 28px', marginLeft:'auto', marginRight:'auto', display:'inline-block', whiteSpace:'nowrap' }}>
+        Hiring, <em style={{ fontStyle:'italic', color:T.blue }}>disassembled.</em>
       </h1>
-      <p style={{ fontSize:16, lineHeight:1.65, color:T.ink2, maxWidth:520, margin:'0 auto 10px', fontFamily:T.mono }}>
+      <p style={{ fontSize:19, lineHeight:1.65, color:T.ink2, maxWidth:580, margin:'0 auto 14px', fontFamily:T.mono }}>
         {isStudent
           ? 'Get hired on what you can actually build — not the resume, not the college, not the LinkedIn theatre. You ship proof. Companies read output. The paperwork gets skipped.'
           : 'Stop reviewing 400 applications to hire one candidate. HUNT lets startups hire skilled candidates without touching a resume — you get a shortlist of 6, ranked by skill, ready to review in 48 hours.'}
       </p>
       {isStudent && (
-        <p style={{ fontSize:13, lineHeight:1.6, color:T.ink2, maxWidth:480, margin:'0 auto 36px', fontFamily:T.mono }}>
+        <p style={{ fontSize:15, lineHeight:1.65, color:T.ink2, maxWidth:520, margin:'0 auto 36px', fontFamily:T.mono }}>
           Build your Hunt Score through real projects, skills, and assessments. Let startups discover what you can actually do.
         </p>
       )}
@@ -409,7 +409,7 @@ function DemoSection({ mode }) {
 function HuntScore() {
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}`, padding:'72px 28px', display:'flex', alignItems:'center', justifyContent:'center', minHeight:340, position:'relative' }} id="hunt-score">
-      <div style={{ position:'absolute', top:0, left:0, right:0, ...css.sectionHead }}><span>Hunt Score</span><span>Sheet 04 / 05</span></div>
+      <div style={{ ...css.sectionHead, position:'absolute', top:0, left:0, right:0 }}><span>Hunt Score</span><span>Sheet 04 / 05</span></div>
       <div style={{ textAlign:'center', maxWidth:480, paddingTop:40 }}>
         <div style={{ display:'inline-flex', alignItems:'center', justifyContent:'center', width:120, height:120, border:`2px solid ${T.blue}`, fontFamily:T.display, fontSize:40, fontWeight:600, color:T.blue, letterSpacing:'-0.03em', marginBottom:24, position:'relative' }}>
           91
@@ -734,12 +734,12 @@ export default function LandingPage() {
       <div style={{ maxWidth:1440, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
         <Hero mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} onFounder={handleTalkToFounder}/>
+        <DemoSection mode={mode}/>
         <Stats mode={mode}/>
-        {/* Marquee replaces social bar — sits right after stats */}
+        {/* Marquee sits right after stats */}
         <Marquee/>
         <Problem mode={mode}/>
         <HowItWorks mode={mode}/>
-        <DemoSection mode={mode}/>
         <HuntScore/>
         <WhyHunt mode={mode}/>
         <Testimonials/>
