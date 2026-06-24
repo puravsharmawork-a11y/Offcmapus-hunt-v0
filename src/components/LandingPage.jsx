@@ -409,7 +409,7 @@ function DemoSection({ mode }) {
 function HuntScore() {
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}`, padding:'72px 28px', display:'flex', alignItems:'center', justifyContent:'center', minHeight:340, position:'relative' }} id="hunt-score">
-      <div style={css.sectionHead as any, { position:'absolute', top:0, left:0, right:0, ...css.sectionHead }}><span>Hunt Score</span><span>Sheet 04 / 05</span></div>
+      <div style={{ position:'absolute', top:0, left:0, right:0, ...css.sectionHead }}><span>Hunt Score</span><span>Sheet 04 / 05</span></div>
       <div style={{ textAlign:'center', maxWidth:480, paddingTop:40 }}>
         <div style={{ display:'inline-flex', alignItems:'center', justifyContent:'center', width:120, height:120, border:`2px solid ${T.blue}`, fontFamily:T.display, fontSize:40, fontWeight:600, color:T.blue, letterSpacing:'-0.03em', marginBottom:24, position:'relative' }}>
           91
