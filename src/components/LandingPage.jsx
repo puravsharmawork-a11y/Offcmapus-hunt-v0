@@ -396,28 +396,28 @@ function HowItWorks({ mode }) {
         {steps.map((step, i) => (
           <div key={i} ref={el => rowRefs.current[i] = el}
             style={{ display:'grid', gridTemplateColumns:'1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
-            {/* Left: step text — fades in on scroll */}
-            <div style={{ padding:'40px 28px 40px', borderRight:`1px solid ${T.rule}`, display:'flex', alignItems:'flex-start', gap:20 }}>
+            {/* Left: step text — vertically centred, larger */}
+            <div style={{ padding:'48px 40px', borderRight:`1px solid ${T.rule}`, display:'flex', alignItems:'center', justifyContent:'flex-start', gap:24, minHeight:420 }}>
               <div className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
-                style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, paddingTop:6, flexShrink:0,
+                style={{ fontSize:11, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, flexShrink:0, alignSelf:'flex-start', paddingTop:8,
                   transitionDelay:`${i * 0.04}s` }}>
                 {step.n} —
               </div>
               <div>
                 <h3 className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
-                  style={{ fontFamily:T.display, fontSize:22, fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 10px', lineHeight:1.1,
+                  style={{ fontFamily:T.display, fontSize:'clamp(28px,3vw,40px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 16px', lineHeight:1.05,
                     transitionDelay:`${i * 0.04 + 0.06}s` }}>
                   {step.title}
                 </h3>
                 <p className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
-                  style={{ margin:0, color:T.ink2, fontSize:13, lineHeight:1.6, fontFamily:T.mono, maxWidth:380,
+                  style={{ margin:0, color:T.ink2, fontSize:15, lineHeight:1.65, fontFamily:T.mono, maxWidth:420,
                     transitionDelay:`${i * 0.04 + 0.12}s` }}>
                   {step.body}
                 </p>
               </div>
             </div>
-            {/* Right: individually bordered placeholder — separated per row */}
-            <div style={{ padding:20 }}>
+            {/* Right: individually bordered placeholder — no inner dividing lines */}
+            <div style={{ padding:'20px' }}>
               <div style={{ background:'rgba(255,255,255,0.55)', border:`1px solid ${T.rule}`, width:'100%', aspectRatio:'1/1', position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
                 <div style={{ position:'absolute', top:12, left:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
                 <div style={{ position:'absolute', top:12, right:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
