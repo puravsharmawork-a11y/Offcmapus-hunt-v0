@@ -406,13 +406,13 @@ function DemoSection({ mode }) {
             {isStudent ? 'hunt.so/swipe' : 'hunt.so/recruiter/demo'}
           </div>
         </div>
-        <div style={{ border:`1px solid ${T.rule}`, borderTop:'none', background:'rgba(255,255,255,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, position:'relative' }}>
+        <div style={{ border:`1px solid ${T.rule}`, borderTop:'none', background:'rgba(0,0,0,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, position:'relative' }}>
           {/* only bottom corners on the box itself */}
           <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
           <div style={{ position:'absolute', bottom:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
           <div style={{ textAlign:'center', padding:40 }}>
             <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>FIG_004 — INTERACTIVE DEMO</div>
-            <p style={{ fontSize:13, color:T.ink2, fontFamily:T.mono, margin:0 }}>Demo UI — will be embedded here</p>
+            <p style={{ fontSize:13, color:T.white, fontFamily:T.mono, margin:0 }}>Demo UI — will be embedded here</p>
           </div>
         </div>
       </div>
