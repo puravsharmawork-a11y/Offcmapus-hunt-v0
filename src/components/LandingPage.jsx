@@ -178,17 +178,18 @@ function Marquee() {
 // ─── NAV ──────────────────────────────────────────────────────────────────────
 function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
   const isStudent = mode === 'candidate';
+  const navLinkStyle = { color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
   return (
     <nav style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'14px 28px', borderBottom:`1px solid ${T.rule}`, background:T.paper, position:'sticky', top:0, zIndex:50 }}>
       <div style={{ display:'flex', alignItems:'center', gap:12 }}>
         <HuntLogo height={28} bg={T.paper}/>
       </div>
       <div style={{ display:'flex', gap:22 }}>
-        <a href="#how" style={{ color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono }}>How it works</a>
-        {isStudent && <a href="#roles-sec" style={{ color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono }}>Roles</a>}
-        <a href="#why" style={{ color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono }}>Why HUNT</a>
-        <a href="#faq" style={{ color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono }}>FAQ</a>
-        <button onClick={() => navigate('/about')} style={{ background:'transparent', border:'none', color:T.ink, fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono, cursor:'pointer', padding:0 }}>About</button>
+        <a href="#how" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>How it works</a>
+        <a href="#roles-sec" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>Roles</a>
+        <a href="#why" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>Why HUNT</a>
+        <a href="#faq" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>FAQ</a>
+        <button onClick={() => navigate('/about')} style={{ ...navLinkStyle, background:'transparent', border:'none', padding:0 }} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>About</button>
       </div>
       <div style={{ display:'flex', gap:10, alignItems:'center' }}>
         <button onClick={isStudent ? onSignIn : onRecruiterSignIn}
@@ -291,17 +292,19 @@ function Stats({ mode }) {
        { n:'₹0', unit:'', label:'During early access', desc:'No fees while we\'re in invite-only rollout.' },
        { n:'48', unit:'h', label:'Shortlist turnaround', desc:'From brief posted to shortlist in your inbox.' }];
   return (
-    <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', borderBottom:`1px solid ${T.rule}` }}>
-      {items.map((s, i) => (
-        <div key={i} style={{ padding:'28px 24px', borderRight: i < 3 ? `1px solid ${T.rule}` : 'none' }}>
-          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, marginBottom:12 }}>0{i+1} —</div>
-          <div style={{ fontFamily:T.display, fontSize:'clamp(32px,4vw,52px)', letterSpacing:'-0.03em', fontWeight:500, lineHeight:1, marginBottom:6 }}>
-            {s.n}<span style={{ fontSize:'0.5em', color:T.ink2 }}>{s.unit}</span>
+    <div style={{ paddingTop:36 }}>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', borderTop:`1px solid ${T.rule}`, borderBottom:`1px solid ${T.rule}` }}>
+        {items.map((s, i) => (
+          <div key={i} style={{ padding:'28px 24px', borderRight: i < 3 ? `1px solid ${T.rule}` : 'none' }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, marginBottom:12 }}>0{i+1} —</div>
+            <div style={{ fontFamily:T.display, fontSize:'clamp(32px,4vw,52px)', letterSpacing:'-0.03em', fontWeight:500, lineHeight:1, marginBottom:6 }}>
+              {s.n}<span style={{ fontSize:'0.5em', color:T.ink2 }}>{s.unit}</span>
+            </div>
+            <div style={{ fontSize:13, fontWeight:500, fontFamily:T.mono, marginBottom:5 }}>{s.label}</div>
+            <div style={{ fontSize:11.5, color:T.ink2, lineHeight:1.5, fontFamily:T.mono }}>{s.desc}</div>
           </div>
-          <div style={{ fontSize:13, fontWeight:500, fontFamily:T.mono, marginBottom:5 }}>{s.label}</div>
-          <div style={{ fontSize:11.5, color:T.ink2, lineHeight:1.5, fontFamily:T.mono }}>{s.desc}</div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
@@ -365,17 +368,17 @@ function HowItWorks({ mode }) {
       </div>
       <div style={{ marginTop:28 }}>
         {steps.map((step, i) => (
-          <div key={i} style={{ display:'grid', gridTemplateColumns:'1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
+          <div key={i} style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
             {/* Left: step text */}
-            <div style={{ padding:'32px 28px', borderRight:`1px solid ${T.rule}`, display:'flex', alignItems:'flex-start', gap:20 }}>
+            <div style={{ padding:'32px 28px', borderRight:`1px solid ${T.rule}`, borderTop: i===0 ? `1px solid ${T.rule}` : 'none', display:'flex', alignItems:'flex-start', gap:20 }}>
               <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, paddingTop:6, flexShrink:0 }}>{step.n} —</div>
               <div>
                 <h3 style={{ fontFamily:T.display, fontSize:22, fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 10px', lineHeight:1.1 }}>{step.title}</h3>
                 <p style={{ margin:0, color:T.ink2, fontSize:13, lineHeight:1.6, fontFamily:T.mono, maxWidth:380 }}>{step.body}</p>
               </div>
             </div>
-            {/* Right: placeholder for image/video/demo */}
-            <div style={{ background:'rgba(255,255,255,0.35)', display:'flex', alignItems:'center', justifyContent:'center', aspectRatio:'1/1', width:'100%', position:'relative' }}>
+            {/* Right: square placeholder, no top border except first row */}
+            <div style={{ background:'rgba(255,255,255,0.35)', display:'flex', alignItems:'center', justifyContent:'center', aspectRatio:'1/1', width:'100%', position:'relative', borderTop: i===0 ? `1px solid ${T.rule}` : 'none' }}>
               <div style={{ position:'absolute', top:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
               <div style={{ position:'absolute', top:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
               <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
@@ -406,13 +409,13 @@ function DemoSection({ mode }) {
             {isStudent ? 'hunt.so/swipe' : 'hunt.so/recruiter/demo'}
           </div>
         </div>
-        <div style={{ border:`1px solid ${T.rule}`, borderTop:'none', background:'rgba(0,0,0,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, position:'relative' }}>
+        <div style={{ border:`1px solid ${T.rule}`, borderTop:'none', background:'rgba(255,255,255,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, position:'relative' }}>
           {/* only bottom corners on the box itself */}
           <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
           <div style={{ position:'absolute', bottom:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
           <div style={{ textAlign:'center', padding:40 }}>
             <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>FIG_004 — INTERACTIVE DEMO</div>
-            <p style={{ fontSize:13, color:T.white, fontFamily:T.mono, margin:0 }}>Demo UI — will be embedded here</p>
+            <p style={{ fontSize:13, color:T.ink2, fontFamily:T.mono, margin:0 }}>Demo UI — will be embedded here</p>
           </div>
         </div>
       </div>
@@ -514,37 +517,41 @@ const TESTIMONIALS = [
 ];
 
 function Testimonials() {
-  const scrollRef = useRef(null);
+  const doubled = [...TESTIMONIALS, ...TESTIMONIALS];
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }}>
       <div style={css.sectionHead}><span>Field Reports</span><span>Unfiltered. Unedited. Real.</span></div>
       <div style={{ padding:'14px 28px', borderBottom:`1px solid ${T.rule}`, fontSize:12, color:T.ink2, fontFamily:T.mono }}>
         What happens when hiring stops being theatre — straight from the people who've used it.
       </div>
-      <div ref={scrollRef} style={{ display:'flex', overflowX:'auto', scrollSnapType:'x mandatory', WebkitOverflowScrolling:'touch', scrollbarWidth:'none' }}
-        onMouseEnter={() => {}} >
-        <style>{`.hunt-tscroll::-webkit-scrollbar{display:none}`}</style>
-        {TESTIMONIALS.map((tm) => {
-          const before = tm.quote.split(tm.hl)[0];
-          const after  = tm.quote.split(tm.hl)[1];
-          return (
-            <div key={tm.id} className="hunt-tscroll" style={{ width:340, minWidth:340, padding:'32px 28px', borderRight:`1px solid ${T.rule}`, display:'flex', flexDirection:'column', justifyContent:'space-between', height:280, scrollSnapAlign:'start', flexShrink:0, position:'relative', background:T.paper }}>
-              <div style={{ fontSize:9.5, color:T.ink2, letterSpacing:'0.15em', fontFamily:T.mono, position:'absolute', top:14, right:18 }}>{tm.id}</div>
-              <div style={{ fontFamily:T.display, fontSize:18, letterSpacing:'-0.015em', fontWeight:500, lineHeight:1.3 }}>
-                "{before}<span style={{ background:T.hl, padding:'0 3px' }}>{tm.hl}</span>{after}"
-              </div>
-              <div style={{ display:'flex', gap:12, alignItems:'center', marginTop:20, paddingTop:18, borderTop:`1px solid ${T.rule}` }}>
-                <div style={{ width:36, height:36, background:T.blue, color:T.paper, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:T.mono, fontSize:11, flexShrink:0 }}>{tm.initials}</div>
-                <div>
-                  <div style={{ fontSize:13, fontFamily:T.mono }}>{tm.name}</div>
-                  <div style={{ fontSize:11, color:T.ink2, marginTop:2, fontFamily:T.mono }}>{tm.role}</div>
+      <style>{`
+        @keyframes huntTestiScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .hunt-testi-track { display: inline-flex; animation: huntTestiScroll 28s linear infinite; }
+        .hunt-testi-track:hover { animation-play-state: paused; }
+        .hunt-tscroll::-webkit-scrollbar { display: none; }
+      `}</style>
+      <div style={{ overflow:'hidden', whiteSpace:'nowrap' }}>
+        <div className="hunt-testi-track">
+          {doubled.map((tm, idx) => {
+            const before = tm.quote.split(tm.hl)[0];
+            const after  = tm.quote.split(tm.hl)[1];
+            return (
+              <div key={idx} style={{ width:340, minWidth:340, padding:'32px 28px', borderRight:`1px solid ${T.rule}`, display:'inline-flex', flexDirection:'column', justifyContent:'space-between', height:280, flexShrink:0, position:'relative', background:T.paper, verticalAlign:'top', whiteSpace:'normal' }}>
+                <div style={{ fontSize:9.5, color:T.ink2, letterSpacing:'0.15em', fontFamily:T.mono, position:'absolute', top:14, right:18 }}>{tm.id}</div>
+                <div style={{ fontFamily:T.display, fontSize:18, letterSpacing:'-0.015em', fontWeight:500, lineHeight:1.3 }}>
+                  "{before}<span style={{ background:T.hl, padding:'0 3px' }}>{tm.hl}</span>{after}"
+                </div>
+                <div style={{ display:'flex', gap:12, alignItems:'center', marginTop:20, paddingTop:18, borderTop:`1px solid ${T.rule}` }}>
+                  <div style={{ width:36, height:36, background:T.blue, color:T.paper, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:T.mono, fontSize:11, flexShrink:0 }}>{tm.initials}</div>
+                  <div>
+                    <div style={{ fontSize:13, fontFamily:T.mono }}>{tm.name}</div>
+                    <div style={{ fontSize:11, color:T.ink2, marginTop:2, fontFamily:T.mono }}>{tm.role}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
-        {/* scroll hint */}
-        <div style={{ minWidth:80, display:'flex', alignItems:'center', justifyContent:'center', color:T.ink2, fontSize:18, flexShrink:0, borderRight:`1px solid ${T.rule}` }}>→</div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -565,15 +572,36 @@ function FAQ() {
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }} id="faq">
       <div style={css.sectionHead}><span>FAQ Index</span><span>6 Entries</span></div>
+      <style>{`
+        .hunt-faq-answer {
+          max-height: 0;
+          overflow: hidden;
+          opacity: 0;
+          margin-top: 0;
+          transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin-top 0.3s ease;
+          font-size: 13px;
+          line-height: 1.65;
+          font-family: ${T.mono};
+          color: ${T.ink2};
+        }
+        .hunt-faq-answer.open {
+          max-height: 300px;
+          opacity: 1;
+          margin-top: 12px;
+        }
+        .hunt-faq-plus {
+          transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), color 0.2s;
+        }
+      `}</style>
       {FAQS.map((f, i) => (
         <div key={i} onClick={() => setOpen(open===i ? null : i)}
-          style={{ borderBottom:`1px solid ${T.rule}`, padding:'20px 28px', cursor:'pointer', display:'grid', gridTemplateColumns:'50px 1fr 40px', gap:20, alignItems:'start', background: open===i ? 'rgba(26,53,232,0.03)' : 'transparent', transition:'background 0.15s' }}>
+          style={{ borderBottom:`1px solid ${T.rule}`, padding:'20px 28px', cursor:'pointer', display:'grid', gridTemplateColumns:'50px 1fr 40px', gap:20, alignItems:'start', background: open===i ? 'rgba(26,53,232,0.03)' : 'transparent', transition:'background 0.2s' }}>
           <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, paddingTop:4 }}>Q.{String(i+1).padStart(2,'0')}</div>
           <div>
             <div style={{ fontFamily:T.display, fontSize:18, fontWeight:500, letterSpacing:'-0.015em', lineHeight:1.25 }}>{f.q}</div>
-            {open===i && <div style={{ marginTop:10, fontSize:13, color:T.ink2, lineHeight:1.65, fontFamily:T.mono }}>{f.a}</div>}
+            <div className={`hunt-faq-answer${open===i ? ' open' : ''}`}>{f.a}</div>
           </div>
-          <div style={{ fontFamily:T.mono, fontSize:20, color:T.ink, justifySelf:'end', paddingTop:2, transition:'transform 0.2s', transform: open===i ? 'rotate(45deg)' : 'none', color: open===i ? T.blue : T.ink }}>+</div>
+          <div className="hunt-faq-plus" style={{ fontFamily:T.mono, fontSize:20, justifySelf:'end', paddingTop:2, transform: open===i ? 'rotate(45deg)' : 'none', color: open===i ? T.blue : T.ink }}>+</div>
         </div>
       ))}
     </section>
@@ -648,13 +676,15 @@ function CTAForm({ mode, onSignIn, onPreBook }) {
 }
 
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
+const FOOTER_LINKS = {
+  'Platform': { 'Live Briefs':'#', 'How it works':'#how', 'Why HUNT':'#why', 'Pricing':'#', 'Research':'#', 'About':'/about' },
+  'For Companies': { 'Post a brief':'#waitlist', 'Case studies':'#', 'Enterprise':'#' },
+  'For Candidates': { 'Start hunting':'#waitlist', 'The field guide':'#', 'Paid briefs':'#' },
+  'Co.': { 'Manifesto':'#', 'Twitter / X':'https://twitter.com', 'LinkedIn':'https://linkedin.com', 'Instagram':'https://instagram.com' },
+};
+
 function Footer({ navigate }) {
-  const cols = [
-    { head:'Platform', links:['Live Briefs','How it works','Why HUNT','Pricing','Research','About'] },
-    { head:'For Companies', links:['Post a brief','Case studies','Enterprise'] },
-    { head:'For Candidates', links:['Start hunting','The field guide','Paid briefs'] },
-    { head:'Co.', links:['Manifesto','Twitter / X','LinkedIn','Instagram'] },
-  ];
+  const linkStyle = { color:T.ink2, textDecoration:'none', fontSize:12, fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
   return (
     <footer style={{ padding:'40px 28px 28px', borderTop:`1px solid ${T.rule}`, background:T.paper }}>
       <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32 }}>
@@ -663,15 +693,20 @@ function Footer({ navigate }) {
           <div style={{ fontSize:12, color:T.ink2, maxWidth:280, lineHeight:1.6, marginTop:14, fontFamily:T.mono }}>Hiring, disassembled. A platform where output outranks the résumé.</div>
           <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginTop:18 }}>Made in BLR · 2026</div>
         </div>
-        {cols.map(col => (
-          <div key={col.head}>
-            <div style={{ fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:14, color:T.ink }}>{ col.head }</div>
+        {Object.entries(FOOTER_LINKS).map(([head, links]) => (
+          <div key={head}>
+            <div style={{ fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:14, color:T.ink }}>{head}</div>
             <ul style={{ listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:9 }}>
-              {col.links.map(link => (
-                <li key={link}>
-                  {link === 'About'
-                    ? <button onClick={() => navigate('/about')} style={{ background:'transparent', border:'none', color:T.ink2, fontSize:12, fontFamily:T.mono, cursor:'pointer', padding:0 }}>{link}</button>
-                    : <a href="#" style={{ color:T.ink2, textDecoration:'none', fontSize:12, fontFamily:T.mono }}>{link}</a>}
+              {Object.entries(links).map(([label, href]) => (
+                <li key={label}>
+                  {label === 'About'
+                    ? <button onClick={() => navigate('/about')} style={{ ...linkStyle, background:'transparent', border:'none', padding:0 }}
+                        onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{label}</button>
+                    : href.startsWith('http')
+                      ? <a href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}
+                          onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{label}</a>
+                      : <a href={href} style={linkStyle}
+                          onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{label}</a>}
                 </li>
               ))}
             </ul>
@@ -681,7 +716,10 @@ function Footer({ navigate }) {
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:20, borderTop:`1px solid ${T.rule}`, fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', color:T.ink2, fontFamily:T.mono, flexWrap:'wrap', gap:12 }}>
         <div>© 2026 HUNT · All Rights Reserved</div>
         <div style={{ display:'flex', gap:20 }}>
-          {['Privacy Policy','Terms & Conditions','Cookie Policy'].map(l => <a key={l} href="#" style={{ color:T.ink2, textDecoration:'none', fontSize:10, fontFamily:T.mono }}>{l}</a>)}
+          {['Privacy Policy','Terms & Conditions','Cookie Policy'].map(l => (
+            <a key={l} href="#" style={{ color:T.ink2, textDecoration:'none', fontSize:10, fontFamily:T.mono, transition:'color 0.15s' }}
+              onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{l}</a>
+          ))}
         </div>
       </div>
     </footer>
