@@ -192,11 +192,15 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
       </div>
       <div style={{ display:'flex', gap:10, alignItems:'center' }}>
         <button onClick={isStudent ? onSignIn : onRecruiterSignIn}
-          style={{ background:'transparent', color:T.ink, border:`1px solid ${T.rule}`, padding:'7px 14px', fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>
+          style={{ background:'transparent', color:T.ink, border:`1px solid ${T.ink}`, padding:'7px 14px', fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer', transition:'background 0.15s, color 0.15s' }}
+          onMouseEnter={e=>{ e.currentTarget.style.background=T.ink; e.currentTarget.style.color=T.paper; }}
+          onMouseLeave={e=>{ e.currentTarget.style.background='transparent'; e.currentTarget.style.color=T.ink; }}>
           Login
         </button>
         <button onClick={isStudent ? onSignIn : () => {}}
-          style={{ background:T.blue, color:T.paper, border:`1px solid ${T.blue}`, padding:'7px 14px', fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>
+          style={{ background:T.blue, color:T.paper, border:`1px solid ${T.blue}`, padding:'7px 14px', fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer', transition:'transform 0.15s, box-shadow 0.15s' }}
+          onMouseEnter={e=>{ e.currentTarget.style.transform='translate(-2px,-2px)'; e.currentTarget.style.boxShadow=`4px 4px 0 ${T.ink}`; }}
+          onMouseLeave={e=>{ e.currentTarget.style.transform='none'; e.currentTarget.style.boxShadow='none'; }}>
           {isStudent ? 'Create Profile →' : 'Post a Role →'}
         </button>
       </div>
@@ -208,9 +212,9 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
 function Hero({ mode, onSignIn, onPreBook, onFounder }) {
   const isStudent = mode === 'candidate';
   return (
-    <section style={{ padding:'72px 28px 64px', borderBottom:`1px solid ${T.rule}`, textAlign:'center', position:'relative' }}>
-      {/* corner marks */}
-      {[['tl','top:16px;left:16px;border-right:0;border-bottom:0'],['tr','top:16px;right:16px;border-left:0;border-bottom:0'],['bl','bottom:16px;left:16px;border-right:0;border-top:0'],['br','bottom:16px;right:16px;border-left:0;border-top:0']].map(([k,s])=>(
+    <section style={{ padding:'72px 28px 64px', textAlign:'center', position:'relative' }}>
+      {/* top corners only — no bottom corners, no border between hero and demo */}
+      {[['tl','top:16px;left:16px;border-right:0;border-bottom:0'],['tr','top:16px;right:16px;border-left:0;border-bottom:0']].map(([k,s])=>(
         <div key={k} style={{ position:'absolute', width:14, height:14, border:`1.5px solid ${T.blue}`, ...Object.fromEntries(s.split(';').map(r=>r.split(':').map(v=>v.trim())).filter(p=>p[0])) }}/>
       ))}
       <div style={{ fontSize:11, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.14em', fontFamily:T.mono, marginBottom:28, display:'flex', alignItems:'center', justifyContent:'center', gap:10 }}>
@@ -237,13 +241,33 @@ function Hero({ mode, onSignIn, onPreBook, onFounder }) {
       <div style={{ display:'flex', gap:12, flexWrap:'wrap', justifyContent:'center', marginBottom:28 }}>
         {isStudent ? (
           <>
-            <button onClick={onSignIn} style={{ ...css.btn(), fontSize:13 }}>Create Your Profile →</button>
-            <a href="#roles-sec" style={{ ...css.btn('ghost'), fontSize:13 }}>Find Startup Opportunities</a>
+            <button onClick={onSignIn}
+              style={{ ...css.btn(), fontSize:13 }}
+              onMouseEnter={e=>{ e.currentTarget.style.transform='translate(-2px,-2px)'; e.currentTarget.style.boxShadow=`4px 4px 0 ${T.ink}`; }}
+              onMouseLeave={e=>{ e.currentTarget.style.transform='none'; e.currentTarget.style.boxShadow='none'; }}>
+              Create Your Profile →
+            </button>
+            <a href="#roles-sec"
+              style={{ ...css.btn('ghost'), fontSize:13 }}
+              onMouseEnter={e=>{ e.currentTarget.style.transform='translate(-2px,-2px)'; e.currentTarget.style.boxShadow=`4px 4px 0 ${T.blue}`; }}
+              onMouseLeave={e=>{ e.currentTarget.style.transform='none'; e.currentTarget.style.boxShadow='none'; }}>
+              Find Startup Opportunities
+            </a>
           </>
         ) : (
           <>
-            <button onClick={onPreBook} style={{ ...css.btn(), fontSize:13 }}>Post a Role →</button>
-            <button onClick={onFounder} style={{ ...css.btn('ghost'), fontSize:13 }}>Talk to the Founder</button>
+            <button onClick={onPreBook}
+              style={{ ...css.btn(), fontSize:13 }}
+              onMouseEnter={e=>{ e.currentTarget.style.transform='translate(-2px,-2px)'; e.currentTarget.style.boxShadow=`4px 4px 0 ${T.ink}`; }}
+              onMouseLeave={e=>{ e.currentTarget.style.transform='none'; e.currentTarget.style.boxShadow='none'; }}>
+              Post a Role →
+            </button>
+            <button onClick={onFounder}
+              style={{ ...css.btn('ghost'), fontSize:13 }}
+              onMouseEnter={e=>{ e.currentTarget.style.transform='translate(-2px,-2px)'; e.currentTarget.style.boxShadow=`4px 4px 0 ${T.blue}`; }}
+              onMouseLeave={e=>{ e.currentTarget.style.transform='none'; e.currentTarget.style.boxShadow='none'; }}>
+              Talk to the Founder
+            </button>
           </>
         )}
       </div>
@@ -372,9 +396,9 @@ function HowItWorks({ mode }) {
 function DemoSection({ mode }) {
   const isStudent = mode === 'candidate';
   return (
-    <section style={{ borderBottom:`1px solid ${T.rule}`, overflow:'visible' }} id="roles-sec">
-      <div style={{ padding:'0 28px 0' }}>
-        <div style={{ background:T.paper2, borderBottom:`1px solid ${T.rule}`, borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, borderTop:`1px solid ${T.rule}`, padding:'10px 16px', display:'flex', alignItems:'center', gap:8, marginTop:'-1px' }}>
+    <section style={{ paddingBottom:48, borderBottom:`1px solid ${T.rule}` }} id="roles-sec">
+      <div style={{ padding:'0 28px' }}>
+        <div style={{ background:T.paper2, borderBottom:`1px solid ${T.rule}`, borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, borderTop:`1px solid ${T.rule}`, padding:'10px 16px', display:'flex', alignItems:'center', gap:8 }}>
           <div style={{ display:'flex', gap:5 }}>
             {['#FF5F57','#FEBC2E','#28C840'].map((c,i)=><div key={i} style={{ width:10, height:10, borderRadius:'50%', background:c }}/>)}
           </div>
@@ -383,10 +407,9 @@ function DemoSection({ mode }) {
           </div>
         </div>
         <div style={{ border:`1px solid ${T.rule}`, borderTop:'none', background:'rgba(255,255,255,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, position:'relative' }}>
-          <div style={{ position:'absolute', top:10, left:10, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
-          <div style={{ position:'absolute', top:10, right:10, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
-          <div style={{ position:'absolute', bottom:10, left:10, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
-          <div style={{ position:'absolute', bottom:10, right:10, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
+          {/* only bottom corners on the box itself */}
+          <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
+          <div style={{ position:'absolute', bottom:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
           <div style={{ textAlign:'center', padding:40 }}>
             <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>FIG_004 — INTERACTIVE DEMO</div>
             <p style={{ fontSize:13, color:T.ink2, fontFamily:T.mono, margin:0 }}>Demo UI — will be embedded here</p>
