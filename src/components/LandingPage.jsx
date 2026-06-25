@@ -313,29 +313,55 @@ function Stats({ mode }) {
 function Problem({ mode }) {
   const isStudent = mode === 'candidate';
   const callouts = isStudent
-    ? [{ big:'200+', desc:'Applications sent' }, { big:'2', desc:'Replies received' }, { big:'No', desc:'Feedback or explanation ever given' }]
-    : [{ big:'400+', desc:'Resumes per role' }, { big:'2–3w', desc:'Of founder time spent screening' }, { big:'Still', desc:'Uncertain who can do the job' }];
+    ? [{ big:'200+', label:'applications', desc:'sent into the void' },
+       { big:'2', label:'replies',      desc:'received on average' },
+       { big:'0',  label:'feedback',    desc:'or explanation ever given' }]
+    : [{ big:'400+', label:'resumes',   desc:'land on your desk per role' },
+       { big:'2–3w', label:'weeks',     desc:'of founder time spent screening' },
+       { big:'0',    label:'signal',    desc:'on who can actually do the job' }];
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }}>
       <div style={css.sectionHead}><span>The Problem</span><span>Sheet 02 / 05</span></div>
-      <div style={{ padding:'56px 28px' }}>
-        <h2 style={{ fontFamily:T.display, fontSize:'clamp(28px,4vw,48px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 24px', maxWidth:600, lineHeight:1.1 }}>
-          {isStudent ? 'Your Next Opportunity Shouldn\'t Depend on a Piece of Paper.' : 'Hiring is broken.'}
-        </h2>
-        <div style={{ fontSize:15, lineHeight:1.7, color:T.ink2, maxWidth:580, marginBottom:36, fontFamily:T.mono }}>
-          {isStudent ? (
-            <><p style={{ margin:'0 0 14px' }}>You built real projects. Learned real skills. Shipped real work.</p>
-            <p style={{ margin:0 }}>Yet you send 200 applications, get 2 replies, and no explanation — just another resume in another pile. No portfolio of outcomes. No way to show what you can actually build. Just a system that rewards your college name over your code.</p></>
-          ) : (
-            <><p style={{ margin:'0 0 14px' }}>You post a role. 400 resumes arrive. Most look the same.</p>
-            <p style={{ margin:0 }}>You spend 2–3 weeks reading, filtering, screening — and still end up interviewing the wrong people. No proof of skill. No feedback loop. Just a slow, expensive guessing game.</p></>
-          )}
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
+        {/* Left: text */}
+        <div style={{ padding:'56px 40px', borderRight:`1px solid ${T.rule}`, display:'flex', flexDirection:'column', justifyContent:'center' }}>
+          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>
+            {isStudent ? 'The candidate experience' : 'The recruiter experience'}
+          </div>
+          <h2 style={{ fontFamily:T.display, fontSize:'clamp(28px,3.5vw,48px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 28px', lineHeight:1.1 }}>
+            {isStudent ? 'Your next opportunity shouldn\'t depend on a piece of paper.' : 'Hiring is broken.'}
+          </h2>
+          <div style={{ fontSize:15, lineHeight:1.75, color:T.ink2, fontFamily:T.mono }}>
+            {isStudent ? (
+              <>
+                <p style={{ margin:'0 0 16px' }}>You built real projects. Learned real skills. Shipped real work.</p>
+                <p style={{ margin:0 }}>Yet you send 200 applications, get 2 replies, and no explanation — just another resume in another pile. A system that rewards your college name over your code.</p>
+              </>
+            ) : (
+              <>
+                <p style={{ margin:'0 0 16px' }}>You post a role. 400 resumes arrive. Most look the same.</p>
+                <p style={{ margin:0 }}>You spend 2–3 weeks reading, filtering, screening — and still end up interviewing the wrong people. No proof of skill. No feedback loop. Just a slow, expensive guessing game.</p>
+              </>
+            )}
+          </div>
         </div>
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', border:`1px solid ${T.rule}` }}>
+        {/* Right: big typographic stats */}
+        <div style={{ display:'flex', flexDirection:'column' }}>
           {callouts.map((c, i) => (
-            <div key={i} style={{ padding:'28px 24px', borderRight: i < 2 ? `1px solid ${T.rule}` : 'none' }}>
-              <div style={{ fontFamily:T.display, fontSize:'clamp(36px,5vw,60px)', fontWeight:500, letterSpacing:'-0.03em', lineHeight:1, marginBottom:8 }}>{c.big}</div>
-              <div style={{ fontSize:11.5, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:T.mono, lineHeight:1.5 }}>{c.desc}</div>
+            <div key={i} style={{ flex:1, padding:'40px 40px', borderBottom: i < 2 ? `1px solid ${T.rule}` : 'none', display:'flex', flexDirection:'column', justifyContent:'flex-end', position:'relative', minHeight:160 }}>
+              {/* large ghosted number behind */}
+              <div style={{ position:'absolute', top:16, right:32, fontFamily:T.display, fontSize:'clamp(72px,9vw,120px)', fontWeight:700, letterSpacing:'-0.04em', color:'rgba(10,10,15,0.05)', lineHeight:1, userSelect:'none', pointerEvents:'none' }}>
+                {c.big}
+              </div>
+              <div style={{ position:'relative' }}>
+                <div style={{ fontFamily:T.display, fontSize:'clamp(44px,5.5vw,72px)', fontWeight:500, letterSpacing:'-0.035em', lineHeight:1, color:T.ink, marginBottom:10 }}>
+                  {c.big}
+                </div>
+                <div style={{ display:'flex', alignItems:'baseline', gap:10 }}>
+                  <span style={{ fontSize:15, fontWeight:500, fontFamily:T.mono, color:T.ink }}>{c.label}</span>
+                  <span style={{ fontSize:12, color:T.ink2, fontFamily:T.mono }}>{c.desc}</span>
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -344,7 +370,7 @@ function Problem({ mode }) {
   );
 }
 
-// ─── HOW IT WORKS (4 rows) ────────────────────────────────────────────────────
+// ─── HOW IT WORKS — sticky scroll ────────────────────────────────────────────
 function HowItWorks({ mode }) {
   const isStudent = mode === 'candidate';
   const steps = isStudent
@@ -357,75 +383,101 @@ function HowItWorks({ mode }) {
        { n:'03', title:'Review', body:'Get a ranked shortlist of top candidates. Each comes with a Hunt Score, skill score, project evidence, and a match breakdown.' },
        { n:'04', title:'Hire', body:'Interview, hire, done. Post-placement ratings update both profiles — so the system gets smarter every time.' }];
 
-  // Scroll-reveal: each row ref tracks visibility
-  const rowRefs = useRef([]);
-  const [visible, setVisible] = useState([false, false, false, false]);
+  const [activeStep, setActiveStep] = useState(0);
+  const [prevStep, setPrevStep] = useState(0);
+  const [animating, setAnimating] = useState(false);
+  const stepRefs = useRef([]);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
-    const observers = rowRefs.current.map((el, i) => {
+    const observers = stepRefs.current.map((el, i) => {
       if (!el) return null;
       const obs = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(prev => { const next = [...prev]; next[i] = true; return next; });
-          obs.disconnect();
+          setPrevStep(prev => {
+            if (prev !== i) {
+              setAnimating(true);
+              setTimeout(() => setAnimating(false), 400);
+            }
+            return i;
+          });
+          setActiveStep(i);
         }
-      }, { threshold: 0.15 });
+      }, { threshold: 0.5, rootMargin: '-10% 0px -40% 0px' });
       obs.observe(el);
       return obs;
     });
     return () => observers.forEach(o => o && o.disconnect());
-  }, []);
+  }, [steps.length]);
+
+  const step = steps[activeStep];
 
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }} id="how">
       <style>{`
-        .hunt-how-text {
-          transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1), color 0.7s ease;
-        }
-        .hunt-how-text.faded { opacity: 0.18; transform: translateY(12px); }
-        .hunt-how-text.lit   { opacity: 1;    transform: translateY(0);   }
+        @keyframes huntStepIn  { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes huntStepOut { from { opacity:1; transform:translateY(0);    } to { opacity:0; transform:translateY(-12px); } }
+        .hunt-step-enter { animation: huntStepIn 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+        .hunt-step-exit  { animation: huntStepOut 0.25s ease forwards; }
+        .hunt-prog-fill  { transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
       `}</style>
       <div style={css.sectionHead}><span>How It Works</span><span>{isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}</span></div>
-      <div style={{ padding:'40px 28px 0' }}>
-        <div style={{ fontSize:11, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:10 }}>{isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}</div>
-        <h2 style={{ fontFamily:T.display, fontSize:'clamp(28px,4vw,48px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 0', lineHeight:1.05 }}>
-          {isStudent ? <>Four moves.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></> : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>}
-        </h2>
-      </div>
-      <div style={{ marginTop:28 }}>
-        {steps.map((step, i) => (
-          <div key={i} ref={el => rowRefs.current[i] = el}
-            style={{ display:'grid', gridTemplateColumns:'1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
-            {/* Left: step text — no right border */}
-            <div style={{ padding:'48px 40px', display:'flex', alignItems:'center', justifyContent:'flex-start', gap:0, minHeight:420 }}>
-              <div>
-                <h3 className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
-                  style={{ fontFamily:T.display, fontSize:'clamp(28px,3vw,40px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 16px', lineHeight:1.05,
-                    transitionDelay:`${i * 0.04}s` }}>
-                  {step.title}
-                </h3>
-                <p className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
-                  style={{ margin:0, color:T.ink2, fontSize:15, lineHeight:1.65, fontFamily:T.mono, maxWidth:420,
-                    transitionDelay:`${i * 0.04 + 0.08}s` }}>
-                  {step.body}
-                </p>
-              </div>
+
+      <div ref={sectionRef} style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
+
+        {/* LEFT: sticky panel */}
+        <div style={{ position:'sticky', top:60, height:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'48px 40px', borderRight:`1px solid ${T.rule}`, boxSizing:'border-box', overflow:'hidden' }}>
+          {/* kicker + heading — static */}
+          <div style={{ marginBottom:40 }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:12 }}>
+              {isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}
             </div>
-            {/* Right: placeholder — slightly smaller via increased padding, no left border */}
-            <div style={{ padding:'28px' }}>
-              <div style={{ background:'rgba(255,255,255,0.55)', border:`1px solid ${T.rule}`, width:'100%', aspectRatio:'1/1', position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
-                <div style={{ position:'absolute', top:12, left:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
-                <div style={{ position:'absolute', top:12, right:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
-                <div style={{ position:'absolute', bottom:12, left:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
-                <div style={{ position:'absolute', bottom:12, right:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
-                <div style={{ textAlign:'center' }}>
-                  <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{step.n} — MEDIA</div>
+            <h2 style={{ fontFamily:T.display, fontSize:'clamp(26px,3vw,40px)', fontWeight:500, letterSpacing:'-0.025em', margin:0, lineHeight:1.05 }}>
+              {isStudent ? <>Four moves.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></> : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>}
+            </h2>
+          </div>
+
+          {/* Active step content — animates on change */}
+          <div key={activeStep} className="hunt-step-enter" style={{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center' }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, marginBottom:16 }}>{step.n} —</div>
+            <h3 style={{ fontFamily:T.display, fontSize:'clamp(32px,3.5vw,52px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 18px', lineHeight:1.0, color:T.ink }}>
+              {step.title}
+            </h3>
+            <p style={{ margin:0, color:T.ink2, fontSize:15, lineHeight:1.7, fontFamily:T.mono, maxWidth:400 }}>
+              {step.body}
+            </p>
+          </div>
+
+          {/* Progress dots */}
+          <div style={{ display:'flex', gap:10, alignItems:'center', marginTop:40 }}>
+            {steps.map((_, i) => (
+              <div key={i} style={{ height:2, flex:1, background: i <= activeStep ? T.blue : T.rule, transition:'background 0.4s ease', borderRadius:1 }}/>
+            ))}
+          </div>
+          <div style={{ fontSize:10, color:T.ink2, fontFamily:T.mono, letterSpacing:'0.1em', marginTop:10 }}>
+            {String(activeStep + 1).padStart(2,'0')} / {String(steps.length).padStart(2,'0')}
+          </div>
+        </div>
+
+        {/* RIGHT: scrollable step panels */}
+        <div>
+          {steps.map((s, i) => (
+            <div key={i} ref={el => stepRefs.current[i] = el}
+              style={{ height:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'28px', borderBottom: i < steps.length - 1 ? `1px solid ${T.rule}` : 'none' }}>
+              <div style={{ background:'rgba(255,255,255,0.55)', border:`1px solid ${T.rule}`, width:'100%', height:'80%', position:'relative', display:'flex', alignItems:'center', justifyContent:'center', transition:'border-color 0.4s', borderColor: activeStep === i ? T.blue : T.rule }}>
+                <div style={{ position:'absolute', top:12, left:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderRight:'none', borderBottom:'none', transition:'border-color 0.4s' }}/>
+                <div style={{ position:'absolute', top:12, right:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderLeft:'none', borderBottom:'none', transition:'border-color 0.4s' }}/>
+                <div style={{ position:'absolute', bottom:12, left:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderRight:'none', borderTop:'none', transition:'border-color 0.4s' }}/>
+                <div style={{ position:'absolute', bottom:12, right:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderLeft:'none', borderTop:'none', transition:'border-color 0.4s' }}/>
+                <div style={{ textAlign:'center', opacity: activeStep === i ? 1 : 0.35, transition:'opacity 0.4s' }}>
+                  <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{s.n} — MEDIA</div>
                   <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono }}>Image / video / demo</div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
       </div>
     </section>
   );
