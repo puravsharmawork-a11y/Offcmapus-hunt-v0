@@ -199,7 +199,7 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
           Login
         </button>
         <button onClick={isStudent ? onSignIn : () => {}}
-          style={{ background:T.blue, color:T.paper, border:`1px solid ${T.blue}`, padding:'7px 14px', fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer', transition:'transform 0.15s, box-shadow 0.15s' }}
+          style={{ background:T.blue, color:T.paper, border:`1px solid ${T.blue}`, padding:'7px 0', width:160, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer', transition:'transform 0.15s, box-shadow 0.15s', textAlign:'center' }}
           onMouseEnter={e=>{ e.currentTarget.style.transform='translate(-2px,-2px)'; e.currentTarget.style.boxShadow=`4px 4px 0 ${T.ink}`; }}
           onMouseLeave={e=>{ e.currentTarget.style.transform='none'; e.currentTarget.style.boxShadow='none'; }}>
           {isStudent ? 'Create Profile →' : 'Post a Role →'}
@@ -396,28 +396,23 @@ function HowItWorks({ mode }) {
         {steps.map((step, i) => (
           <div key={i} ref={el => rowRefs.current[i] = el}
             style={{ display:'grid', gridTemplateColumns:'1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
-            {/* Left: step text — vertically centred, larger */}
-            <div style={{ padding:'48px 40px', borderRight:`1px solid ${T.rule}`, display:'flex', alignItems:'center', justifyContent:'flex-start', gap:24, minHeight:420 }}>
-              <div className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
-                style={{ fontSize:11, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, flexShrink:0, alignSelf:'flex-start', paddingTop:8,
-                  transitionDelay:`${i * 0.04}s` }}>
-                {step.n} —
-              </div>
+            {/* Left: step text — no right border */}
+            <div style={{ padding:'48px 40px', display:'flex', alignItems:'center', justifyContent:'flex-start', gap:0, minHeight:420 }}>
               <div>
                 <h3 className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
                   style={{ fontFamily:T.display, fontSize:'clamp(28px,3vw,40px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 16px', lineHeight:1.05,
-                    transitionDelay:`${i * 0.04 + 0.06}s` }}>
+                    transitionDelay:`${i * 0.04}s` }}>
                   {step.title}
                 </h3>
                 <p className={`hunt-how-text ${visible[i] ? 'lit' : 'faded'}`}
                   style={{ margin:0, color:T.ink2, fontSize:15, lineHeight:1.65, fontFamily:T.mono, maxWidth:420,
-                    transitionDelay:`${i * 0.04 + 0.12}s` }}>
+                    transitionDelay:`${i * 0.04 + 0.08}s` }}>
                   {step.body}
                 </p>
               </div>
             </div>
-            {/* Right: individually bordered placeholder — no inner dividing lines */}
-            <div style={{ padding:'20px' }}>
+            {/* Right: placeholder — slightly smaller via increased padding, no left border */}
+            <div style={{ padding:'28px' }}>
               <div style={{ background:'rgba(255,255,255,0.55)', border:`1px solid ${T.rule}`, width:'100%', aspectRatio:'1/1', position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
                 <div style={{ position:'absolute', top:12, left:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderRight:'none', borderBottom:'none' }}/>
                 <div style={{ position:'absolute', top:12, right:12, width:13, height:13, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderBottom:'none' }}/>
