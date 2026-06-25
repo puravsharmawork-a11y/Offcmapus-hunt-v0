@@ -181,17 +181,18 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
   const navLinkStyle = { color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
   return (
     <nav style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'14px 28px', borderBottom:`1px solid ${T.rule}`, background:T.paper, position:'sticky', top:0, zIndex:50 }}>
-      <div style={{ display:'flex', alignItems:'center', gap:12 }}>
+      <div style={{ display:'flex', alignItems:'center', gap:12, flex:'0 0 auto' }}>
         <HuntLogo height={28} bg={T.paper}/>
       </div>
-      <div style={{ display:'flex', gap:22 }}>
+      {/* Absolutely centred links */}
+      <div style={{ position:'absolute', left:'50%', transform:'translateX(-50%)', display:'flex', gap:22 }}>
         <a href="#how" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>How it works</a>
         <a href="#roles-sec" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>Roles</a>
         <a href="#why" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>Why HUNT</a>
         <a href="#faq" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>FAQ</a>
         <button onClick={() => navigate('/about')} style={{ ...navLinkStyle, background:'transparent', border:'none', padding:0 }} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>About</button>
       </div>
-      <div style={{ display:'flex', gap:10, alignItems:'center' }}>
+      <div style={{ display:'flex', gap:10, alignItems:'center', flex:'0 0 auto' }}>
         <button onClick={isStudent ? onSignIn : onRecruiterSignIn}
           style={{ background:'transparent', color:T.ink, border:`1px solid ${T.ink}`, padding:'7px 14px', fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer', transition:'background 0.15s, color 0.15s' }}
           onMouseEnter={e=>{ e.currentTarget.style.background=T.ink; e.currentTarget.style.color=T.paper; }}
@@ -335,12 +336,12 @@ function Problem({ mode }) {
             {isStudent ? (
               <>
                 <p style={{ margin:'0 0 16px' }}>You built real projects. Learned real skills. Shipped real work.</p>
-                <p style={{ margin:0 }}>Yet you send 200 applications, get 2 replies, and no explanation — just another resume in another pile. A system that rewards your college name over your code.</p>
+                <p style={{ margin:0 }}>Yet you send <span style={{ color:T.blue, fontWeight:500 }}>200 applications</span>, get <span style={{ color:T.blue, fontWeight:500 }}>2 replies</span>, and no explanation — just another resume in another pile. A system that rewards your <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>college name over your code</span>.</p>
               </>
             ) : (
               <>
-                <p style={{ margin:'0 0 16px' }}>You post a role. 400 resumes arrive. Most look the same.</p>
-                <p style={{ margin:0 }}>You spend 2–3 weeks reading, filtering, screening — and still end up interviewing the wrong people. No proof of skill. No feedback loop. Just a slow, expensive guessing game.</p>
+                <p style={{ margin:'0 0 16px' }}>You post a role. <span style={{ color:T.blue, fontWeight:500 }}>400 resumes arrive</span>. Most look the same.</p>
+                <p style={{ margin:0 }}>You spend <span style={{ color:T.blue, fontWeight:500 }}>2–3 weeks</span> reading, filtering, screening — and still end up interviewing the wrong people. No proof of skill. No feedback loop. Just a <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>slow, expensive guessing game</span>.</p>
               </>
             )}
           </div>
@@ -513,21 +514,159 @@ function DemoSection({ mode }) {
 
 // ─── HUNT SCORE ───────────────────────────────────────────────────────────────
 function HuntScore() {
+  const boxRef = useRef(null);
+  const sectionRef = useRef(null);
+  const [scale, setScale] = useState(0.88);
+  const [boxIn, setBoxIn] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.7)));
+      setScale(0.88 + progress * 0.12);
+    };
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setBoxIn(true); }, { threshold:0.3 });
+    if (boxRef.current) obs.observe(boxRef.current);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section style={{ borderBottom:`1px solid ${T.rule}`, padding:'72px 28px', display:'flex', alignItems:'center', justifyContent:'center', minHeight:340, position:'relative' }} id="hunt-score">
-      <div style={{ ...css.sectionHead, position:'absolute', top:0, left:0, right:0 }}><span>Hunt Score</span><span>Sheet 04 / 05</span></div>
-      <div style={{ textAlign:'center', maxWidth:480, paddingTop:40 }}>
-        <div style={{ display:'inline-flex', alignItems:'center', justifyContent:'center', width:120, height:120, border:`2px solid ${T.blue}`, fontFamily:T.display, fontSize:40, fontWeight:600, color:T.blue, letterSpacing:'-0.03em', marginBottom:24, position:'relative' }}>
-          91
-          <div style={{ position:'absolute', inset:6, border:`1px solid ${T.rule}`, pointerEvents:'none' }}/>
+    <section ref={sectionRef} style={{ borderBottom:`1px solid ${T.rule}` }} id="hunt-score">
+      <div style={css.sectionHead}><span>Hunt Score</span><span>Sheet 04 / 05</span></div>
+      <style>{`
+        @keyframes chipPulse { 0%,100%{opacity:0.15} 50%{opacity:0.55} }
+        @keyframes chipDash  { to { stroke-dashoffset: -80; } }
+        @keyframes chipGlow  { 0%,100%{opacity:0.2} 50%{opacity:0.7} }
+        @keyframes scoreCount { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+        .hunt-score-link {
+          display:inline-flex; align-items:center; gap:8px;
+          font-family:${T.mono}; font-size:11px; text-transform:uppercase;
+          letter-spacing:0.08em; color:${T.blue}; text-decoration:none;
+          border-bottom:1px solid rgba(26,53,232,0.25);
+          padding-bottom:2px; transition:border-color 0.2s, gap 0.2s;
+        }
+        .hunt-score-link:hover { border-color:${T.blue}; gap:14px; }
+      `}</style>
+
+      {/* TOP: score box + headline — full width centred */}
+      <div style={{ padding:'64px 40px 48px', textAlign:'center', borderBottom:`1px solid ${T.rule}` }}>
+        <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>One score. Built from proof.</div>
+
+        {/* Chip box with zoom */}
+        <div ref={boxRef} style={{ display:'inline-block', transform:`scale(${scale})`, transition:'transform 0.1s linear', marginBottom:32 }}>
+          <div style={{ position:'relative', width:180, height:180, display:'inline-flex', alignItems:'center', justifyContent:'center' }}>
+            {/* SVG chip wiring animation */}
+            <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible' }} viewBox="0 0 180 180">
+              {/* outer border */}
+              <rect x="1" y="1" width="178" height="178" fill="none" stroke={T.blue} strokeWidth="1.5"/>
+              {/* inner double rect */}
+              <rect x="10" y="10" width="160" height="160" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.4"/>
+              {/* chip traces — animated dashes */}
+              {[
+                "M 90 1 L 90 30",  "M 90 150 L 90 179",
+                "M 1 90 L 30 90",  "M 150 90 L 179 90",
+                "M 30 30 L 55 55", "M 150 30 L 125 55",
+                "M 30 150 L 55 125","M 150 150 L 125 125",
+              ].map((d, i) => (
+                <path key={i} d={d} fill="none" stroke={T.blue} strokeWidth="1"
+                  strokeDasharray="8 4"
+                  style={{ animation:`chipDash ${1.8 + i*0.3}s linear infinite`, animationDelay:`${i*0.18}s` }}/>
+              ))}
+              {/* corner pads */}
+              {[[10,10],[160,10],[10,160],[160,160]].map(([cx,cy],i) => (
+                <rect key={i} x={cx-5} y={cy-5} width="10" height="10" fill="none" stroke={T.blue} strokeWidth="1" style={{ animation:`chipGlow 2s ease-in-out infinite`, animationDelay:`${i*0.4}s` }}/>
+              ))}
+              {/* centre glow */}
+              <circle cx="90" cy="90" r="42" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.2" style={{ animation:'chipPulse 3s ease-in-out infinite' }}/>
+            </svg>
+            {/* Score number */}
+            <div style={{ position:'relative', zIndex:2, fontFamily:T.display, fontSize:56, fontWeight:600, color:T.blue, letterSpacing:'-0.04em', lineHeight:1, animation: boxIn ? 'scoreCount 0.6s cubic-bezier(0.22,1,0.36,1) forwards' : 'none', opacity: boxIn ? 1 : 0 }}>
+              91
+            </div>
+          </div>
         </div>
-        <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:16 }}>Hunt Score — How it works</div>
-        <h2 style={{ fontFamily:T.display, fontSize:'clamp(24px,4vw,40px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 14px', lineHeight:1.1 }}>
-          Your score grows <em style={{ fontStyle:'italic', color:T.blue }}>with you.</em>
+
+        <h2 style={{ fontFamily:T.display, fontSize:'clamp(28px,4vw,52px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 16px', lineHeight:1.05 }}>
+          Hunt Score isn't a guess.<br/><em style={{ fontStyle:'italic', color:T.blue }}>It's evidence.</em>
         </h2>
-        <p style={{ fontSize:13, color:T.ink2, lineHeight:1.65, margin:0, fontFamily:T.mono }}>
-          Every project you ship and rating you earn updates your Hunt Score — so your effort actually compounds, instead of disappearing into a pile. Not just earned. Maintained.
+        <p style={{ fontSize:15, color:T.ink2, maxWidth:560, margin:'0 auto', lineHeight:1.7, fontFamily:T.mono }}>
+          A single number that means something — built from real work, not self-reported keywords. <span style={{ color:T.ink, fontWeight:500 }}>Candidates earn it. Startups read it.</span>
         </p>
+      </div>
+
+      {/* MIDDLE: two col — for candidates / for startups */}
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', borderBottom:`1px solid ${T.rule}` }}>
+        <div style={{ padding:'40px', borderRight:`1px solid ${T.rule}` }}>
+          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:16 }}>For candidates — build it</div>
+          <h3 style={{ fontFamily:T.display, fontSize:22, fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 14px' }}>Ship work, connect your profiles.</h3>
+          <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 20px' }}>
+            The score builds itself — and grows with every project you add, every skill you prove, every good review you earn. No CV needed. No keywords. Just your actual output.
+          </p>
+          <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
+            {['GitHub activity','Shipped projects','Skill assessments','Post-hire ratings'].map(tag => (
+              <span key={tag} style={{ fontSize:10, padding:'4px 10px', border:`1px solid ${T.blue}`, color:T.blue, fontFamily:T.mono, letterSpacing:'0.06em', textTransform:'uppercase', background:'rgba(26,53,232,0.04)' }}>{tag}</span>
+            ))}
+          </div>
+        </div>
+        <div style={{ padding:'40px' }}>
+          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:16 }}>For startups — trust it</div>
+          <h3 style={{ fontFamily:T.display, fontSize:22, fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 14px' }}>Open a profile, see the score.</h3>
+          <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 20px' }}>
+            No resume parsing, no guesswork — a verified signal you can shortlist from in seconds, not days. Cross-referenced, not self-reported. The work does the talking.
+          </p>
+          <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
+            {['Verified signal','No resume parsing','Shortlist in seconds','Skill evidence'].map(tag => (
+              <span key={tag} style={{ fontSize:10, padding:'4px 10px', border:`1px solid ${T.rule}`, color:T.ink2, fontFamily:T.mono, letterSpacing:'0.06em', textTransform:'uppercase' }}>{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* BOTTOM: what it is + beyond number + links */}
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', borderBottom:`1px solid ${T.rule}` }}>
+        <div style={{ padding:'40px', borderRight:`1px solid ${T.rule}` }}>
+          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:16 }}>What Hunt Score is</div>
+          <p style={{ fontSize:14, color:T.ink2, lineHeight:1.75, fontFamily:T.mono, margin:'0 0 24px' }}>
+            Hunt reads through GitHub activity, shipped projects, coding profiles, and real experience — not just what's listed, but whether the skills have actually been used and proven. That analysis becomes a single number. Cross-referenced, not self-reported. No keywords. No resumes. Just work.
+          </p>
+          <div style={{ padding:'20px', border:`1px solid ${T.rule}`, background:'rgba(26,53,232,0.03)', borderLeft:`3px solid ${T.blue}` }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>It's never static</div>
+            <p style={{ fontSize:13, color:T.ink2, lineHeight:1.65, fontFamily:T.mono, margin:0 }}>
+              Every shipped project, every verified skill, every post-hire rating feeds back in. It's a live reputation, not a one-time snapshot.
+            </p>
+          </div>
+        </div>
+        <div style={{ padding:'40px' }}>
+          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:16 }}>Beyond the number</div>
+          <blockquote style={{ fontFamily:T.display, fontSize:20, fontWeight:500, letterSpacing:'-0.015em', color:T.ink, lineHeight:1.35, margin:'0 0 20px', borderLeft:`3px solid ${T.blue}`, paddingLeft:20, fontStyle:'italic' }}>
+            "Hiring isn't just about what someone can do — it's about why they're doing it."
+          </blockquote>
+          <p style={{ fontSize:14, color:T.ink2, lineHeight:1.75, fontFamily:T.mono, margin:'0 0 28px' }}>
+            Every Hunt profile has a section for the person's <span style={{ color:T.ink, fontWeight:500 }}>why</span> — what drives them, what they're building toward. Most skill platforms are pure metrics. Hunt isn't. That context is part of what startups see, and part of what makes candidates readable as people.
+          </p>
+          {/* Animated links */}
+          <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
+            {[
+              'How Hunt Score is calculated',
+              'What signals we use and why',
+              'Can the score be gamed? (And why not)',
+            ].map((label, i) => (
+              <a key={i} href="#" className="hunt-score-link">
+                <span style={{ width:6, height:6, background:T.blue, borderRadius:'50%', flexShrink:0, display:'inline-block' }}/>
+                {label}
+                <span style={{ marginLeft:'auto', fontSize:14 }}>→</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
