@@ -468,7 +468,7 @@ function HowItWorks({ mode }) {
           {steps.map((s, i) => {
             // Real product images for candidate side
             const candidateImgs = [
-              '/mnt/user-data/uploads/ChatGPT_Image_Jun_26__2026__04_26_12_AM.png', // Build — student profile card
+              'public/images/build profile image', // Build — student profile card
               '/mnt/user-data/uploads/1782428840317_image.png',                       // Get Scored — hunt score UI
               '/mnt/user-data/uploads/1782428705014_image.png',                       // Get Matched — job listing card
               '/mnt/user-data/uploads/1782428957441_Screenshot_2026-05-09_114844.png', // Get Hired — offer/interview screen
