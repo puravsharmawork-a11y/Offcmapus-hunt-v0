@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signInWithGoogle, signInWithGoogleAsRecruiter } from '../services/supabase';
 import { supabase } from '../services/supabase';
-import HuntDashboardDemo from './HuntDashboardDemo';
 
 // ─── DESIGN TOKENS ────────────────────────────────────────────────────────────
 const T = {
@@ -524,7 +523,7 @@ function DemoSection({ mode }) {
           {/* only bottom corners on the box itself */}
           <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
           <div style={{ position:'absolute', bottom:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
-          <HuntDashboardDemo />
+          
         </div>
       </div>
     </section>
