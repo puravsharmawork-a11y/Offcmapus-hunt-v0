@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signInWithGoogle, signInWithGoogleAsRecruiter } from '../services/supabase';
 import { supabase } from '../services/supabase';
+import HuntDashboardDemo from './HuntDashboardDemo';
 
 // ─── DESIGN TOKENS ────────────────────────────────────────────────────────────
 const T = {
