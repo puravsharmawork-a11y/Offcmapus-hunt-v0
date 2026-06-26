@@ -1442,8 +1442,76 @@ export default function LandingPage() {
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
       <style>{`
         *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
         html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased}
         ::selection{background:${T.hl};color:${T.ink}}
+
+        /* ── SCROLL REVEAL SYSTEM ── */
+        .hunt-reveal {
+          opacity: 0;
+          transform: translateY(28px);
+          transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+          will-change: opacity, transform;
+        }
+        .hunt-reveal.in {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .hunt-reveal-left {
+          opacity: 0;
+          transform: translateX(-24px);
+          transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+        }
+        .hunt-reveal-left.in {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        .hunt-reveal-right {
+          opacity: 0;
+          transform: translateX(24px);
+          transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+        }
+        .hunt-reveal-right.in {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        .hunt-reveal-scale {
+          opacity: 0;
+          transform: scale(0.96);
+          transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+        }
+        .hunt-reveal-scale.in {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        /* stagger children */
+        .hunt-stagger > *:nth-child(1) { transition-delay: 0s; }
+        .hunt-stagger > *:nth-child(2) { transition-delay: 0.08s; }
+        .hunt-stagger > *:nth-child(3) { transition-delay: 0.16s; }
+        .hunt-stagger > *:nth-child(4) { transition-delay: 0.24s; }
+
+        /* section border entrance */
+        .hunt-section-enter {
+          opacity: 0;
+          transform: translateY(16px);
+          transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+        }
+        .hunt-section-enter.in {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        /* smooth link + button interactions */
+        a, button { transition: opacity 0.15s, color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s; }
+
+        /* page-level fade in */
+        @keyframes huntPageIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+        .hunt-page-in { animation: huntPageIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+        /* nav scroll shadow */
+        .hunt-nav-scrolled { box-shadow: 0 1px 0 ${T.rule}, 0 4px 24px rgba(10,10,15,0.06); }
+
         @media(max-width:900px){
           .hunt-grid-4{grid-template-columns:repeat(2,1fr)!important}
           .hunt-2col{grid-template-columns:1fr!important}
@@ -1456,7 +1524,9 @@ export default function LandingPage() {
         }
       `}</style>
 
-      <div style={{ maxWidth:1440, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
+      <ScrollRevealInit/>
+
+      <div className="hunt-page-in" style={{ maxWidth:1100, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
         <Hero mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} onFounder={handleTalkToFounder}/>
         <DemoSection mode={mode}/>
