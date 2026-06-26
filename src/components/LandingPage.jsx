@@ -284,25 +284,23 @@ function Hero({ mode, onSignIn, onPreBook, onFounder }) {
 function Stats({ mode }) {
   const isStudent = mode === 'candidate';
   const items = isStudent
-    ? [{ n:'5', unit:'/wk', label:'Intentional applications', desc:'Max 5 per week — forces real intent, not spray-and-pray.' },
-       { n:'40', unit:'%+', label:'Interview rate', desc:'For skill-matched users. Industry average is under 5%.' },
-       { n:'50', unit:' max', label:'Applicants per role', desc:'Hard cap. Your application actually gets read.' },
-       { n:'₹0', unit:'', label:'Free for students', desc:'No fees, no subscriptions. Forever.' }]
-    : [{ n:'6', unit:' max', label:'Candidates per role', desc:'Hard cap. You read 6 outputs, not 400 resumes.' },
-       { n:'Skill', unit:'-first', label:'Not college-first', desc:'Ranked by actual project evidence and skill match.' },
-       { n:'₹0', unit:'', label:'During early access', desc:'No fees while we\'re in invite-only rollout.' },
-       { n:'48', unit:'h', label:'Shortlist turnaround', desc:'From brief posted to shortlist in your inbox.' }];
+    ? [{ n:'5',   unit:'/wk',  label:'Applications per week' },
+       { n:'40',  unit:'%+',   label:'Interview rate' },
+       { n:'50',  unit:' max', label:'Applicants per role' },
+       { n:'₹0',  unit:'',     label:'Always free for students' }]
+    : [{ n:'6',   unit:' max', label:'Candidates per role' },
+       { n:'48',  unit:'h',    label:'Shortlist turnaround' },
+       { n:'₹0',  unit:'',     label:'During early access' },
+       { n:'0',   unit:'',     label:'Resumes you need to read' }];
   return (
-    <div style={{ paddingTop:36 }}>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', borderTop:`1px solid ${T.rule}`, borderBottom:`1px solid ${T.rule}` }}>
+    <div style={{ paddingTop:40, paddingBottom:40, borderBottom:`1px solid ${T.rule}` }}>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)' }}>
         {items.map((s, i) => (
-          <div key={i} style={{ padding:'28px 24px', borderRight: i < 3 ? `1px solid ${T.rule}` : 'none' }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, marginBottom:12 }}>0{i+1} —</div>
-            <div style={{ fontFamily:T.display, fontSize:'clamp(32px,4vw,52px)', letterSpacing:'-0.03em', fontWeight:500, lineHeight:1, marginBottom:6 }}>
-              {s.n}<span style={{ fontSize:'0.5em', color:T.ink2 }}>{s.unit}</span>
+          <div key={i} style={{ textAlign:'center', padding:'0 20px', borderRight: i < 3 ? `1px solid ${T.rule}` : 'none' }}>
+            <div style={{ fontFamily:T.display, fontSize:'clamp(48px,5.5vw,80px)', fontWeight:500, letterSpacing:'-0.04em', lineHeight:1, color:T.ink, marginBottom:10 }}>
+              {s.n}<span style={{ fontSize:'0.45em', color:T.blue, letterSpacing:'-0.02em' }}>{s.unit}</span>
             </div>
-            <div style={{ fontSize:13, fontWeight:500, fontFamily:T.mono, marginBottom:5 }}>{s.label}</div>
-            <div style={{ fontSize:11.5, color:T.ink2, lineHeight:1.5, fontFamily:T.mono }}>{s.desc}</div>
+            <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', lineHeight:1.4 }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -313,58 +311,63 @@ function Stats({ mode }) {
 // ─── PROBLEM ──────────────────────────────────────────────────────────────────
 function Problem({ mode }) {
   const isStudent = mode === 'candidate';
-  const callouts = isStudent
-    ? [{ big:'200+', label:'applications', desc:'sent into the void' },
-       { big:'2', label:'replies',      desc:'received on average' },
-       { big:'0',  label:'feedback',    desc:'or explanation ever given' }]
-    : [{ big:'400+', label:'resumes',   desc:'land on your desk per role' },
-       { big:'2–3w', label:'weeks',     desc:'of founder time spent screening' },
-       { big:'0',    label:'signal',    desc:'on who can actually do the job' }];
+  const chips = isStudent
+    ? [
+        { val:'200+', label:'applications sent', sub:'into the void', pos:{ top:'12%', left:'6%' } },
+        { val:'2',    label:'replies received',  sub:'out of 200',    pos:{ top:'18%', right:'8%' } },
+        { val:'0',    label:'feedback given',    sub:'ever',          pos:{ bottom:'14%', left:'10%' } },
+        { val:'94%',  label:'ghosted',           sub:'no response',   pos:{ bottom:'20%', right:'6%' } },
+      ]
+    : [
+        { val:'400+', label:'resumes per role',   sub:'most look the same', pos:{ top:'12%', left:'6%' } },
+        { val:'3wks', label:'founder time spent', sub:'screening',          pos:{ top:'18%', right:'8%' } },
+        { val:'0',    label:'proof of skill',     sub:'in any CV',          pos:{ bottom:'14%', left:'10%' } },
+        { val:'60%',  label:'wrong hires anyway', sub:'after all that',     pos:{ bottom:'20%', right:'6%' } },
+      ];
+
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }}>
       <div style={css.sectionHead}><span>The Problem</span><span>Sheet 02 / 05</span></div>
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
-        {/* Left: text */}
-        <div style={{ padding:'56px 40px', borderRight:`1px solid ${T.rule}`, display:'flex', flexDirection:'column', justifyContent:'center' }}>
-          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>
-            {isStudent ? 'The candidate experience' : 'The recruiter experience'}
-          </div>
-          <h2 style={{ fontFamily:T.display, fontSize:'clamp(28px,3.5vw,48px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 28px', lineHeight:1.1 }}>
-            {isStudent ? 'Your next opportunity shouldn\'t depend on a piece of paper.' : 'Hiring is broken.'}
-          </h2>
-          <div style={{ fontSize:15, lineHeight:1.75, color:T.ink2, fontFamily:T.mono }}>
-            {isStudent ? (
-              <>
-                <p style={{ margin:'0 0 16px' }}>You built real projects. Learned real skills. Shipped real work.</p>
-                <p style={{ margin:0 }}>Yet you send <span style={{ color:T.blue, fontWeight:500 }}>200 applications</span>, get <span style={{ color:T.blue, fontWeight:500 }}>2 replies</span>, and no explanation — just another resume in another pile. A system that rewards your <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>college name over your code</span>.</p>
-              </>
-            ) : (
-              <>
-                <p style={{ margin:'0 0 16px' }}>You post a role. <span style={{ color:T.blue, fontWeight:500 }}>400 resumes arrive</span>. Most look the same.</p>
-                <p style={{ margin:0 }}>You spend <span style={{ color:T.blue, fontWeight:500 }}>2–3 weeks</span> reading, filtering, screening — and still end up interviewing the wrong people. No proof of skill. No feedback loop. Just a <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>slow, expensive guessing game</span>.</p>
-              </>
-            )}
-          </div>
-        </div>
-        {/* Right: big typographic stats */}
-        <div style={{ display:'flex', flexDirection:'column' }}>
-          {callouts.map((c, i) => (
-            <div key={i} style={{ flex:1, padding:'40px 40px', borderBottom: i < 2 ? `1px solid ${T.rule}` : 'none', display:'flex', flexDirection:'column', justifyContent:'flex-end', position:'relative', minHeight:160 }}>
-              {/* large ghosted number behind */}
-              <div style={{ position:'absolute', top:16, right:32, fontFamily:T.display, fontSize:'clamp(72px,9vw,120px)', fontWeight:700, letterSpacing:'-0.04em', color:'rgba(10,10,15,0.05)', lineHeight:1, userSelect:'none', pointerEvents:'none' }}>
-                {c.big}
-              </div>
-              <div style={{ position:'relative' }}>
-                <div style={{ fontFamily:T.display, fontSize:'clamp(44px,5.5vw,72px)', fontWeight:500, letterSpacing:'-0.035em', lineHeight:1, color:T.ink, marginBottom:10 }}>
-                  {c.big}
-                </div>
-                <div style={{ display:'flex', alignItems:'baseline', gap:10 }}>
-                  <span style={{ fontSize:15, fontWeight:500, fontFamily:T.mono, color:T.ink }}>{c.label}</span>
-                  <span style={{ fontSize:12, color:T.ink2, fontFamily:T.mono }}>{c.desc}</span>
-                </div>
-              </div>
+      <style>{`
+        @keyframes chipFloat0 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
+        @keyframes chipFloat1 { 0%,100%{transform:translateY(-4px)} 50%{transform:translateY(6px)} }
+        @keyframes chipFloat2 { 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(8px)} }
+        @keyframes chipFloat3 { 0%,100%{transform:translateY(4px)} 50%{transform:translateY(-6px)} }
+      `}</style>
+      <div style={{ position:'relative', padding:'72px 28px 80px', minHeight:480, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
+        {/* Floating stat chips */}
+        {chips.map((c, i) => (
+          <div key={i} style={{ position:'absolute', ...c.pos, animation:`chipFloat${i} ${3.5 + i*0.6}s ease-in-out infinite`, zIndex:2 }}>
+            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'12px 18px', minWidth:120, boxShadow:'0 2px 12px rgba(10,10,15,0.08)' }}>
+              <div style={{ fontFamily:T.display, fontSize:'clamp(22px,2.5vw,32px)', fontWeight:600, letterSpacing:'-0.03em', color: i===0||i===2 ? T.blue : T.ink, lineHeight:1, marginBottom:4 }}>{c.val}</div>
+              <div style={{ fontSize:11, fontFamily:T.mono, color:T.ink, fontWeight:500, textTransform:'uppercase', letterSpacing:'0.06em' }}>{c.label}</div>
+              <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{c.sub}</div>
             </div>
-          ))}
+          </div>
+        ))}
+        {/* Centre content */}
+        <div style={{ position:'relative', zIndex:1, maxWidth:580 }}>
+          <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.14em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>
+            {isStudent ? 'The candidate reality' : 'The recruiter reality'}
+          </div>
+          <h2 style={{ fontFamily:T.display, fontSize:'clamp(32px,4.5vw,60px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 22px', lineHeight:1.05, color:T.ink }}>
+            {isStudent
+              ? <>Your next opportunity<br/>shouldn't depend on<br/><em style={{ fontStyle:'italic', color:T.blue }}>a piece of paper.</em></>
+              : <>Hiring is<br/><em style={{ fontStyle:'italic', color:T.blue }}>broken.</em></>}
+          </h2>
+          <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 28px' }}>
+            {isStudent
+              ? <>You built real things. Yet you send <span style={{ color:T.blue, fontWeight:500 }}>200 applications</span>, get <span style={{ color:T.blue, fontWeight:500 }}>2 replies</span>, and no explanation — just a system that rewards your <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>college name over your code.</span></>
+              : <>You post a role. <span style={{ color:T.blue, fontWeight:500 }}>400 resumes arrive.</span> You spend <span style={{ color:T.blue, fontWeight:500 }}>2–3 weeks</span> screening — and still end up with the wrong hire. <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>No proof of skill. No signal.</span></>}
+          </p>
+          {/* inline tags */}
+          <div style={{ display:'flex', gap:8, justifyContent:'center', flexWrap:'wrap' }}>
+            {(isStudent
+              ? ['No portfolio of outcomes','College name &gt; your code','Resume ≠ ability','No feedback loop']
+              : ['Resume ≠ skill proof','No signal','Time wasted','Wrong hires']).map(tag => (
+              <span key={tag} style={{ fontSize:10, padding:'5px 12px', border:`1px solid ${T.rule}`, fontFamily:T.mono, color:T.ink2, letterSpacing:'0.06em', textTransform:'uppercase' }} dangerouslySetInnerHTML={{ __html: tag }}/>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -462,21 +465,39 @@ function HowItWorks({ mode }) {
 
         {/* RIGHT: scrollable step panels */}
         <div>
-          {steps.map((s, i) => (
-            <div key={i} ref={el => stepRefs.current[i] = el}
-              style={{ height:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'28px', borderBottom: i < steps.length - 1 ? `1px solid ${T.rule}` : 'none' }}>
-              <div style={{ background:'rgba(255,255,255,0.55)', border:`1px solid ${T.rule}`, width:'100%', height:'80%', position:'relative', display:'flex', alignItems:'center', justifyContent:'center', transition:'border-color 0.4s', borderColor: activeStep === i ? T.blue : T.rule }}>
-                <div style={{ position:'absolute', top:12, left:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderRight:'none', borderBottom:'none', transition:'border-color 0.4s' }}/>
-                <div style={{ position:'absolute', top:12, right:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderLeft:'none', borderBottom:'none', transition:'border-color 0.4s' }}/>
-                <div style={{ position:'absolute', bottom:12, left:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderRight:'none', borderTop:'none', transition:'border-color 0.4s' }}/>
-                <div style={{ position:'absolute', bottom:12, right:12, width:13, height:13, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, borderLeft:'none', borderTop:'none', transition:'border-color 0.4s' }}/>
-                <div style={{ textAlign:'center', opacity: activeStep === i ? 1 : 0.35, transition:'opacity 0.4s' }}>
-                  <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{s.n} — MEDIA</div>
-                  <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono }}>Image / video / demo</div>
+          {steps.map((s, i) => {
+            // Real product images for candidate side
+            const candidateImgs = [
+              '/mnt/user-data/uploads/ChatGPT_Image_Jun_26__2026__04_26_12_AM.png', // Build — student profile card
+              '/mnt/user-data/uploads/1782428840317_image.png',                       // Get Scored — hunt score UI
+              '/mnt/user-data/uploads/1782428705014_image.png',                       // Get Matched — job listing card
+              '/mnt/user-data/uploads/1782428957441_Screenshot_2026-05-09_114844.png', // Get Hired — offer/interview screen
+            ];
+            const imgSrc = isStudent ? candidateImgs[i] : null;
+            return (
+              <div key={i} ref={el => stepRefs.current[i] = el}
+                style={{ height:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'28px', borderBottom: i < steps.length - 1 ? `1px solid ${T.rule}` : 'none', background: activeStep === i ? 'rgba(26,53,232,0.02)' : 'transparent', transition:'background 0.4s' }}>
+                <div style={{ width:'100%', height:'80%', position:'relative', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden', border:`1px solid ${ activeStep === i ? T.blue : T.rule}`, transition:'border-color 0.4s' }}>
+                  {/* corner marks */}
+                  {[['tl','top:10px;left:10px;border-right:none;border-bottom:none'],['tr','top:10px;right:10px;border-left:none;border-bottom:none'],['bl','bottom:10px;left:10px;border-right:none;border-top:none'],['br','bottom:10px;right:10px;border-left:none;border-top:none']].map(([k,s])=>(
+                    <div key={k} style={{ position:'absolute', width:12, height:12, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, transition:'border-color 0.4s', ...Object.fromEntries(s.split(';').filter(Boolean).map(r=>r.split(':').map(v=>v.trim())).filter(p=>p.length===2)) }}/>
+                  ))}
+                  {imgSrc ? (
+                    <img
+                      src={imgSrc}
+                      alt={s.title}
+                      style={{ maxWidth:'88%', maxHeight:'88%', objectFit:'contain', opacity: activeStep === i ? 1 : 0.45, transition:'opacity 0.5s ease', display:'block' }}
+                    />
+                  ) : (
+                    <div style={{ textAlign:'center', opacity: activeStep === i ? 1 : 0.35, transition:'opacity 0.4s' }}>
+                      <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{s.n} — MEDIA</div>
+                      <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono }}>Image / video / demo</div>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>
