@@ -468,10 +468,10 @@ function HowItWorks({ mode }) {
           {steps.map((s, i) => {
             // Real product images for candidate side
             const candidateImgs = [
-                '/images/step-build.png',    // Build — student profile card
-                '/images/step-scored.png',    // Get Scored — hunt score UI
-                '/images/step-matched.png',  // Get Matched — job listing card
-                '/images/step-hired.png',  // Get Hired — offer/interview screen
+              '/mnt/user-data/uploads/ChatGPT_Image_Jun_26__2026__04_26_12_AM.png', // Build — student profile card
+              '/mnt/user-data/uploads/1782428840317_image.png',                       // Get Scored — hunt score UI
+              '/mnt/user-data/uploads/1782428705014_image.png',                       // Get Matched — job listing card
+              '/mnt/user-data/uploads/1782428957441_Screenshot_2026-05-09_114844.png', // Get Hired — offer/interview screen
             ];
             const imgSrc = isStudent ? candidateImgs[i] : null;
             return (
@@ -505,27 +505,370 @@ function HowItWorks({ mode }) {
   );
 }
 
+// ─── INTERACTIVE STUDENT DEMO ────────────────────────────────────────────────
+const DEMO_JOBS = [
+  { id:'j1', company:'TechFlow AI', logo:'TF', role:'Backend Engineering Intern', stipend:'₹25,000', location:'Remote', duration:'1-3 months', skills:['NODE.JS','POSTGRESQL','REST APIs'], applicants:'23/50', match:88, comp:'Low', breakdown:{ 'Required Skill Match':38, 'Experience Fit':15, 'Consistency Score':9, 'Project Relevance':22 } },
+  { id:'j2', company:'DesignStack', logo:'DS', role:'Full Stack Developer Intern', stipend:'₹20,000', location:'Mumbai', duration:'3 months', skills:['REACT','NODE.JS','MONGODB'], applicants:'12/50', match:84, comp:'Low', breakdown:{ 'Required Skill Match':35, 'Experience Fit':15, 'Consistency Score':8, 'Project Relevance':20 } },
+  { id:'j3', company:'DataMinds', logo:'DM', role:'ML Engineering Intern', stipend:'₹30,000', location:'Bangalore', duration:'6 months', skills:['PYTHON','ML','SQL'], applicants:'45/50', match:61, comp:'High', breakdown:{ 'Required Skill Match':26, 'Experience Fit':15, 'Consistency Score':4, 'Project Relevance':14 } },
+];
+
+function StudentInteractiveDemo() {
+  const [tab, setTab] = useState('home');
+  const [offersTab, setOffersTab] = useState('APPLICATIONS');
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [appliedJobs, setAppliedJobs] = useState([]);
+  const [toast, setToast] = useState(null);
+  const [hasOffer, setHasOffer] = useState(false);
+  const [offerPulse, setOfferPulse] = useState(false);
+  const huntScore = 64;
+
+  const showToast = (msg, color = '#1A7A4A') => {
+    setToast({ msg, color });
+    setTimeout(() => setToast(null), 2800);
+  };
+
+  const handleApply = (job) => {
+    if (appliedJobs.find(j => j.id === job.id)) return;
+    setAppliedJobs(prev => [...prev, { ...job, status:'SENT', appliedAt:'Just now' }]);
+    setSelectedJob(null);
+    showToast(`Applied to ${job.role} ✓`);
+    // After 3s switch to home, after 5s show offer
+    setTimeout(() => { setTab('home'); setOffersTab('APPLICATIONS'); }, 500);
+    setTimeout(() => {
+      setHasOffer(true);
+      setOfferPulse(true);
+      setTimeout(() => setOfferPulse(false), 2000);
+    }, 4000);
+  };
+
+  const D = { // dark theme tokens
+    bg:     '#0C0B09',
+    surface:'#131210',
+    border: 'rgba(255,255,255,0.08)',
+    text:   'rgba(255,255,255,0.85)',
+    muted:  'rgba(255,255,255,0.38)',
+    blue:   '#1A35E8',
+    green:  '#2EAD6A',
+    amber:  '#C9A227',
+  };
+
+  const tabBtn = (id, label, badge) => (
+    <button key={id} onClick={() => { setTab('home'); setOffersTab(id); }}
+      style={{ padding:'10px 0', fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', background:'transparent', border:'none', cursor:'pointer', color: offersTab===id ? D.text : D.muted, borderBottom: offersTab===id ? `2px solid ${D.blue}` : '2px solid transparent', transition:'all 0.2s', display:'flex', alignItems:'center', gap:6 }}>
+      {label}
+      {badge && <span style={{ background: offerPulse ? D.green : D.blue, color:'#fff', fontSize:9, fontWeight:700, padding:'1px 6px', borderRadius:10, transition:'background 0.5s' }}>{badge}</span>}
+    </button>
+  );
+
+  return (
+    <div style={{ background:D.bg, fontFamily:T.mono, position:'relative', borderRadius:0, minHeight:580 }}>
+      <style>{`
+        @keyframes demoToast { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes demoSlideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes demoFadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes offerPop { 0%{transform:scale(1)} 50%{transform:scale(1.04)} 100%{transform:scale(1)} }
+      `}</style>
+
+      {/* Toast */}
+      {toast && (
+        <div style={{ position:'absolute', top:16, left:'50%', transform:'translateX(-50%)', zIndex:99, padding:'10px 20px', background:toast.color, color:'#fff', fontSize:12, fontFamily:T.mono, borderRadius:4, whiteSpace:'nowrap', animation:'demoToast 0.3s ease', pointerEvents:'none', boxShadow:'0 4px 20px rgba(0,0,0,0.4)' }}>
+          {toast.msg}
+        </div>
+      )}
+
+      <div style={{ display:'grid', gridTemplateColumns:'200px 1fr', height:'100%', minHeight:580 }}>
+
+        {/* Sidebar */}
+        <div style={{ background:'#0f0e0c', borderRight:`1px solid ${D.border}`, display:'flex', flexDirection:'column', padding:'20px 0' }}>
+          {/* Logo + score */}
+          <div style={{ padding:'0 16px 20px', borderBottom:`1px solid ${D.border}` }}>
+            <div style={{ fontSize:13, fontWeight:700, letterSpacing:'0.14em', color:D.text, marginBottom:2 }}>▲ HUNT</div>
+            <div style={{ fontSize:9, color:D.muted, letterSpacing:'0.1em' }}>v0.4-BETA</div>
+          </div>
+          {/* User */}
+          <div style={{ padding:'14px 16px', borderBottom:`1px solid ${D.border}` }}>
+            <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:10 }}>
+              <div style={{ width:28, height:28, background:D.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, fontWeight:700, color:'#fff', borderRadius:2 }}>PS</div>
+              <div>
+                <div style={{ fontSize:11, color:D.text, fontWeight:500 }}>Purav Sharma</div>
+                <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em' }}>Student</div>
+              </div>
+            </div>
+            <div style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'8px 10px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+              <div>
+                <div style={{ fontSize:9, color:D.muted, letterSpacing:'0.1em', textTransform:'uppercase' }}>▲ Hunt Score</div>
+                <div style={{ fontSize:9, color:D.muted }}>STRONG</div>
+              </div>
+              <div style={{ fontFamily:T.display, fontSize:26, fontWeight:700, color:D.blue, letterSpacing:'-0.03em' }}>{huntScore}</div>
+            </div>
+          </div>
+          {/* Nav */}
+          <div style={{ padding:'12px 0', flex:1 }}>
+            {[['explore','EXPLORE'],['home','HOME']].map(([id, label]) => (
+              <button key={id} onClick={() => setTab(id)}
+                style={{ width:'100%', padding:'10px 16px', textAlign:'left', background: tab===id ? 'rgba(26,53,232,0.12)' : 'transparent', border:'none', borderLeft: tab===id ? `2px solid ${D.blue}` : '2px solid transparent', color: tab===id ? D.text : D.muted, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', display:'flex', alignItems:'center', gap:10, transition:'all 0.15s' }}>
+                <span style={{ fontSize:13 }}>{id==='explore'?'⊕':'⌂'}</span> {label}
+              </button>
+            ))}
+          </div>
+          <div style={{ padding:'14px 16px', borderTop:`1px solid ${D.border}` }}>
+            <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em' }}>PS · Purav Sharma</div>
+            <div style={{ fontSize:9, color:D.muted, marginTop:2 }}>STUDENT</div>
+          </div>
+        </div>
+
+        {/* Main content */}
+        <div style={{ position:'relative', overflow:'hidden' }}>
+
+          {/* ── EXPLORE TAB ── */}
+          {tab === 'explore' && (
+            <div style={{ padding:'24px', animation:'demoFadeIn 0.3s ease' }}>
+              <div style={{ fontFamily:T.display, fontSize:22, fontWeight:500, color:D.text, marginBottom:4, letterSpacing:'-0.01em' }}>
+                Opportunities <em style={{ fontStyle:'italic', color:D.muted }}>for you.</em>
+              </div>
+              {/* Search bar */}
+              <div style={{ display:'flex', alignItems:'center', gap:10, background:'#1a1916', border:`1px solid ${D.border}`, padding:'8px 14px', marginBottom:16, marginTop:12 }}>
+                <span style={{ color:D.muted, fontSize:13 }}>⌕</span>
+                <span style={{ fontSize:11, color:D.muted, fontFamily:T.mono }}>search roles, companies, skills…</span>
+              </div>
+              <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>{DEMO_JOBS.length} Opportunities</div>
+              {/* Job cards grid */}
+              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
+                {DEMO_JOBS.map(job => {
+                  const applied = appliedJobs.find(j => j.id === job.id);
+                  return (
+                    <div key={job.id} onClick={() => setSelectedJob(job)}
+                      style={{ background:'#1a1916', border:`1px solid ${selectedJob?.id===job.id ? D.blue : D.border}`, padding:'14px', cursor:'pointer', transition:'border-color 0.2s', position:'relative' }}>
+                      <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom:8 }}>
+                        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                          <div style={{ width:24, height:24, background:D.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:9, fontWeight:700, color:'#fff', flexShrink:0 }}>{job.logo}</div>
+                          <div>
+                            <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em' }}>{job.company}</div>
+                            <div style={{ fontSize:12, color:D.text, fontWeight:500, lineHeight:1.2 }}>{job.role}</div>
+                          </div>
+                        </div>
+                        <div style={{ fontFamily:T.display, fontSize:18, fontWeight:700, color: job.match>=75?D.green:D.amber, letterSpacing:'-0.02em', flexShrink:0 }}>{job.match}<span style={{ fontSize:10 }}>%</span></div>
+                      </div>
+                      {/* Match bar */}
+                      <div style={{ height:2, background:'rgba(255,255,255,0.08)', marginBottom:10, borderRadius:1, overflow:'hidden' }}>
+                        <div style={{ height:'100%', width:`${job.match}%`, background: job.match>=75 ? D.green : D.amber, borderRadius:1 }}/>
+                      </div>
+                      <div style={{ display:'flex', gap:12, fontSize:9, color:D.muted, marginBottom:8 }}>
+                        <span>⚑ {job.stipend}</span><span>⊙ {job.location}</span>
+                      </div>
+                      <div style={{ display:'flex', gap:5, flexWrap:'wrap', marginBottom:8 }}>
+                        {job.skills.map(s => <span key={s} style={{ fontSize:8, padding:'2px 7px', border:`1px solid ${D.border}`, color:D.muted, fontFamily:T.mono, letterSpacing:'0.06em' }}>• {s}</span>)}
+                      </div>
+                      <div style={{ fontSize:9, color:D.muted }}>{job.applicants} applicants · <span style={{ color: job.comp==='Low' ? D.green : D.amber }}>{job.comp} comp</span></div>
+                      {applied && <div style={{ position:'absolute', top:8, right:8, fontSize:8, padding:'2px 7px', background:'rgba(46,173,106,0.15)', border:`1px solid ${D.green}`, color:D.green, letterSpacing:'0.06em' }}>APPLIED</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* ── HOME TAB ── */}
+          {tab === 'home' && (
+            <div style={{ padding:'24px', animation:'demoFadeIn 0.3s ease' }}>
+              <div style={{ fontSize:10, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>▲ HOME</div>
+              <div style={{ fontFamily:T.display, fontSize:22, fontWeight:500, color:D.text, marginBottom:20, letterSpacing:'-0.01em' }}>
+                Welcome back, <em style={{ fontStyle:'italic' }}>Purav.</em>
+              </div>
+
+              {/* Profile completion card */}
+              {appliedJobs.length === 0 && (
+                <div style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'16px', marginBottom:20 }}>
+                  <div style={{ fontSize:10, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>▲ IMPORTANT TASKS · 1</div>
+                  <div style={{ fontSize:12, color:D.text, fontWeight:500, marginBottom:4 }}>Complete your profile</div>
+                  <div style={{ fontSize:11, color:D.muted, marginBottom:10 }}>You're 80% done — finish to improve match scores.</div>
+                  <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:6 }}>PROGRESS · <span style={{ color:D.blue }}>80%</span></div>
+                  <div style={{ height:3, background:'rgba(255,255,255,0.08)', borderRadius:1, overflow:'hidden' }}>
+                    <div style={{ height:'100%', width:'80%', background:D.blue, borderRadius:1 }}/>
+                  </div>
+                </div>
+              )}
+
+              {/* Applications tabs */}
+              <div style={{ display:'flex', gap:24, borderBottom:`1px solid ${D.border}`, marginBottom:16 }}>
+                {[['APPLICATIONS','APPLICATIONS'],['OFFERS','OFFERS', hasOffer ? '1' : null],['ASSESSMENTS','ASSESSMENTS'],['SAVED','SAVED']].map(([id,label,badge]) => tabBtn(id,label,badge))}
+              </div>
+
+              {/* Applications list */}
+              {offersTab === 'APPLICATIONS' && (
+                <div>
+                  {appliedJobs.length === 0 ? (
+                    <div style={{ textAlign:'center', padding:'40px 20px', color:D.muted, fontSize:12 }}>
+                      No applications yet —{' '}
+                      <button onClick={() => setTab('explore')} style={{ background:'transparent', border:'none', color:D.blue, cursor:'pointer', fontSize:12, fontFamily:T.mono, textDecoration:'underline' }}>explore roles</button>
+                    </div>
+                  ) : (
+                    <div>
+                      <div style={{ display:'grid', gridTemplateColumns:'1fr auto auto auto', gap:16, padding:'8px 0', fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', borderBottom:`1px solid ${D.border}`, marginBottom:6 }}>
+                        <span>Role</span><span>Applied</span><span>Status</span><span>Match</span>
+                      </div>
+                      {appliedJobs.map((job, i) => (
+                        <div key={i} style={{ display:'grid', gridTemplateColumns:'1fr auto auto auto', gap:16, padding:'12px 0', borderBottom:`1px solid ${D.border}`, alignItems:'center', animation:'demoFadeIn 0.4s ease' }}>
+                          <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                            <div style={{ width:22, height:22, background:D.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:8, fontWeight:700, color:'#fff' }}>{job.logo}</div>
+                            <div>
+                              <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.06em' }}>{job.company}</div>
+                              <div style={{ fontSize:11, color:D.text }}>{job.role}</div>
+                            </div>
+                          </div>
+                          <span style={{ fontSize:10, color:D.muted }}>{job.appliedAt}</span>
+                          <span style={{ fontSize:9, padding:'2px 8px', background:'rgba(201,162,39,0.12)', border:`1px solid rgba(201,162,39,0.3)`, color:D.amber, letterSpacing:'0.06em' }}>⊙ {job.status}</span>
+                          <span style={{ fontFamily:T.display, fontSize:15, color:D.green, fontWeight:600 }}>{job.match}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Offers tab */}
+              {offersTab === 'OFFERS' && (
+                <div style={{ animation:'demoFadeIn 0.35s ease' }}>
+                  {!hasOffer ? (
+                    <div style={{ textAlign:'center', padding:'40px 20px', color:D.muted, fontSize:12 }}>No offers yet.</div>
+                  ) : (
+                    <div style={{ background:'rgba(46,173,106,0.06)', border:`1px solid rgba(46,173,106,0.25)`, padding:'16px', animation: offerPulse ? 'offerPop 0.5s ease' : 'demoFadeIn 0.4s ease' }}>
+                      <div style={{ fontSize:9, color:D.green, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12, display:'flex', alignItems:'center', gap:6 }}>
+                        <span>⚑</span> OFFER RECEIVED
+                      </div>
+                      <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:14 }}>
+                        <div style={{ width:28, height:28, background:'#333', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:700, color:'#fff' }}>T</div>
+                        <div>
+                          <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em' }}>TOODLERS</div>
+                          <div style={{ fontSize:13, color:D.text, fontWeight:500 }}>Python Developer</div>
+                          <div style={{ fontSize:9, color:D.muted, marginTop:2 }}>⚑ 25000/month · ⊙ Jaipur · ○ 3</div>
+                        </div>
+                      </div>
+                      <div style={{ display:'flex', gap:8 }}>
+                        <button onClick={() => showToast('Interview confirmed! 🎉', '#1A7A4A')} style={{ padding:'8px 16px', background:D.green, color:'#fff', border:'none', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>⊙ ACCEPT OFFER</button>
+                        <button style={{ padding:'8px 16px', background:'transparent', color:D.muted, border:`1px solid ${D.border}`, fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>REQUEST MORE TIME</button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {(offersTab === 'ASSESSMENTS' || offersTab === 'SAVED') && (
+                <div style={{ textAlign:'center', padding:'40px 20px', color:D.muted, fontSize:12 }}>Nothing here yet.</div>
+              )}
+            </div>
+          )}
+
+          {/* ── JOB SIDEBAR ── */}
+          {selectedJob && (
+            <div style={{ position:'absolute', top:0, right:0, bottom:0, width:'55%', background:'#0f0e0c', borderLeft:`1px solid ${D.border}`, overflowY:'auto', animation:'demoSlideIn 0.3s cubic-bezier(0.22,1,0.36,1)', zIndex:10 }}>
+              <div style={{ padding:'14px 16px', borderBottom:`1px solid ${D.border}`, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+                <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em' }}>▲ LISTING / #{selectedJob.id.toUpperCase()}</div>
+                <div style={{ display:'flex', gap:10 }}>
+                  <button onClick={() => setSelectedJob(null)} style={{ background:'transparent', border:'none', color:D.muted, cursor:'pointer', fontSize:16, lineHeight:1 }}>×</button>
+                </div>
+              </div>
+              <div style={{ padding:'16px' }}>
+                {/* Company + role */}
+                <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:16 }}>
+                  <div style={{ width:32, height:32, background:D.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:700, color:'#fff' }}>{selectedJob.logo}</div>
+                  <div>
+                    <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em' }}>{selectedJob.company}</div>
+                    <div style={{ fontFamily:T.display, fontSize:16, color:D.text, fontWeight:600, letterSpacing:'-0.01em' }}>{selectedJob.role}</div>
+                  </div>
+                </div>
+                <div style={{ display:'flex', gap:8, marginBottom:14 }}>
+                  <span style={{ fontSize:9, padding:'3px 8px', border:`1px solid ${D.border}`, color:D.muted, textTransform:'uppercase', letterSpacing:'0.06em' }}>PAID INTERNSHIP</span>
+                  {appliedJobs.find(j=>j.id===selectedJob.id) && <span style={{ fontSize:9, padding:'3px 8px', border:`1px solid ${D.green}`, color:D.green, textTransform:'uppercase', letterSpacing:'0.06em' }}>✓ APPLIED</span>}
+                </div>
+                {/* Match score bar */}
+                <div style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'14px', marginBottom:14 }}>
+                  <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:8 }}>
+                    <div style={{ fontFamily:T.display, fontSize:32, fontWeight:700, color: selectedJob.match>=75?D.green:D.amber, letterSpacing:'-0.03em' }}>{selectedJob.match}<span style={{ fontSize:16 }}>%</span></div>
+                    <div style={{ textAlign:'right' }}>
+                      <div style={{ fontSize:10, color:D.green, fontWeight:500, textTransform:'uppercase', letterSpacing:'0.06em' }}>{selectedJob.comp} COMPETITION</div>
+                      <div style={{ fontSize:9, color:D.muted }}>0/50 slots</div>
+                    </div>
+                  </div>
+                  <div style={{ position:'relative', height:4, background:'rgba(255,255,255,0.08)', borderRadius:2, overflow:'hidden' }}>
+                    <div style={{ position:'absolute', left:0, top:0, height:'100%', width:`${selectedJob.match}%`, background: selectedJob.match>=75?D.green:D.amber, borderRadius:2 }}/>
+                  </div>
+                  <div style={{ display:'flex', justifyContent:'space-between', fontSize:8, color:D.muted, marginTop:4 }}>
+                    <span>0</span><span>MATCH SCORE</span><span>100</span>
+                  </div>
+                </div>
+                {/* Details grid */}
+                <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:1, marginBottom:14 }}>
+                  {[['STIPEND',selectedJob.stipend],['DURATION',selectedJob.duration],['LOCATION',selectedJob.location],['OPEN SLOTS','1/50 slots']].map(([k,v])=>(
+                    <div key={k} style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'10px 12px' }}>
+                      <div style={{ fontSize:8, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>{k}</div>
+                      <div style={{ fontSize:12, color:D.text }}>{v}</div>
+                    </div>
+                  ))}
+                </div>
+                {/* Match breakdown */}
+                <div style={{ marginBottom:16 }}>
+                  <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:10 }}>▲ MATCH BREAKDOWN</div>
+                  {Object.entries(selectedJob.breakdown).map(([k,v]) => (
+                    <div key={k} style={{ marginBottom:8 }}>
+                      <div style={{ display:'flex', justifyContent:'space-between', fontSize:10, color:D.muted, marginBottom:3 }}>
+                        <span>{k}</span><span style={{ color:D.blue }}>{v}%</span>
+                      </div>
+                      <div style={{ height:2, background:'rgba(255,255,255,0.06)', borderRadius:1, overflow:'hidden' }}>
+                        <div style={{ height:'100%', width:`${v}%`, background:D.blue, borderRadius:1 }}/>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {/* Apply button */}
+                {!appliedJobs.find(j=>j.id===selectedJob.id) ? (
+                  <button onClick={() => handleApply(selectedJob)}
+                    style={{ width:'100%', padding:'12px', background:D.blue, color:'#fff', border:'none', fontSize:12, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', fontWeight:500 }}>
+                    APPLY NOW →
+                  </button>
+                ) : (
+                  <div style={{ width:'100%', padding:'12px', background:'rgba(46,173,106,0.1)', border:`1px solid ${D.green}`, color:D.green, fontSize:12, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', textAlign:'center' }}>
+                    ✓ APPLICATION SENT
+                  </div>
+                )}
+                <div style={{ fontSize:10, color:D.muted, textAlign:'center', marginTop:10, lineHeight:1.6 }}>
+                  Eligible to apply — you'll use 1 of your 5 weekly slots
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── DEMO SECTION ─────────────────────────────────────────────────────────────
 function DemoSection({ mode }) {
   const isStudent = mode === 'candidate';
   return (
-    <section style={{ paddingBottom:48, borderBottom:`1px solid ${T.rule}` }} id="roles-sec">
+    <section style={{ borderBottom:`1px solid ${T.rule}` }} id="roles-sec">
       <div style={{ padding:'0 28px' }}>
-        <div style={{ background:T.paper2, borderBottom:`1px solid ${T.rule}`, borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, borderTop:`1px solid ${T.rule}`, padding:'10px 16px', display:'flex', alignItems:'center', gap:8 }}>
+        <div style={{ background:'#1a1916', borderBottom:`1px solid rgba(255,255,255,0.08)`, borderLeft:`1px solid rgba(255,255,255,0.08)`, borderRight:`1px solid rgba(255,255,255,0.08)`, borderTop:`1px solid rgba(255,255,255,0.08)`, padding:'10px 16px', display:'flex', alignItems:'center', gap:8 }}>
           <div style={{ display:'flex', gap:5 }}>
             {['#FF5F57','#FEBC2E','#28C840'].map((c,i)=><div key={i} style={{ width:10, height:10, borderRadius:'50%', background:c }}/>)}
           </div>
-          <div style={{ flex:1, background:'rgba(255,255,255,0.6)', border:`1px solid ${T.rule}`, padding:'4px 10px', fontSize:10, color:T.ink2, marginLeft:8, fontFamily:T.mono }}>
-            {isStudent ? 'hunt.so/swipe' : 'hunt.so/recruiter/demo'}
+          <div style={{ flex:1, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.08)', padding:'4px 10px', fontSize:10, color:'rgba(255,255,255,0.35)', marginLeft:8, fontFamily:T.mono }}>
+            {isStudent ? 'hunt-v0.vercel.app/studentdashboard' : 'hunt-v0.vercel.app/recruiterdashboard'}
           </div>
         </div>
-        <div style={{ border:`1px solid ${T.rule}`, borderTop:'none', background:'rgba(255,255,255,0.4)', display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, position:'relative' }}>
-          {/* only bottom corners on the box itself */}
-          <div style={{ position:'absolute', bottom:14, left:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderRight:'none', borderTop:'none' }}/>
-          <div style={{ position:'absolute', bottom:14, right:14, width:14, height:14, border:`1.5px solid ${T.blue}`, borderLeft:'none', borderTop:'none' }}/>
-          
+        <div style={{ border:'1px solid rgba(255,255,255,0.08)', borderTop:'none' }}>
+          {isStudent ? <StudentInteractiveDemo/> : (
+            <div style={{ background:'#0C0B09', minHeight:520, display:'flex', alignItems:'center', justifyContent:'center' }}>
+              <div style={{ textAlign:'center' }}>
+                <div style={{ fontSize:9, color:'rgba(26,53,232,0.8)', letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>RECRUITER DEMO — COMING SOON</div>
+                <p style={{ fontSize:13, color:'rgba(255,255,255,0.38)', fontFamily:T.mono, margin:0 }}>Startup side demo in progress</p>
+              </div>
+            </div>
+          )}
         </div>
       </div>
+      <div style={{ height:40 }}/>
     </section>
   );
 }
