@@ -57,6 +57,10 @@ const css = {
     position: 'relative', background: T.paper,
   },
   sectionHead: {
+    position: 'sticky',
+    top: 57,
+    zIndex: 40,
+    background: T.paper,
     display: 'flex', justifyContent: 'space-between',
     padding: '12px 28px', borderBottom: `1px solid ${T.rule}`,
     fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '0.12em',
@@ -311,42 +315,62 @@ function Stats({ mode }) {
 // ─── PROBLEM ──────────────────────────────────────────────────────────────────
 function Problem({ mode }) {
   const isStudent = mode === 'candidate';
-  const chips = isStudent
-    ? [
-        { val:'200+', label:'applications sent', sub:'into the void', pos:{ top:'12%', left:'6%' } },
-        { val:'2',    label:'replies received',  sub:'out of 200',    pos:{ top:'18%', right:'8%' } },
-        { val:'0',    label:'feedback given',    sub:'ever',          pos:{ bottom:'14%', left:'10%' } },
-        { val:'94%',  label:'ghosted',           sub:'no response',   pos:{ bottom:'20%', right:'6%' } },
-      ]
-    : [
-        { val:'400+', label:'resumes per role',   sub:'most look the same', pos:{ top:'12%', left:'6%' } },
-        { val:'3wks', label:'founder time spent', sub:'screening',          pos:{ top:'18%', right:'8%' } },
-        { val:'0',    label:'proof of skill',     sub:'in any CV',          pos:{ bottom:'14%', left:'10%' } },
-        { val:'60%',  label:'wrong hires anyway', sub:'after all that',     pos:{ bottom:'20%', right:'6%' } },
-      ];
+
+  // Floating icons — hunt-themed SVG chips
+  const studentIcons = [
+    { icon:'📄', label:'Resume #247', sub:'of 400 ignored', pos:{ top:'8%', left:'5%' }, anim:0 },
+    { icon:'⏱', label:'2 weeks later', sub:'no reply', pos:{ top:'12%', right:'6%' }, anim:1 },
+    { icon:'🎓', label:'Tier-1 only', sub:'screened out', pos:{ bottom:'18%', left:'7%' }, anim:2 },
+    { icon:'❌', label:'Rejected', sub:'no reason given', pos:{ bottom:'10%', right:'5%' }, anim:3 },
+    { icon:'📊', label:'CGPA: 7.8', sub:'not good enough', pos:{ top:'45%', left:'3%' }, anim:0 },
+    { icon:'📬', label:'0 callbacks', sub:'this week', pos:{ top:'55%', right:'4%' }, anim:2 },
+  ];
+  const startupIcons = [
+    { icon:'📋', label:'400 resumes', sub:'in one afternoon', pos:{ top:'8%', left:'5%' }, anim:0 },
+    { icon:'🔍', label:'Screening call', sub:'wrong fit anyway', pos:{ top:'12%', right:'6%' }, anim:1 },
+    { icon:'📅', label:'2–3 weeks', sub:'just to shortlist', pos:{ bottom:'18%', left:'7%' }, anim:2 },
+    { icon:'💸', label:'Wrong hire', sub:'costs 3× the salary', pos:{ bottom:'10%', right:'5%' }, anim:3 },
+    { icon:'🤷', label:'No signal', sub:'resume ≠ skill', pos:{ top:'45%', left:'3%' }, anim:1 },
+    { icon:'🔄', label:'Start over', sub:'again', pos:{ top:'55%', right:'4%' }, anim:3 },
+  ];
+  const icons = isStudent ? studentIcons : startupIcons;
 
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }}>
       <div style={css.sectionHead}><span>The Problem</span><span>Sheet 02 / 05</span></div>
       <style>{`
-        @keyframes chipFloat0 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
-        @keyframes chipFloat1 { 0%,100%{transform:translateY(-4px)} 50%{transform:translateY(6px)} }
-        @keyframes chipFloat2 { 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(8px)} }
-        @keyframes chipFloat3 { 0%,100%{transform:translateY(4px)} 50%{transform:translateY(-6px)} }
+        @keyframes chipFloat0 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-10px)} }
+        @keyframes chipFloat1 { 0%,100%{transform:translateY(-5px)} 50%{transform:translateY(7px)} }
+        @keyframes chipFloat2 { 0%,100%{transform:translateY(-3px)} 50%{transform:translateY(9px)} }
+        @keyframes chipFloat3 { 0%,100%{transform:translateY(5px)} 50%{transform:translateY(-7px)} }
+        @keyframes lineFloat  { 0%,100%{opacity:0.06} 50%{opacity:0.14} }
       `}</style>
-      <div style={{ position:'relative', padding:'72px 28px 80px', minHeight:480, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
-        {/* Floating stat chips */}
-        {chips.map((c, i) => (
-          <div key={i} style={{ position:'absolute', ...c.pos, animation:`chipFloat${i} ${3.5 + i*0.6}s ease-in-out infinite`, zIndex:2 }}>
-            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'12px 18px', minWidth:120, boxShadow:'0 2px 12px rgba(10,10,15,0.08)' }}>
-              <div style={{ fontFamily:T.display, fontSize:'clamp(22px,2.5vw,32px)', fontWeight:600, letterSpacing:'-0.03em', color: i===0||i===2 ? T.blue : T.ink, lineHeight:1, marginBottom:4 }}>{c.val}</div>
-              <div style={{ fontSize:11, fontFamily:T.mono, color:T.ink, fontWeight:500, textTransform:'uppercase', letterSpacing:'0.06em' }}>{c.label}</div>
-              <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{c.sub}</div>
+      <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
+
+        {/* Background decorative lines */}
+        <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none' }} preserveAspectRatio="none">
+          <line x1="20%" y1="0" x2="35%" y2="100%" stroke={T.blue} strokeWidth="0.5" style={{ animation:'lineFloat 4s ease-in-out infinite' }}/>
+          <line x1="80%" y1="0" x2="65%" y2="100%" stroke={T.blue} strokeWidth="0.5" style={{ animation:'lineFloat 4s ease-in-out infinite 1s' }}/>
+          <line x1="50%" y1="0" x2="50%" y2="100%" stroke={T.rule} strokeWidth="1" strokeDasharray="4 8" style={{ animation:'lineFloat 6s ease-in-out infinite 0.5s' }}/>
+          <circle cx="50%" cy="50%" r="200" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.08"/>
+          <circle cx="50%" cy="50%" r="300" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.05"/>
+        </svg>
+
+        {/* Floating icon chips */}
+        {icons.map((ic, i) => (
+          <div key={i} style={{ position:'absolute', ...ic.pos, animation:`chipFloat${ic.anim} ${3.8 + i*0.5}s ease-in-out infinite`, zIndex:2 }}>
+            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'10px 14px', minWidth:110, boxShadow:'0 2px 16px rgba(10,10,15,0.07)', display:'flex', alignItems:'center', gap:8 }}>
+              <span style={{ fontSize:18, lineHeight:1, flexShrink:0 }}>{ic.icon}</span>
+              <div style={{ textAlign:'left' }}>
+                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:500, lineHeight:1.2 }}>{ic.label}</div>
+                <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{ic.sub}</div>
+              </div>
             </div>
           </div>
         ))}
+
         {/* Centre content */}
-        <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:580 }}>
+        <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:560 }}>
           <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.14em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>
             {isStudent ? 'The candidate reality' : 'The recruiter reality'}
           </div>
@@ -360,12 +384,11 @@ function Problem({ mode }) {
               ? <>You built real things. Yet you send <span style={{ color:T.blue, fontWeight:500 }}>200 applications</span>, get <span style={{ color:T.blue, fontWeight:500 }}>2 replies</span>, and no explanation — just a system that rewards your <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>college name over your code.</span></>
               : <>You post a role. <span style={{ color:T.blue, fontWeight:500 }}>400 resumes arrive.</span> You spend <span style={{ color:T.blue, fontWeight:500 }}>2–3 weeks</span> screening — and still end up with the wrong hire. <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>No proof of skill. No signal.</span></>}
           </p>
-          {/* inline tags */}
           <div style={{ display:'flex', gap:8, justifyContent:'center', flexWrap:'wrap' }}>
             {(isStudent
-              ? ['No portfolio of outcomes','College name &gt; your code','Resume ≠ ability','No feedback loop']
+              ? ['No portfolio of outcomes','College name > your code','Resume ≠ ability','No feedback loop']
               : ['Resume ≠ skill proof','No signal','Time wasted','Wrong hires']).map(tag => (
-              <span key={tag} style={{ fontSize:10, padding:'5px 12px', border:`1px solid ${T.rule}`, fontFamily:T.mono, color:T.ink2, letterSpacing:'0.06em', textTransform:'uppercase' }} dangerouslySetInnerHTML={{ __html: tag }}/>
+              <span key={tag} style={{ fontSize:10, padding:'5px 12px', border:`1px solid ${T.rule}`, fontFamily:T.mono, color:T.ink2, letterSpacing:'0.06em', textTransform:'uppercase' }}>{tag}</span>
             ))}
           </div>
         </div>
@@ -468,30 +491,26 @@ function HowItWorks({ mode }) {
           {steps.map((s, i) => {
             // Real product images for candidate side
             const candidateImgs = [
-              '/images/step-build.png',
-              '/images/step-scored.png',
-              '/images/step-matched.png',
-              '/images/step-hired.png',
+              '/mnt/user-data/uploads/ChatGPT_Image_Jun_26__2026__04_26_12_AM.png', // Build — student profile card
+              '/mnt/user-data/uploads/1782428840317_image.png',                       // Get Scored — hunt score UI
+              '/mnt/user-data/uploads/1782428705014_image.png',                       // Get Matched — job listing card
+              '/mnt/user-data/uploads/1782428957441_Screenshot_2026-05-09_114844.png', // Get Hired — offer/interview screen
             ];
             const imgSrc = isStudent ? candidateImgs[i] : null;
             return (
               <div key={i} ref={el => stepRefs.current[i] = el}
-                style={{ height:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'28px', borderBottom: i < steps.length - 1 ? `1px solid ${T.rule}` : 'none', background: activeStep === i ? 'rgba(26,53,232,0.02)' : 'transparent', transition:'background 0.4s' }}>
-                <div style={{ width:'100%', height:'80%', position:'relative', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden', border:`1px solid ${ activeStep === i ? T.blue : T.rule}`, transition:'border-color 0.4s' }}>
-                  {/* corner marks */}
-                  {[['tl','top:10px;left:10px;border-right:none;border-bottom:none'],['tr','top:10px;right:10px;border-left:none;border-bottom:none'],['bl','bottom:10px;left:10px;border-right:none;border-top:none'],['br','bottom:10px;right:10px;border-left:none;border-top:none']].map(([k,s])=>(
-                    <div key={k} style={{ position:'absolute', width:12, height:12, border:`1.5px solid ${activeStep === i ? T.blue : T.rule}`, transition:'border-color 0.4s', ...Object.fromEntries(s.split(';').filter(Boolean).map(r=>r.split(':').map(v=>v.trim())).filter(p=>p.length===2)) }}/>
-                  ))}
+                style={{ height:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'28px', borderBottom: i < steps.length - 1 ? `1px solid ${T.rule}` : 'none' }}>
+                <div style={{ width:'100%', height:'80%', position:'relative', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden' }}>
                   {imgSrc ? (
                     <img
                       src={imgSrc}
                       alt={s.title}
-                      style={{ maxWidth:'88%', maxHeight:'88%', objectFit:'contain', opacity: activeStep === i ? 1 : 0.45, transition:'opacity 0.5s ease', display:'block' }}
+                      style={{ maxWidth:'92%', maxHeight:'92%', objectFit:'contain', display:'block' }}
                     />
                   ) : (
-                    <div style={{ textAlign:'center', opacity: activeStep === i ? 1 : 0.35, transition:'opacity 0.4s' }}>
+                    <div style={{ textAlign:'center', color:T.ink2 }}>
                       <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{s.n} — MEDIA</div>
-                      <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono }}>Image / video / demo</div>
+                      <div style={{ fontSize:11, fontFamily:T.mono }}>Image / video / demo</div>
                     </div>
                   )}
                 </div>
@@ -513,7 +532,7 @@ const DEMO_JOBS = [
 ];
 
 function StudentInteractiveDemo() {
-  const [tab, setTab] = useState('home');
+  const [tab, setTab] = useState('explore');
   const [offersTab, setOffersTab] = useState('APPLICATIONS');
   const [selectedJob, setSelectedJob] = useState(null);
   const [appliedJobs, setAppliedJobs] = useState([]);
@@ -1356,41 +1375,41 @@ const FOOTER_LINKS = {
 };
 
 function Footer({ navigate }) {
-  const linkStyle = { color:T.ink2, textDecoration:'none', fontSize:12, fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
+  const linkStyle = { color:'rgba(255,255,255,0.55)', textDecoration:'none', fontSize:12, fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
   return (
-    <footer style={{ padding:'40px 28px 28px', borderTop:`1px solid ${T.rule}`, background:T.paper }}>
+    <footer style={{ padding:'48px 28px 28px', background:T.ink, position:'relative' }}>
       <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32 }}>
         <div>
-          <HuntLogo height={26} bg={T.paper}/>
-          <div style={{ fontSize:12, color:T.ink2, maxWidth:280, lineHeight:1.6, marginTop:14, fontFamily:T.mono }}>Hiring, disassembled. A platform where output outranks the résumé.</div>
-          <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginTop:18 }}>Made in BLR · 2026</div>
+          <HuntLogo height={26} bg={T.ink}/>
+          <div style={{ fontSize:12, color:'rgba(255,255,255,0.45)', maxWidth:280, lineHeight:1.6, marginTop:14, fontFamily:T.mono }}>Hiring, disassembled. A platform where output outranks the résumé.</div>
+          <div style={{ fontSize:10, color:'rgba(255,255,255,0.3)', textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginTop:18 }}>Made in BLR · 2026</div>
         </div>
         {Object.entries(FOOTER_LINKS).map(([head, links]) => (
           <div key={head}>
-            <div style={{ fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:14, color:T.ink }}>{head}</div>
+            <div className="hunt-footer-head" style={{ color:'rgba(255,255,255,0.9)' }}>{head}</div>
             <ul style={{ listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:9 }}>
               {Object.entries(links).map(([label, href]) => (
                 <li key={label}>
                   {label === 'About'
                     ? <button onClick={() => navigate('/about')} style={{ ...linkStyle, background:'transparent', border:'none', padding:0 }}
-                        onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{label}</button>
+                        onMouseEnter={e=>e.currentTarget.style.color='#fff'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.55)'}>{label}</button>
                     : href.startsWith('http')
                       ? <a href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}
-                          onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{label}</a>
+                          onMouseEnter={e=>e.currentTarget.style.color='#fff'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.55)'}>{label}</a>
                       : <a href={href} style={linkStyle}
-                          onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{label}</a>}
+                          onMouseEnter={e=>e.currentTarget.style.color='#fff'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.55)'}>{label}</a>}
                 </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:20, borderTop:`1px solid ${T.rule}`, fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', color:T.ink2, fontFamily:T.mono, flexWrap:'wrap', gap:12 }}>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:20, borderTop:'1px solid rgba(255,255,255,0.1)', fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', color:'rgba(255,255,255,0.3)', fontFamily:T.mono, flexWrap:'wrap', gap:12 }}>
         <div>© 2026 HUNT · All Rights Reserved</div>
         <div style={{ display:'flex', gap:20 }}>
           {['Privacy Policy','Terms & Conditions','Cookie Policy'].map(l => (
-            <a key={l} href="#" style={{ color:T.ink2, textDecoration:'none', fontSize:10, fontFamily:T.mono, transition:'color 0.15s' }}
-              onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink2}>{l}</a>
+            <a key={l} href="#" style={{ color:'rgba(255,255,255,0.3)', textDecoration:'none', fontSize:10, fontFamily:T.mono, transition:'color 0.15s' }}
+              onMouseEnter={e=>e.currentTarget.style.color='rgba(255,255,255,0.7)'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.3)'}>{l}</a>
           ))}
         </div>
       </div>
@@ -1487,7 +1506,33 @@ export default function LandingPage() {
         html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased}
         ::selection{background:${T.hl};color:${T.ink}}
 
-        /* ── SCROLL REVEAL SYSTEM ── */
+        /* ── STICKY SECTION HEADS ── */
+        .hunt-section-head-sticky {
+          position: sticky;
+          top: 57px;
+          z-index: 40;
+          background: ${T.paper};
+          border-bottom: 1px solid ${T.rule};
+          display: flex;
+          justify-content: space-between;
+          padding: 12px 28px;
+          font-size: 10.5px;
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          color: ${T.ink2};
+          font-family: ${T.mono};
+        }
+
+        /* ── FOOTER HEADING BOLD ── */
+        .hunt-footer-head {
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          font-family: ${T.mono};
+          margin-bottom: 14px;
+          color: ${T.ink};
+          font-weight: 700;
+        }
         .hunt-reveal {
           opacity: 0;
           transform: translateY(28px);
@@ -1567,7 +1612,7 @@ export default function LandingPage() {
 
       <ScrollRevealInit/>
 
-      <div className="hunt-page-in" style={{ maxWidth:1100, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
+      <div className="hunt-page-in" style={{ maxWidth:1240, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
         <Hero mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} onFounder={handleTalkToFounder}/>
         <DemoSection mode={mode}/>
