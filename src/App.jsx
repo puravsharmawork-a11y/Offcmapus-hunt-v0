@@ -152,20 +152,20 @@ function App() {
 
         {/* Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
 
-      <Route path="/briefs"        element={<BriefsPage/>}/>
-      <Route path="/pricing"       element={<PricingPage/>}/>
-      <Route path="/research"      element={<ResearchPage/>}/>
-      <Route path="/post-role"     element={<PostRolePage/>}/>
-      <Route path="/case-studies"  element={<CaseStudiesPage/>}/>
-      <Route path="/enterprise"    element={<EnterprisePage/>}/>
-      <Route path="/guide"         element={<GuidePage/>}/>
-      <Route path="/manifesto"     element={<ManifestoPage/>}/>
-      <Route path="/privacy"       element={<PrivacyPage/>}/>
-      <Route path="/terms"         element={<TermsPage/>}/>
-      <Route path="/cookies"       element={<CookiesPage/>}/>
-      
+        <Route path="/briefs"        element={<BriefsPage/>}/>
+        <Route path="/pricing"       element={<PricingPage/>}/>
+        <Route path="/research"      element={<ResearchPage/>}/>
+        <Route path="/post-role"     element={<PostRolePage/>}/>
+        <Route path="/case-studies"  element={<CaseStudiesPage/>}/>
+        <Route path="/enterprise"    element={<EnterprisePage/>}/>
+        <Route path="/guide"         element={<GuidePage/>}/>
+        <Route path="/manifesto"     element={<ManifestoPage/>}/>
+        <Route path="/privacy"       element={<PrivacyPage/>}/>
+        <Route path="/terms"         element={<TermsPage/>}/>
+        <Route path="/cookies"       element={<CookiesPage/>}/>
+        
+      </Routes>
     </BrowserRouter>
   );
 }
