@@ -13,6 +13,7 @@ import RecruiterDashboard from './components/RecruiterDashboard';
 import ApplyPage from './components/ApplyPage';
 import AdminDashboard from './components/AdminDashboard';
 import AboutPage from './components/AboutPage';
+import { BriefsPage, PricingPage, ResearchPage, PostRolePage, CaseStudiesPage, EnterprisePage, GuidePage, ManifestoPage, PrivacyPage, TermsPage, CookiesPage } from './components/PlaceholderPages';
 
 // ─── SmartRedirect ─────────────────────────────────────────────────────────────
 // Runs when a logged-in user hits "/" directly (bookmark, back button, etc.)
@@ -152,6 +153,19 @@ function App() {
         {/* Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+
+      <Route path="/briefs"        element={<BriefsPage/>}/>
+      <Route path="/pricing"       element={<PricingPage/>}/>
+      <Route path="/research"      element={<ResearchPage/>}/>
+      <Route path="/post-role"     element={<PostRolePage/>}/>
+      <Route path="/case-studies"  element={<CaseStudiesPage/>}/>
+      <Route path="/enterprise"    element={<EnterprisePage/>}/>
+      <Route path="/guide"         element={<GuidePage/>}/>
+      <Route path="/manifesto"     element={<ManifestoPage/>}/>
+      <Route path="/privacy"       element={<PrivacyPage/>}/>
+      <Route path="/terms"         element={<TermsPage/>}/>
+      <Route path="/cookies"       element={<CookiesPage/>}/>
+      
     </BrowserRouter>
   );
 }
