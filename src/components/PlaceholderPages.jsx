@@ -209,9 +209,9 @@ export function ManifestoPage() {
           {[
             'The resume is fiction. A single page, crafted to pass a six-second scan. Graded on college name. Filtered by keyword. It has nothing to do with whether someone can actually do the work.',
             'We built HUNT because hiring is broken — for both sides. Students who can build real things get ignored. Startups spend weeks screening the wrong people. Nobody wins.',
-            'HUNT is a different bet. Ship proof, not paper. Your GitHub, your projects, your output — that's your application. A Hunt Score built from evidence, not keywords.',
+            'HUNT is a different bet. Ship proof, not paper. Your GitHub, your projects, your output — thats your application. A Hunt Score built from evidence, not keywords.',
             'For startups, it means getting 6 ranked candidates instead of 400 resumes. Each with a verified score, project evidence, and a match breakdown. Hire in days, not months.',
-            'We believe the best signal of what someone can do is what they've already done. We're building the infrastructure to make that the default.',
+            'We believe the best signal of what someone can do is what they have already done. We are building the infrastructure to make that the default.',
           ].map((para, i) => (
             <p key={i} style={{ fontSize:15, color: i===0 ? T.ink : T.ink2, lineHeight:1.75, fontFamily:T.mono, margin:'0 0 24px', fontWeight: i===0 ? 500 : 400 }}>{para}</p>
           ))}
