@@ -189,7 +189,7 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
         <HuntLogo height={28} bg={T.paper}/>
       </div>
       {/* Absolutely centred links */}
-      <div style={{ position:'absolute', left:'50%', transform:'translateX(-50%)', display:'flex', gap:22 }}>
+      <div style={{ position:'absolute', left:'50%', transform:'translateX(-50%)', display:'flex', gap:22, whiteSpace:'nowrap' }}>
         <a href="#how" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>How it works</a>
         <a href="#roles-sec" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>Roles</a>
         <a href="#why" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>Why HUNT</a>
@@ -313,25 +313,40 @@ function Stats({ mode }) {
 }
 
 // ─── PROBLEM ──────────────────────────────────────────────────────────────────
+// Minimal SVG icon components — no emoji, clean geometric
+const ProblemIcons = {
+  Resume: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="5" y1="5" x2="13" y2="5" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="11" x2="9" y2="11" stroke="currentColor" strokeWidth="1"/></svg>,
+  Clock:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><polyline points="9,5 9,9 12,11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Lock:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="9" rx="1" stroke="currentColor" strokeWidth="1.2"/><path d="M6 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/></svg>,
+  Cross:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><line x1="6" y1="6" x2="12" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="6" x2="6" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Chart:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="10" width="3" height="6" stroke="currentColor" strokeWidth="1.2"/><rect x="7.5" y="6" width="3" height="10" stroke="currentColor" strokeWidth="1.2"/><rect x="13" y="3" width="3" height="13" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Mail:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><polyline points="2,4 9,10 16,4" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Stack:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="8" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="13" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Search: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="1.2"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Cal:    () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="13" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="2" y1="7" x2="16" y2="7" stroke="currentColor" strokeWidth="1"/><line x1="6" y1="1" x2="6" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="1" x2="12" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Repeat: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9a6 6 0 0 1 6-6h4l-2-2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><path d="M15 9a6 6 0 0 1-6 6H5l2 2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Cash:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="5" width="16" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="10" r="2.5" stroke="currentColor" strokeWidth="1"/><line x1="4" y1="10" x2="4" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><line x1="14" y1="10" x2="14" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
+  Shrug:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M4 14c0-3 2-5 5-5s5 2 5 5" stroke="currentColor" strokeWidth="1.2"/><line x1="1" y1="9" x2="4" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="17" y1="9" x2="14" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+};
+
 function Problem({ mode }) {
   const isStudent = mode === 'candidate';
 
-  // Floating icons — hunt-themed SVG chips
   const studentIcons = [
-    { icon:'📄', label:'Resume #247', sub:'of 400 ignored', pos:{ top:'8%', left:'5%' }, anim:0 },
-    { icon:'⏱', label:'2 weeks later', sub:'no reply', pos:{ top:'12%', right:'6%' }, anim:1 },
-    { icon:'🎓', label:'Tier-1 only', sub:'screened out', pos:{ bottom:'18%', left:'7%' }, anim:2 },
-    { icon:'❌', label:'Rejected', sub:'no reason given', pos:{ bottom:'10%', right:'5%' }, anim:3 },
-    { icon:'📊', label:'CGPA: 7.8', sub:'not good enough', pos:{ top:'45%', left:'3%' }, anim:0 },
-    { icon:'📬', label:'0 callbacks', sub:'this week', pos:{ top:'55%', right:'4%' }, anim:2 },
+    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'8%',  left:'5%'  }, anim:0 },
+    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'12%', right:'6%' }, anim:1 },
+    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'18%', left:'7%' }, anim:2 },
+    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
+    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'45%', left:'3%'  }, anim:0 },
+    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'55%', right:'4%' }, anim:2 },
   ];
   const startupIcons = [
-    { icon:'📋', label:'400 resumes', sub:'in one afternoon', pos:{ top:'8%', left:'5%' }, anim:0 },
-    { icon:'🔍', label:'Screening call', sub:'wrong fit anyway', pos:{ top:'12%', right:'6%' }, anim:1 },
-    { icon:'📅', label:'2–3 weeks', sub:'just to shortlist', pos:{ bottom:'18%', left:'7%' }, anim:2 },
-    { icon:'💸', label:'Wrong hire', sub:'costs 3× the salary', pos:{ bottom:'10%', right:'5%' }, anim:3 },
-    { icon:'🤷', label:'No signal', sub:'resume ≠ skill', pos:{ top:'45%', left:'3%' }, anim:1 },
-    { icon:'🔄', label:'Start over', sub:'again', pos:{ top:'55%', right:'4%' }, anim:3 },
+    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'8%',  left:'5%'  }, anim:0 },
+    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'12%', right:'6%' }, anim:1 },
+    { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ bottom:'18%', left:'7%' }, anim:2 },
+    { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
+    { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'45%', left:'3%'  }, anim:1 },
+    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'55%', right:'4%' }, anim:3 },
   ];
   const icons = isStudent ? studentIcons : startupIcons;
 
@@ -356,14 +371,14 @@ function Problem({ mode }) {
           <circle cx="50%" cy="50%" r="300" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.05"/>
         </svg>
 
-        {/* Floating icon chips */}
-        {icons.map((ic, i) => (
-          <div key={i} style={{ position:'absolute', ...ic.pos, animation:`chipFloat${ic.anim} ${3.8 + i*0.5}s ease-in-out infinite`, zIndex:2 }}>
-            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'10px 14px', minWidth:110, boxShadow:'0 2px 16px rgba(10,10,15,0.07)', display:'flex', alignItems:'center', gap:8 }}>
-              <span style={{ fontSize:18, lineHeight:1, flexShrink:0 }}>{ic.icon}</span>
+        {/* Floating SVG icon chips */}
+        {icons.map(({ Icon, label, sub, pos, anim }, i) => (
+          <div key={i} style={{ position:'absolute', ...pos, animation:`chipFloat${anim} ${3.8 + i*0.5}s ease-in-out infinite`, zIndex:2 }}>
+            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'10px 14px', minWidth:120, boxShadow:'0 2px 16px rgba(10,10,15,0.06)', display:'flex', alignItems:'center', gap:10 }}>
+              <span style={{ color:T.blue, flexShrink:0, display:'flex' }}><Icon/></span>
               <div style={{ textAlign:'left' }}>
-                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:500, lineHeight:1.2 }}>{ic.label}</div>
-                <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{ic.sub}</div>
+                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:500, lineHeight:1.2 }}>{label}</div>
+                <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{sub}</div>
               </div>
             </div>
           </div>
@@ -397,8 +412,125 @@ function Problem({ mode }) {
   );
 }
 
-// ─── HOW IT WORKS — sticky scroll ────────────────────────────────────────────
+// ─── HOW IT WORKS — tab auto-advance ─────────────────────────────────────────
 function HowItWorks({ mode }) {
+  const isStudent = mode === 'candidate';
+  const steps = isStudent
+    ? [{ n:'01', title:'Build', body:'Create your profile. Link your GitHub, showcase real projects, and complete skill assessments.', img:'/images/step-build.png' },
+       { n:'02', title:'Get Scored', body:'Hunt evaluates your skills, projects, and growth — and builds your Hunt Score. Not on your college.', img:'/images/step-scored.png' },
+       { n:'03', title:'Get Matched', body:'Startups see your Hunt Score and project evidence against their open roles. You show up where you\'re actually a fit.', img:'/images/step-matched.png' },
+       { n:'04', title:'Get Hired', body:'Interview, get hired, skip the pile of 400 other applicants. Your placement updates your profile — so you keep getting better matches.', img:'/images/step-hired.png' }]
+    : [{ n:'01', title:'Post', body:'Post a real brief — not a JD. We auto-spec it with the stack, scope, and deadline.', img:null },
+       { n:'02', title:'Match', body:'Hunt scores every candidate against your role — based on projects, skills, and assessments. Not pretty resumes and hard filters.', img:null },
+       { n:'03', title:'Review', body:'Get a ranked shortlist of top candidates. Each with a Hunt Score, skill score, project evidence, and match breakdown.', img:null },
+       { n:'04', title:'Hire', body:'Interview, hire, done. Post-placement ratings update both profiles — so the system gets smarter every time.', img:null }];
+
+  const DURATION = 4000;
+  const [active, setActive] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [animKey, setAnimKey] = useState(0);
+  const timerRef = useRef(null);
+  const progRef = useRef(null);
+  const startRef = useRef(null);
+
+  const goTo = (i) => {
+    setActive(i);
+    setProgress(0);
+    setAnimKey(k => k+1);
+    startRef.current = Date.now();
+  };
+
+  useEffect(() => {
+    if (paused) { clearInterval(timerRef.current); clearInterval(progRef.current); return; }
+    startRef.current = Date.now();
+    setProgress(0);
+    progRef.current = setInterval(() => {
+      const elapsed = Date.now() - startRef.current;
+      setProgress(Math.min(100, (elapsed / DURATION) * 100));
+    }, 32);
+    timerRef.current = setTimeout(() => {
+      setActive(a => { const next = (a+1) % steps.length; setAnimKey(k=>k+1); setProgress(0); startRef.current=Date.now(); return next; });
+    }, DURATION);
+    return () => { clearTimeout(timerRef.current); clearInterval(progRef.current); };
+  }, [active, paused, steps.length]);
+
+  return (
+    <section style={{ borderBottom:`1px solid ${T.rule}` }} id="how">
+      <style>{`
+        @keyframes howPanelIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+        .how-panel-enter { animation: howPanelIn 0.45s cubic-bezier(0.22,1,0.36,1) forwards; }
+      `}</style>
+      <div style={css.sectionHead}><span>How It Works</span><span>{isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}</span></div>
+
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
+
+        {/* LEFT: all steps listed, click to jump */}
+        <div style={{ borderRight:`1px solid ${T.rule}`, padding:'0' }}>
+          <div style={{ padding:'32px 36px 20px' }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:12 }}>
+              {isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}
+            </div>
+            <h2 style={{ fontFamily:T.display, fontSize:'clamp(26px,3vw,38px)', fontWeight:500, letterSpacing:'-0.025em', margin:0, lineHeight:1.05 }}>
+              {isStudent ? <>Four moves.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></> : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>}
+            </h2>
+          </div>
+          {steps.map((step, i) => (
+            <div key={i}
+              onClick={() => { goTo(i); setPaused(false); }}
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              style={{ padding:'20px 36px', cursor:'pointer', borderTop:`1px solid ${T.rule}`, background: active===i ? 'rgba(26,53,232,0.04)' : 'transparent', transition:'background 0.2s', borderLeft: active===i ? `3px solid ${T.blue}` : '3px solid transparent' }}>
+              <div style={{ display:'flex', alignItems:'baseline', gap:14, marginBottom: active===i ? 10 : 0 }}>
+                <div style={{ fontSize:10, color: active===i ? T.blue : T.ink2, fontFamily:T.mono, letterSpacing:'0.12em', flexShrink:0 }}>{step.n}</div>
+                <div style={{ fontFamily:T.display, fontSize: active===i ? 22 : 18, fontWeight:500, letterSpacing:'-0.02em', color: active===i ? T.ink : T.ink2, transition:'font-size 0.3s, color 0.3s', lineHeight:1.1 }}>{step.title}</div>
+              </div>
+              {active===i && (
+                <p style={{ margin:'0 0 14px 24px', color:T.ink2, fontSize:13, lineHeight:1.6, fontFamily:T.mono }}>{step.body}</p>
+              )}
+              {/* progress bar for active step */}
+              {active===i && (
+                <div style={{ marginLeft:24, height:2, background:`rgba(26,53,232,0.12)`, borderRadius:1, overflow:'hidden' }}>
+                  <div style={{ height:'100%', width:`${progress}%`, background:T.blue, borderRadius:1, transition:'width 0.05s linear' }}/>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* RIGHT: animated panel */}
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, padding:'28px', background:'rgba(255,255,255,0.3)' }}
+          onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <div key={animKey} className="how-panel-enter" style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', minHeight:460 }}>
+            {steps[active].img ? (
+              <img src={steps[active].img} alt={steps[active].title} style={{ maxWidth:'90%', maxHeight:'90%', objectFit:'contain', display:'block' }}/>
+            ) : (
+              <div style={{ textAlign:'center', padding:40, border:`1px solid ${T.rule}`, width:'100%', height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
+                {/* HUNT-themed visual placeholder per step */}
+                <div style={{ marginBottom:24 }}>
+                  {active===0 && (
+                    <svg width="80" height="80" viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="18" y="18" width="44" height="44" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.4"/><line x1="40" y1="8" x2="40" y2="18" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="40" y1="62" x2="40" y2="72" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="8" y1="40" x2="18" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="62" y1="40" x2="72" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><circle cx="40" cy="40" r="10" fill="rgba(26,53,232,0.1)" stroke={T.blue} strokeWidth="1.5"/><text x="40" y="44" textAnchor="middle" fontSize="10" fill={T.blue} fontFamily="monospace">91</text></svg>
+                  )}
+                  {active===1 && (
+                    <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="20" width="60" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="10" y="36" width="45" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="10" y="36" width="45" height="8" rx="1" fill="rgba(26,53,232,0.15)" stroke="none"/><rect x="10" y="52" width="25" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><text x="10" y="14" fontSize="8" fill={T.blue} fontFamily="monospace" letterSpacing="1">HUNT SCORE</text><text x="72" y="28" fontSize="8" fill={T.ink2} fontFamily="monospace" textAnchor="end">40%</text><text x="57" y="44" fontSize="8" fill={T.ink2} fontFamily="monospace" textAnchor="end">28%</text></svg>
+                  )}
+                  {active===2 && (
+                    <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="none" stroke={T.blue} strokeWidth="1.5" strokeDasharray="4 4"/><circle cx="40" cy="40" r="18" fill="rgba(26,53,232,0.06)" stroke={T.blue} strokeWidth="1"/><circle cx="40" cy="40" r="6" fill={T.blue}/><line x1="40" y1="12" x2="40" y2="22" stroke={T.blue} strokeWidth="2"/><line x1="62" y1="28" x2="56" y2="34" stroke={T.blue} strokeWidth="1.5"/><line x1="65" y1="50" x2="57" y2="46" stroke={T.blue} strokeWidth="1.5"/></svg>
+                  )}
+                  {active===3 && (
+                    <svg width="80" height="80" viewBox="0 0 80 80"><rect x="20" y="25" width="40" height="30" rx="2" fill="none" stroke={T.blue} strokeWidth="1.5"/><line x1="20" y1="35" x2="60" y2="35" stroke={T.blue} strokeWidth="0.5"/><circle cx="52" cy="55" r="12" fill="rgba(46,173,106,0.15)" stroke="#2EAD6A" strokeWidth="1.5"/><path d="M46 55 l4 4 l8-8" stroke="#2EAD6A" strokeWidth="2" fill="none" strokeLinecap="round"/><text x="40" y="32" textAnchor="middle" fontSize="7" fill={T.blue} fontFamily="monospace">OFFER</text></svg>
+                  )}
+                </div>
+                <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:6 }}>FIG_{steps[active].n} — {steps[active].title.toUpperCase()}</div>
+                <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono }}>Add image to /public/images/</div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
   const isStudent = mode === 'candidate';
   const steps = isStudent
     ? [{ n:'01', title:'Build', body:'Create your profile. Link your GitHub, showcase real projects, and complete skill assessments.' },
@@ -491,10 +623,10 @@ function HowItWorks({ mode }) {
           {steps.map((s, i) => {
             // Real product images for candidate side
             const candidateImgs = [
-              '/images/step-build.png',
-              '/images/step-scored.png',
-              '/images/step-matched.png',
-              '/images/step-hired.png',
+              '/mnt/user-data/uploads/ChatGPT_Image_Jun_26__2026__04_26_12_AM.png', // Build — student profile card
+              '/mnt/user-data/uploads/1782428840317_image.png',                       // Get Scored — hunt score UI
+              '/mnt/user-data/uploads/1782428705014_image.png',                       // Get Matched — job listing card
+              '/mnt/user-data/uploads/1782428957441_Screenshot_2026-05-09_114844.png', // Get Hired — offer/interview screen
             ];
             const imgSrc = isStudent ? candidateImgs[i] : null;
             return (
@@ -1368,49 +1500,54 @@ function CTAForm({ mode, onSignIn, onPreBook }) {
 
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
 const FOOTER_LINKS = {
-  'Platform': { 'Live Briefs':'#', 'How it works':'#how', 'Why HUNT':'#why', 'Pricing':'#', 'Research':'#', 'About':'/about' },
-  'For Companies': { 'Post a brief':'#waitlist', 'Case studies':'#', 'Enterprise':'#' },
-  'For Candidates': { 'Start hunting':'#waitlist', 'The field guide':'#', 'Paid briefs':'#' },
-  'Co.': { 'Manifesto':'#', 'Twitter / X':'https://twitter.com', 'LinkedIn':'https://linkedin.com', 'Instagram':'https://instagram.com' },
+  'Platform':       { 'Live Briefs':'/briefs', 'How it works':'/#how', 'Why HUNT':'/#why', 'Pricing':'/pricing', 'Research':'/research', 'About':'/about' },
+  'For Companies':  { 'Post a brief':'/post-role', 'Case studies':'/case-studies', 'Enterprise':'/enterprise' },
+  'For Candidates': { 'Start hunting':'/', 'The field guide':'/guide', 'Paid briefs':'/briefs' },
+  'Co.':            { 'Manifesto':'/manifesto', 'Twitter / X':'https://twitter.com', 'LinkedIn':'https://linkedin.com', 'Instagram':'https://instagram.com' },
 };
 
 function Footer({ navigate }) {
-  const linkStyle = { color:'rgba(255,255,255,0.55)', textDecoration:'none', fontSize:12, fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
+  const linkStyle = { color:'rgba(255,255,255,0.55)', textDecoration:'none', fontSize:12, fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer', background:'transparent', border:'none', padding:0, display:'inline' };
+  const handleLink = (href) => {
+    if (href.startsWith('http')) { window.open(href, '_blank', 'noopener,noreferrer'); }
+    else if (href.startsWith('/#')) { navigate('/'); setTimeout(() => { const el = document.getElementById(href.slice(2)); if (el) el.scrollIntoView({ behavior:'smooth' }); }, 100); }
+    else { navigate(href); }
+  };
   return (
     <footer style={{ padding:'48px 28px 28px', background:T.ink, position:'relative' }}>
-      <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32 }}>
-        <div>
-          <HuntLogo height={26} bg={T.ink}/>
-          <div style={{ fontSize:12, color:'rgba(255,255,255,0.45)', maxWidth:280, lineHeight:1.6, marginTop:14, fontFamily:T.mono }}>Hiring, disassembled. A platform where output outranks the résumé.</div>
-          <div style={{ fontSize:10, color:'rgba(255,255,255,0.3)', textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginTop:18 }}>Made in BLR · 2026</div>
-        </div>
-        {Object.entries(FOOTER_LINKS).map(([head, links]) => (
-          <div key={head}>
-            <div className="hunt-footer-head" style={{ color:'rgba(255,255,255,0.9)' }}>{head}</div>
-            <ul style={{ listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:9 }}>
-              {Object.entries(links).map(([label, href]) => (
-                <li key={label}>
-                  {label === 'About'
-                    ? <button onClick={() => navigate('/about')} style={{ ...linkStyle, background:'transparent', border:'none', padding:0 }}
-                        onMouseEnter={e=>e.currentTarget.style.color='#fff'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.55)'}>{label}</button>
-                    : href.startsWith('http')
-                      ? <a href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}
-                          onMouseEnter={e=>e.currentTarget.style.color='#fff'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.55)'}>{label}</a>
-                      : <a href={href} style={linkStyle}
-                          onMouseEnter={e=>e.currentTarget.style.color='#fff'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.55)'}>{label}</a>}
-                </li>
-              ))}
-            </ul>
+      {/* fade from CTA grid into footer */}
+      <div style={{ position:'absolute', top:0, left:0, right:0, height:60, background:'linear-gradient(to bottom, rgba(10,10,15,0.0), rgba(10,10,15,1))', pointerEvents:'none', zIndex:1 }}/>
+      <div style={{ position:'relative', zIndex:2 }}>
+        <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32 }}>
+          <div>
+            <HuntLogo height={26} bg={T.ink}/>
+            <div style={{ fontSize:12, color:'rgba(255,255,255,0.45)', maxWidth:280, lineHeight:1.6, marginTop:14, fontFamily:T.mono }}>Hiring, disassembled. A platform where output outranks the résumé.</div>
+            <div style={{ fontSize:10, color:'rgba(255,255,255,0.3)', textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginTop:18 }}>Made in BLR · 2026</div>
           </div>
-        ))}
-      </div>
-      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:20, borderTop:'1px solid rgba(255,255,255,0.1)', fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', color:'rgba(255,255,255,0.3)', fontFamily:T.mono, flexWrap:'wrap', gap:12 }}>
-        <div>© 2026 HUNT · All Rights Reserved</div>
-        <div style={{ display:'flex', gap:20 }}>
-          {['Privacy Policy','Terms & Conditions','Cookie Policy'].map(l => (
-            <a key={l} href="#" style={{ color:'rgba(255,255,255,0.3)', textDecoration:'none', fontSize:10, fontFamily:T.mono, transition:'color 0.15s' }}
-              onMouseEnter={e=>e.currentTarget.style.color='rgba(255,255,255,0.7)'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.3)'}>{l}</a>
+          {Object.entries(FOOTER_LINKS).map(([head, links]) => (
+            <div key={head}>
+              <div className="hunt-footer-head" style={{ color:'rgba(255,255,255,0.9)' }}>{head}</div>
+              <ul style={{ listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:9 }}>
+                {Object.entries(links).map(([label, href]) => (
+                  <li key={label}>
+                    <button onClick={() => handleLink(href)} style={linkStyle}
+                      onMouseEnter={e=>e.currentTarget.style.color='#fff'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.55)'}>
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
+        </div>
+        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:20, borderTop:'1px solid rgba(255,255,255,0.1)', fontSize:10, textTransform:'uppercase', letterSpacing:'0.1em', color:'rgba(255,255,255,0.3)', fontFamily:T.mono, flexWrap:'wrap', gap:12 }}>
+          <div>© 2026 HUNT · All Rights Reserved</div>
+          <div style={{ display:'flex', gap:20 }}>
+            {[['Privacy Policy','/privacy'],['Terms & Conditions','/terms'],['Cookie Policy','/cookies']].map(([l,h]) => (
+              <button key={l} onClick={() => navigate(h)} style={{ ...linkStyle, fontSize:10 }}
+                onMouseEnter={e=>e.currentTarget.style.color='rgba(255,255,255,0.7)'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.3)'}>{l}</button>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
