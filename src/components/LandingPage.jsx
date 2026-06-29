@@ -23,22 +23,17 @@ const FOUNDER_CALL_URL =
 // ─── LOGO SVG ─────────────────────────────────────────────────────────────────
 const HuntLogo = ({ height = 28, bg = '#F2F0E8' }) => (
   <svg height={height} viewBox="0 0 680 220" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="HUNT" style={{ display: 'block', width: 'auto' }}>
-    {/* H */}
     {[40,54,68,82,96,110,124,138].map(y=><rect key={`hl${y}`} x="60" y={y} width="14" height="14" fill="#1A35E8"/>)}
     {[96].map(y=>[74,88,102].map(x=><rect key={`hc${x}`} x={x} y={y} width="14" height="14" fill="#1A35E8"/>))}
     {[40,54,68,82,96,110,124,138].map(y=><rect key={`hr${y}`} x="116" y={y} width="14" height="14" fill="#1A35E8"/>)}
-    {/* U */}
     {[40,54,68,82,96,110,124].map(y=><rect key={`ul${y}`} x="160" y={y} width="14" height="14" fill="#1A35E8"/>)}
     {[174,188,202].map(x=><rect key={`ub${x}`} x={x} y="138" width="14" height="14" fill="#1A35E8"/>)}
     {[40,54,68,82,96,110,124].map(y=><rect key={`ur${y}`} x="216" y={y} width="14" height="14" fill="#1A35E8"/>)}
-    {/* N */}
     {[40,54,68,82,96,110,124,138].map(y=><rect key={`nl${y}`} x="260" y={y} width="14" height="14" fill="#1A35E8"/>)}
     {[[274,54],[288,68],[302,82],[316,96],[330,110]].map(([x,y])=><rect key={`nd${x}`} x={x} y={y} width="14" height="14" fill="#1A35E8"/>)}
     {[40,54,68,82,96,110,124,138].map(y=><rect key={`nr${y}`} x="344" y={y} width="14" height="14" fill="#1A35E8"/>)}
-    {/* T */}
     {[390,404,418,432,446,460,474].map(x=><rect key={`tt${x}`} x={x} y="40" width="14" height="14" fill="#1A35E8"/>)}
     {[54,68,82,96,110,124,138].map(y=><rect key={`ts${y}`} x="432" y={y} width="14" height="14" fill="#1A35E8"/>)}
-    {/* pixel cutouts – match background colour */}
     <rect x="60"  y="40"  width="7" height="7" fill={bg}/>
     <rect x="116" y="40"  width="7" height="7" fill={bg}/>
     <rect x="160" y="138" width="7" height="7" fill={bg}/>
@@ -49,7 +44,7 @@ const HuntLogo = ({ height = 28, bg = '#F2F0E8' }) => (
   </svg>
 );
 
-// ─── SHARED STYLES (inline-style helpers) ─────────────────────────────────────
+// ─── SHARED STYLES ─────────────────────────────────────────────────────────────
 const css = {
   shell: {
     maxWidth: 1440, margin: '0 auto',
@@ -77,6 +72,85 @@ const css = {
     transition: 'transform 0.15s, box-shadow 0.15s',
   }),
 };
+
+// ─── CHANGE 2: BLUE TEXTURED TRANSITION DIVIDER ──────────────────────────────
+// Creates the purple/blue dotted faded effect like the reference site
+function BlueDotDivider({ flip = false }) {
+  return (
+    <div style={{
+      position: 'relative',
+      height: 120,
+      overflow: 'hidden',
+      background: flip ? T.paper : '#0C0B09',
+      flexShrink: 0,
+    }}>
+      {/* SVG dot grid with radial fade */}
+      <svg
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <radialGradient id={`dotFade${flip?'B':'A'}`} cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stopColor="#1A35E8" stopOpacity="0.55"/>
+            <stop offset="55%" stopColor="#1A35E8" stopOpacity="0.18"/>
+            <stop offset="100%" stopColor="#1A35E8" stopOpacity="0"/>
+          </radialGradient>
+          <pattern id={`dots${flip?'B':'A'}`} x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="1.5" fill="#3B55FF"/>
+          </pattern>
+          <mask id={`dotMask${flip?'B':'A'}`}>
+            <rect width="100%" height="100%" fill={`url(#dotFade${flip?'B':'A'})`}/>
+          </mask>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#dots${flip?'B':'A'})`} mask={`url(#dotMask${flip?'B':'A'})`} opacity="0.85"/>
+        {/* horizontal light streak */}
+        <rect x="0" y="48%" width="100%" height="4" fill="url(#dotFade${flip?'B':'A'})" opacity="0.15"/>
+      </svg>
+      {/* Gradient fade to next section colour */}
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: 60,
+        background: flip
+          ? `linear-gradient(to bottom, transparent, ${T.paper})`
+          : `linear-gradient(to bottom, transparent, #0C0B09)`,
+        pointerEvents: 'none',
+      }}/>
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: 40,
+        background: flip
+          ? `linear-gradient(to top, transparent, ${T.paper})`
+          : `linear-gradient(to top, transparent, #0C0B09)`,
+        pointerEvents: 'none',
+      }}/>
+    </div>
+  );
+}
+
+// Blue dot divider on a light paper background (between demo and marquee, and end of why hunt)
+function BlueDotDividerLight() {
+  return (
+    <div style={{ position: 'relative', height: 100, overflow: 'hidden', background: T.paper, flexShrink: 0 }}>
+      <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="dotFadeLight" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="#1A35E8" stopOpacity="0.35"/>
+            <stop offset="60%" stopColor="#1A35E8" stopOpacity="0.1"/>
+            <stop offset="100%" stopColor="#1A35E8" stopOpacity="0"/>
+          </radialGradient>
+          <pattern id="dotsLight" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="9" cy="9" r="1.2" fill="#1A35E8"/>
+          </pattern>
+          <mask id="dotMaskLight">
+            <rect width="100%" height="100%" fill="url(#dotFadeLight)"/>
+          </mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#dotsLight)" mask="url(#dotMaskLight)" opacity="1"/>
+      </svg>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 36, background: `linear-gradient(to bottom, ${T.paper}, transparent)`, pointerEvents: 'none' }}/>
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 36, background: `linear-gradient(to top, ${T.paper}, transparent)`, pointerEvents: 'none' }}/>
+    </div>
+  );
+}
 
 // ─── PREBOOK MODAL ────────────────────────────────────────────────────────────
 function PreBookModal({ onClose }) {
@@ -188,7 +262,6 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
       <div style={{ display:'flex', alignItems:'center', gap:12, flex:'0 0 auto' }}>
         <HuntLogo height={28} bg={T.paper}/>
       </div>
-      {/* Absolutely centred links */}
       <div style={{ position:'absolute', left:'50%', transform:'translateX(-50%)', display:'flex', gap:22, whiteSpace:'nowrap' }}>
         <a href="#how" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>How it works</a>
         <a href="#roles-sec" style={navLinkStyle} onMouseEnter={e=>e.currentTarget.style.color=T.blue} onMouseLeave={e=>e.currentTarget.style.color=T.ink}>Roles</a>
@@ -214,12 +287,11 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
   );
 }
 
-// ─── HERO (CENTRED) ───────────────────────────────────────────────────────────
+// ─── HERO ─────────────────────────────────────────────────────────────────────
 function Hero({ mode, onSignIn, onPreBook, onFounder }) {
   const isStudent = mode === 'candidate';
   return (
     <section style={{ padding:'72px 28px 64px', textAlign:'center', position:'relative' }}>
-      {/* top corners only — no bottom corners, no border between hero and demo */}
       {[['tl','top:16px;left:16px;border-right:0;border-bottom:0'],['tr','top:16px;right:16px;border-left:0;border-bottom:0']].map(([k,s])=>(
         <div key={k} style={{ position:'absolute', width:14, height:14, border:`1.5px solid ${T.blue}`, ...Object.fromEntries(s.split(';').map(r=>r.split(':').map(v=>v.trim())).filter(p=>p[0])) }}/>
       ))}
@@ -312,41 +384,41 @@ function Stats({ mode }) {
   );
 }
 
-// ─── PROBLEM ──────────────────────────────────────────────────────────────────
-// Minimal SVG icon components — no emoji, clean geometric
+// ─── PROBLEM SECTION (CHANGE 3: bigger icons, better spacing, fix last-right icon) ──
 const ProblemIcons = {
-  Resume: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="5" y1="5" x2="13" y2="5" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="11" x2="9" y2="11" stroke="currentColor" strokeWidth="1"/></svg>,
-  Clock:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><polyline points="9,5 9,9 12,11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Lock:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="9" rx="1" stroke="currentColor" strokeWidth="1.2"/><path d="M6 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/></svg>,
-  Cross:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><line x1="6" y1="6" x2="12" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="6" x2="6" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Chart:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="10" width="3" height="6" stroke="currentColor" strokeWidth="1.2"/><rect x="7.5" y="6" width="3" height="10" stroke="currentColor" strokeWidth="1.2"/><rect x="13" y="3" width="3" height="13" stroke="currentColor" strokeWidth="1.2"/></svg>,
-  Mail:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><polyline points="2,4 9,10 16,4" stroke="currentColor" strokeWidth="1.2"/></svg>,
-  Stack:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="8" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="13" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/></svg>,
-  Search: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="1.2"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Cal:    () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="13" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="2" y1="7" x2="16" y2="7" stroke="currentColor" strokeWidth="1"/><line x1="6" y1="1" x2="6" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="1" x2="12" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Repeat: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9a6 6 0 0 1 6-6h4l-2-2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><path d="M15 9a6 6 0 0 1-6 6H5l2 2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Cash:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="5" width="16" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="10" r="2.5" stroke="currentColor" strokeWidth="1"/><line x1="4" y1="10" x2="4" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><line x1="14" y1="10" x2="14" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
-  Shrug:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M4 14c0-3 2-5 5-5s5 2 5 5" stroke="currentColor" strokeWidth="1.2"/><line x1="1" y1="9" x2="4" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="17" y1="9" x2="14" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Resume: () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="5" y1="5" x2="13" y2="5" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="11" x2="9" y2="11" stroke="currentColor" strokeWidth="1"/></svg>,
+  Clock:  () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><polyline points="9,5 9,9 12,11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Lock:   () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="9" rx="1" stroke="currentColor" strokeWidth="1.2"/><path d="M6 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/></svg>,
+  Cross:  () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><line x1="6" y1="6" x2="12" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="6" x2="6" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Chart:  () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><rect x="2" y="10" width="3" height="6" stroke="currentColor" strokeWidth="1.2"/><rect x="7.5" y="6" width="3" height="10" stroke="currentColor" strokeWidth="1.2"/><rect x="13" y="3" width="3" height="13" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Mail:   () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><polyline points="2,4 9,10 16,4" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Stack:  () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="8" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="13" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Search: () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="1.2"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Cal:    () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="13" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="2" y1="7" x2="16" y2="7" stroke="currentColor" strokeWidth="1"/><line x1="6" y1="1" x2="6" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="1" x2="12" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Repeat: () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><path d="M3 9a6 6 0 0 1 6-6h4l-2-2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><path d="M15 9a6 6 0 0 1-6 6H5l2 2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Cash:   () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><rect x="1" y="5" width="16" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="10" r="2.5" stroke="currentColor" strokeWidth="1"/><line x1="4" y1="10" x2="4" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><line x1="14" y1="10" x2="14" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
+  Shrug:  () => <svg width="24" height="24" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M4 14c0-3 2-5 5-5s5 2 5 5" stroke="currentColor" strokeWidth="1.2"/><line x1="1" y1="9" x2="4" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="17" y1="9" x2="14" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
 };
 
 function Problem({ mode }) {
   const isStudent = mode === 'candidate';
 
+  // CHANGE 3: Repositioned icons - better vertical spread, last right icon raised up
   const studentIcons = [
-    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'8%',  left:'5%'  }, anim:0 },
-    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'12%', right:'6%' }, anim:1 },
-    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'18%', left:'7%' }, anim:2 },
-    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
-    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'45%', left:'3%'  }, anim:0 },
-    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'55%', right:'4%' }, anim:2 },
+    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'10%',  left:'4%'  }, anim:0 },
+    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'15%', right:'5%' }, anim:1 },
+    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ top:'55%', left:'4%' }, anim:2 },
+    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ top:'65%', right:'4%' }, anim:3 },
+    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'32%', left:'3%'  }, anim:0 },
+    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'40%', right:'4%' }, anim:2 },
   ];
   const startupIcons = [
-    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'8%',  left:'5%'  }, anim:0 },
-    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'12%', right:'6%' }, anim:1 },
-    { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ bottom:'18%', left:'7%' }, anim:2 },
-    { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
-    { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'45%', left:'3%'  }, anim:1 },
-    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'55%', right:'4%' }, anim:3 },
+    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'10%',  left:'4%'  }, anim:0 },
+    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'15%', right:'5%' }, anim:1 },
+    { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ top:'55%', left:'4%' }, anim:2 },
+    { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ top:'65%', right:'4%' }, anim:3 },
+    { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'32%', left:'3%'  }, anim:1 },
+    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'40%', right:'4%' }, anim:3 },
   ];
   const icons = isStudent ? studentIcons : startupIcons;
 
@@ -360,9 +432,8 @@ function Problem({ mode }) {
         @keyframes chipFloat3 { 0%,100%{transform:translateY(5px)} 50%{transform:translateY(-7px)} }
         @keyframes lineFloat  { 0%,100%{opacity:0.06} 50%{opacity:0.14} }
       `}</style>
-      <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
+      <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:560, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
 
-        {/* Background decorative lines */}
         <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none' }} preserveAspectRatio="none">
           <line x1="20%" y1="0" x2="35%" y2="100%" stroke={T.blue} strokeWidth="0.5" style={{ animation:'lineFloat 4s ease-in-out infinite' }}/>
           <line x1="80%" y1="0" x2="65%" y2="100%" stroke={T.blue} strokeWidth="0.5" style={{ animation:'lineFloat 4s ease-in-out infinite 1s' }}/>
@@ -371,20 +442,19 @@ function Problem({ mode }) {
           <circle cx="50%" cy="50%" r="300" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.05"/>
         </svg>
 
-        {/* Floating SVG icon chips */}
+        {/* CHANGE 3: Bigger chip cards with more padding and bigger icon */}
         {icons.map(({ Icon, label, sub, pos, anim }, i) => (
           <div key={i} style={{ position:'absolute', ...pos, animation:`chipFloat${anim} ${3.8 + i*0.5}s ease-in-out infinite`, zIndex:2 }}>
-            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'10px 14px', minWidth:120, boxShadow:'0 2px 16px rgba(10,10,15,0.06)', display:'flex', alignItems:'center', gap:10 }}>
-              <span style={{ color:T.blue, flexShrink:0, display:'flex' }}><Icon/></span>
+            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'12px 18px', minWidth:148, boxShadow:'0 4px 20px rgba(10,10,15,0.08)', display:'flex', alignItems:'center', gap:13 }}>
+              <span style={{ color:T.blue, flexShrink:0, display:'flex', opacity:0.9 }}><Icon/></span>
               <div style={{ textAlign:'left' }}>
-                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:500, lineHeight:1.2 }}>{label}</div>
-                <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{sub}</div>
+                <div style={{ fontSize:11.5, fontFamily:T.mono, color:T.ink, fontWeight:500, lineHeight:1.25 }}>{label}</div>
+                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{sub}</div>
               </div>
             </div>
           </div>
         ))}
 
-        {/* Centre content */}
         <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:560 }}>
           <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.14em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>
             {isStudent ? 'The candidate reality' : 'The recruiter reality'}
@@ -412,7 +482,7 @@ function Problem({ mode }) {
   );
 }
 
-// ─── HOW IT WORKS — tab auto-advance ─────────────────────────────────────────
+// ─── HOW IT WORKS (CHANGE 4 & 5: bigger text, scroll-triggered anim, better heading) ──
 function HowItWorks({ mode }) {
   const isStudent = mode === 'candidate';
   const steps = isStudent
@@ -430,9 +500,23 @@ function HowItWorks({ mode }) {
   const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
   const [animKey, setAnimKey] = useState(0);
+  // CHANGE 4: only animate when section is in view
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef(null);
   const timerRef = useRef(null);
   const progRef = useRef(null);
   const startRef = useRef(null);
+
+  // CHANGE 4: IntersectionObserver to start animation only on scroll-in
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setInView(true);
+    }, { threshold: 0.15 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const goTo = (i) => {
     setActive(i);
@@ -442,6 +526,7 @@ function HowItWorks({ mode }) {
   };
 
   useEffect(() => {
+    if (!inView) return;
     if (paused) { clearInterval(timerRef.current); clearInterval(progRef.current); return; }
     startRef.current = Date.now();
     setProgress(0);
@@ -453,10 +538,10 @@ function HowItWorks({ mode }) {
       setActive(a => { const next = (a+1) % steps.length; setAnimKey(k=>k+1); setProgress(0); startRef.current=Date.now(); return next; });
     }, DURATION);
     return () => { clearTimeout(timerRef.current); clearInterval(progRef.current); };
-  }, [active, paused, steps.length]);
+  }, [active, paused, steps.length, inView]);
 
   return (
-    <section style={{ borderBottom:`1px solid ${T.rule}` }} id="how">
+    <section ref={sectionRef} style={{ borderBottom:`1px solid ${T.rule}` }} id="how">
       <style>{`
         @keyframes howPanelIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
         .how-panel-enter { animation: howPanelIn 0.45s cubic-bezier(0.22,1,0.36,1) forwards; }
@@ -465,32 +550,41 @@ function HowItWorks({ mode }) {
 
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
 
-        {/* LEFT: all steps listed, click to jump */}
+        {/* LEFT: steps list */}
         <div style={{ borderRight:`1px solid ${T.rule}`, padding:'0' }}>
-          <div style={{ padding:'32px 36px 20px' }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:12 }}>
-              {isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}
+          {/* CHANGE 5: Better heading layout inspired by reference - step number + big title */}
+          <div style={{ padding:'40px 36px 24px' }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:16 }}>
+              {isStudent ? '— SHOW YOUR WORK. GET FOUND.' : '— FOUR MOVES. NO THEATRE.'}
             </div>
-            <h2 style={{ fontFamily:T.display, fontSize:'clamp(26px,3vw,38px)', fontWeight:500, letterSpacing:'-0.025em', margin:0, lineHeight:1.05 }}>
-              {isStudent ? <>Four moves.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></> : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>}
-            </h2>
+            {/* CHANGE 5: Big step display like reference image */}
+            <div style={{ display:'flex', alignItems:'flex-start', gap:20, marginBottom:8 }}>
+              <div style={{ fontFamily:T.mono, fontSize:11, color:T.blue, letterSpacing:'0.1em', paddingTop:8, flexShrink:0 }}>
+                STEP {steps[active].n}
+              </div>
+              <h2 style={{ fontFamily:T.display, fontSize:'clamp(32px,3.5vw,52px)', fontWeight:500, letterSpacing:'-0.03em', margin:0, lineHeight:1.0 }}>
+                {isStudent
+                  ? <>{steps[active].title}.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Get found.</em></>
+                  : <>{steps[active].title}.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></>}
+              </h2>
+            </div>
+            <p style={{ fontFamily:T.mono, fontSize:14, color:T.ink2, lineHeight:1.65, margin:'12px 0 0', maxWidth:320 }}>{steps[active].body}</p>
           </div>
+
+          {/* Step tabs */}
           {steps.map((step, i) => (
             <div key={i}
               onClick={() => { goTo(i); setPaused(false); }}
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
               style={{ padding:'20px 36px', cursor:'pointer', borderTop:`1px solid ${T.rule}`, background: active===i ? 'rgba(26,53,232,0.04)' : 'transparent', transition:'background 0.2s', borderLeft: active===i ? `3px solid ${T.blue}` : '3px solid transparent' }}>
-              <div style={{ display:'flex', alignItems:'baseline', gap:14, marginBottom: active===i ? 10 : 0 }}>
+              <div style={{ display:'flex', alignItems:'baseline', gap:14 }}>
                 <div style={{ fontSize:10, color: active===i ? T.blue : T.ink2, fontFamily:T.mono, letterSpacing:'0.12em', flexShrink:0 }}>{step.n}</div>
-                <div style={{ fontFamily:T.display, fontSize: active===i ? 22 : 18, fontWeight:500, letterSpacing:'-0.02em', color: active===i ? T.ink : T.ink2, transition:'font-size 0.3s, color 0.3s', lineHeight:1.1 }}>{step.title}</div>
+                {/* CHANGE 4: Bigger step title text */}
+                <div style={{ fontFamily:T.display, fontSize: active===i ? 22 : 19, fontWeight:500, letterSpacing:'-0.02em', color: active===i ? T.ink : T.ink2, transition:'font-size 0.3s, color 0.3s', lineHeight:1.1 }}>{step.title}</div>
               </div>
               {active===i && (
-                <p style={{ margin:'0 0 14px 24px', color:T.ink2, fontSize:13, lineHeight:1.6, fontFamily:T.mono }}>{step.body}</p>
-              )}
-              {/* progress bar for active step */}
-              {active===i && (
-                <div style={{ marginLeft:24, height:2, background:`rgba(26,53,232,0.12)`, borderRadius:1, overflow:'hidden' }}>
+                <div style={{ marginTop:10, marginLeft:24, height:2, background:`rgba(26,53,232,0.12)`, borderRadius:1, overflow:'hidden' }}>
                   <div style={{ height:'100%', width:`${progress}%`, background:T.blue, borderRadius:1, transition:'width 0.05s linear' }}/>
                 </div>
               )}
@@ -499,26 +593,25 @@ function HowItWorks({ mode }) {
         </div>
 
         {/* RIGHT: animated panel */}
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, padding:'28px', background:'rgba(255,255,255,0.3)' }}
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:560, padding:'28px', background:'rgba(255,255,255,0.3)' }}
           onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div key={animKey} className="how-panel-enter" style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', minHeight:460 }}>
+          <div key={animKey} className="how-panel-enter" style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', minHeight:500 }}>
             {steps[active].img ? (
               <img src={steps[active].img} alt={steps[active].title} style={{ maxWidth:'90%', maxHeight:'90%', objectFit:'contain', display:'block' }}/>
             ) : (
               <div style={{ textAlign:'center', padding:40, border:`1px solid ${T.rule}`, width:'100%', height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
-                {/* HUNT-themed visual placeholder per step */}
-                <div style={{ marginBottom:24 }}>
+                <div style={{ marginBottom:28 }}>
                   {active===0 && (
-                    <svg width="80" height="80" viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="18" y="18" width="44" height="44" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.4"/><line x1="40" y1="8" x2="40" y2="18" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="40" y1="62" x2="40" y2="72" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="8" y1="40" x2="18" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="62" y1="40" x2="72" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><circle cx="40" cy="40" r="10" fill="rgba(26,53,232,0.1)" stroke={T.blue} strokeWidth="1.5"/><text x="40" y="44" textAnchor="middle" fontSize="10" fill={T.blue} fontFamily="monospace">91</text></svg>
+                    <svg width="90" height="90" viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="18" y="18" width="44" height="44" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.4"/><line x1="40" y1="8" x2="40" y2="18" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="40" y1="62" x2="40" y2="72" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="8" y1="40" x2="18" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="62" y1="40" x2="72" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><circle cx="40" cy="40" r="10" fill="rgba(26,53,232,0.1)" stroke={T.blue} strokeWidth="1.5"/><text x="40" y="44" textAnchor="middle" fontSize="10" fill={T.blue} fontFamily="monospace">91</text></svg>
                   )}
                   {active===1 && (
-                    <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="20" width="60" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="10" y="36" width="45" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="10" y="36" width="45" height="8" rx="1" fill="rgba(26,53,232,0.15)" stroke="none"/><rect x="10" y="52" width="25" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><text x="10" y="14" fontSize="8" fill={T.blue} fontFamily="monospace" letterSpacing="1">HUNT SCORE</text><text x="72" y="28" fontSize="8" fill={T.ink2} fontFamily="monospace" textAnchor="end">40%</text><text x="57" y="44" fontSize="8" fill={T.ink2} fontFamily="monospace" textAnchor="end">28%</text></svg>
+                    <svg width="90" height="90" viewBox="0 0 80 80"><rect x="10" y="20" width="60" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="10" y="36" width="45" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="10" y="36" width="45" height="8" rx="1" fill="rgba(26,53,232,0.15)" stroke="none"/><rect x="10" y="52" width="25" height="8" rx="1" fill="none" stroke={T.blue} strokeWidth="1.5"/><text x="10" y="14" fontSize="8" fill={T.blue} fontFamily="monospace" letterSpacing="1">HUNT SCORE</text><text x="72" y="28" fontSize="8" fill={T.ink2} fontFamily="monospace" textAnchor="end">40%</text><text x="57" y="44" fontSize="8" fill={T.ink2} fontFamily="monospace" textAnchor="end">28%</text></svg>
                   )}
                   {active===2 && (
-                    <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="none" stroke={T.blue} strokeWidth="1.5" strokeDasharray="4 4"/><circle cx="40" cy="40" r="18" fill="rgba(26,53,232,0.06)" stroke={T.blue} strokeWidth="1"/><circle cx="40" cy="40" r="6" fill={T.blue}/><line x1="40" y1="12" x2="40" y2="22" stroke={T.blue} strokeWidth="2"/><line x1="62" y1="28" x2="56" y2="34" stroke={T.blue} strokeWidth="1.5"/><line x1="65" y1="50" x2="57" y2="46" stroke={T.blue} strokeWidth="1.5"/></svg>
+                    <svg width="90" height="90" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="none" stroke={T.blue} strokeWidth="1.5" strokeDasharray="4 4"/><circle cx="40" cy="40" r="18" fill="rgba(26,53,232,0.06)" stroke={T.blue} strokeWidth="1"/><circle cx="40" cy="40" r="6" fill={T.blue}/><line x1="40" y1="12" x2="40" y2="22" stroke={T.blue} strokeWidth="2"/><line x1="62" y1="28" x2="56" y2="34" stroke={T.blue} strokeWidth="1.5"/><line x1="65" y1="50" x2="57" y2="46" stroke={T.blue} strokeWidth="1.5"/></svg>
                   )}
                   {active===3 && (
-                    <svg width="80" height="80" viewBox="0 0 80 80"><rect x="20" y="25" width="40" height="30" rx="2" fill="none" stroke={T.blue} strokeWidth="1.5"/><line x1="20" y1="35" x2="60" y2="35" stroke={T.blue} strokeWidth="0.5"/><circle cx="52" cy="55" r="12" fill="rgba(46,173,106,0.15)" stroke="#2EAD6A" strokeWidth="1.5"/><path d="M46 55 l4 4 l8-8" stroke="#2EAD6A" strokeWidth="2" fill="none" strokeLinecap="round"/><text x="40" y="32" textAnchor="middle" fontSize="7" fill={T.blue} fontFamily="monospace">OFFER</text></svg>
+                    <svg width="90" height="90" viewBox="0 0 80 80"><rect x="20" y="25" width="40" height="30" rx="2" fill="none" stroke={T.blue} strokeWidth="1.5"/><line x1="20" y1="35" x2="60" y2="35" stroke={T.blue} strokeWidth="0.5"/><circle cx="52" cy="55" r="12" fill="rgba(46,173,106,0.15)" stroke="#2EAD6A" strokeWidth="1.5"/><path d="M46 55 l4 4 l8-8" stroke="#2EAD6A" strokeWidth="2" fill="none" strokeLinecap="round"/><text x="40" y="32" textAnchor="middle" fontSize="7" fill={T.blue} fontFamily="monospace">OFFER</text></svg>
                   )}
                 </div>
                 <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:6 }}>FIG_{steps[active].n} — {steps[active].title.toUpperCase()}</div>
@@ -532,7 +625,31 @@ function HowItWorks({ mode }) {
   );
 }
 
-// ─── INTERACTIVE STUDENT DEMO ────────────────────────────────────────────────
+// ─── CHANGE 1: DEMO THEME TOGGLE HOOK ──────────────────────────────────────
+function DemoThemeToggle({ theme, onToggle }) {
+  return (
+    <div style={{ display:'flex', alignItems:'center', gap:8, padding:'8px 16px', borderBottom:`1px solid rgba(255,255,255,0.08)` }}>
+      <span style={{ fontSize:9, fontFamily:'"JetBrains Mono",monospace', color:'rgba(255,255,255,0.35)', textTransform:'uppercase', letterSpacing:'0.1em' }}>Theme</span>
+      <button
+        onClick={onToggle}
+        style={{
+          display:'flex', alignItems:'center', gap:6, padding:'4px 10px',
+          background: theme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(26,53,232,0.1)',
+          border:`1px solid ${theme==='dark' ? 'rgba(255,255,255,0.12)' : 'rgba(26,53,232,0.25)'}`,
+          color: theme==='dark' ? 'rgba(255,255,255,0.6)' : '#1A35E8',
+          fontFamily:'"JetBrains Mono",monospace', fontSize:9,
+          textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer',
+          transition:'all 0.2s',
+        }}
+      >
+        <span>{theme === 'dark' ? '◑' : '○'}</span>
+        {theme === 'dark' ? 'Dark' : 'Light'}
+      </button>
+    </div>
+  );
+}
+
+// ─── INTERACTIVE STUDENT DEMO ─────────────────────────────────────────────────
 const DEMO_JOBS = [
   { id:'j1', company:'TechFlow AI', logo:'TF', role:'Backend Engineering Intern', stipend:'₹25,000', location:'Remote', duration:'1-3 months', skills:['NODE.JS','POSTGRESQL','REST APIs'], applicants:'23/50', match:88, comp:'Low', breakdown:{ 'Required Skill Match':38, 'Experience Fit':15, 'Consistency Score':9, 'Project Relevance':22 } },
   { id:'j2', company:'DesignStack', logo:'DS', role:'Full Stack Developer Intern', stipend:'₹20,000', location:'Mumbai', duration:'3 months', skills:['REACT','NODE.JS','MONGODB'], applicants:'12/50', match:84, comp:'Low', breakdown:{ 'Required Skill Match':35, 'Experience Fit':15, 'Consistency Score':8, 'Project Relevance':20 } },
@@ -540,6 +657,10 @@ const DEMO_JOBS = [
 ];
 
 function StudentInteractiveDemo() {
+  // CHANGE 1: theme toggle
+  const [demoTheme, setDemoTheme] = useState('dark');
+  const isDark = demoTheme === 'dark';
+
   const [tab, setTab] = useState('explore');
   const [offersTab, setOffersTab] = useState('APPLICATIONS');
   const [selectedJob, setSelectedJob] = useState(null);
@@ -549,7 +670,34 @@ function StudentInteractiveDemo() {
   const [offerPulse, setOfferPulse] = useState(false);
   const huntScore = 64;
 
-  const showToast = (msg, color = '#1A7A4A') => {
+  // CHANGE 1: dual theme token sets
+  const D = isDark ? {
+    bg:     '#0C0B09',
+    surface:'#131210',
+    border: 'rgba(255,255,255,0.08)',
+    text:   'rgba(255,255,255,0.85)',
+    muted:  'rgba(255,255,255,0.38)',
+    blue:   '#1A35E8',
+    green:  '#2EAD6A',
+    amber:  '#C9A227',
+    sidebar:'#0f0e0c',
+    input:  '#1a1916',
+    bar:    '#1a1916',
+  } : {
+    bg:     '#F2F0E8',
+    surface:'#FFFFFF',
+    border: 'rgba(10,10,15,0.1)',
+    text:   '#0A0A0F',
+    muted:  '#5A5A56',
+    blue:   '#1A35E8',
+    green:  '#1A7A4A',
+    amber:  '#C9A227',
+    sidebar:'#FFFFFF',
+    input:  '#F5F4F0',
+    bar:    '#F5F4F0',
+  };
+
+  const showToast = (msg, color = D.green) => {
     setToast({ msg, color });
     setTimeout(() => setToast(null), 2800);
   };
@@ -559,24 +707,12 @@ function StudentInteractiveDemo() {
     setAppliedJobs(prev => [...prev, { ...job, status:'SENT', appliedAt:'Just now' }]);
     setSelectedJob(null);
     showToast(`Applied to ${job.role} ✓`);
-    // After 3s switch to home, after 5s show offer
     setTimeout(() => { setTab('home'); setOffersTab('APPLICATIONS'); }, 500);
     setTimeout(() => {
       setHasOffer(true);
       setOfferPulse(true);
       setTimeout(() => setOfferPulse(false), 2000);
     }, 4000);
-  };
-
-  const D = { // dark theme tokens
-    bg:     '#0C0B09',
-    surface:'#131210',
-    border: 'rgba(255,255,255,0.08)',
-    text:   'rgba(255,255,255,0.85)',
-    muted:  'rgba(255,255,255,0.38)',
-    blue:   '#1A35E8',
-    green:  '#2EAD6A',
-    amber:  '#C9A227',
   };
 
   const tabBtn = (id, label, badge) => (
@@ -588,7 +724,7 @@ function StudentInteractiveDemo() {
   );
 
   return (
-    <div style={{ background:D.bg, fontFamily:T.mono, position:'relative', borderRadius:0, minHeight:580 }}>
+    <div style={{ background:D.bg, fontFamily:T.mono, position:'relative', borderRadius:0, minHeight:580, transition:'background 0.3s' }}>
       <style>{`
         @keyframes demoToast { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
         @keyframes demoSlideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
@@ -596,23 +732,31 @@ function StudentInteractiveDemo() {
         @keyframes offerPop { 0%{transform:scale(1)} 50%{transform:scale(1.04)} 100%{transform:scale(1)} }
       `}</style>
 
-      {/* Toast */}
+      {/* CHANGE 1: theme toggle bar */}
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'flex-end', padding:'8px 16px', borderBottom:`1px solid ${D.border}`, background:D.sidebar }}>
+        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+          <span style={{ fontSize:9, fontFamily:T.mono, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em' }}>Theme</span>
+          <button onClick={() => setDemoTheme(t => t==='dark'?'light':'dark')}
+            style={{ display:'flex', alignItems:'center', gap:5, padding:'4px 10px', background: isDark?'rgba(255,255,255,0.06)':'rgba(10,10,15,0.06)', border:`1px solid ${D.border}`, color:D.muted, fontFamily:T.mono, fontSize:9, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer', transition:'all 0.2s' }}>
+            {isDark ? '◑ Dark' : '○ Light'}
+          </button>
+        </div>
+      </div>
+
       {toast && (
         <div style={{ position:'absolute', top:16, left:'50%', transform:'translateX(-50%)', zIndex:99, padding:'10px 20px', background:toast.color, color:'#fff', fontSize:12, fontFamily:T.mono, borderRadius:4, whiteSpace:'nowrap', animation:'demoToast 0.3s ease', pointerEvents:'none', boxShadow:'0 4px 20px rgba(0,0,0,0.4)' }}>
           {toast.msg}
         </div>
       )}
 
-      <div style={{ display:'grid', gridTemplateColumns:'200px 1fr', height:'100%', minHeight:580 }}>
+      <div style={{ display:'grid', gridTemplateColumns:'200px 1fr', height:'100%', minHeight:540 }}>
 
         {/* Sidebar */}
-        <div style={{ background:'#0f0e0c', borderRight:`1px solid ${D.border}`, display:'flex', flexDirection:'column', padding:'20px 0' }}>
-          {/* Logo + score */}
+        <div style={{ background:D.sidebar, borderRight:`1px solid ${D.border}`, display:'flex', flexDirection:'column', padding:'20px 0', transition:'background 0.3s' }}>
           <div style={{ padding:'0 16px 20px', borderBottom:`1px solid ${D.border}` }}>
             <div style={{ fontSize:13, fontWeight:700, letterSpacing:'0.14em', color:D.text, marginBottom:2 }}>▲ HUNT</div>
             <div style={{ fontSize:9, color:D.muted, letterSpacing:'0.1em' }}>v0.4-BETA</div>
           </div>
-          {/* User */}
           <div style={{ padding:'14px 16px', borderBottom:`1px solid ${D.border}` }}>
             <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:10 }}>
               <div style={{ width:28, height:28, background:D.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, fontWeight:700, color:'#fff', borderRadius:2 }}>PS</div>
@@ -621,7 +765,7 @@ function StudentInteractiveDemo() {
                 <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em' }}>Student</div>
               </div>
             </div>
-            <div style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'8px 10px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+            <div style={{ background:D.input, border:`1px solid ${D.border}`, padding:'8px 10px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
               <div>
                 <div style={{ fontSize:9, color:D.muted, letterSpacing:'0.1em', textTransform:'uppercase' }}>▲ Hunt Score</div>
                 <div style={{ fontSize:9, color:D.muted }}>STRONG</div>
@@ -629,11 +773,10 @@ function StudentInteractiveDemo() {
               <div style={{ fontFamily:T.display, fontSize:26, fontWeight:700, color:D.blue, letterSpacing:'-0.03em' }}>{huntScore}</div>
             </div>
           </div>
-          {/* Nav */}
           <div style={{ padding:'12px 0', flex:1 }}>
             {[['explore','EXPLORE'],['home','HOME']].map(([id, label]) => (
               <button key={id} onClick={() => setTab(id)}
-                style={{ width:'100%', padding:'10px 16px', textAlign:'left', background: tab===id ? 'rgba(26,53,232,0.12)' : 'transparent', border:'none', borderLeft: tab===id ? `2px solid ${D.blue}` : '2px solid transparent', color: tab===id ? D.text : D.muted, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', display:'flex', alignItems:'center', gap:10, transition:'all 0.15s' }}>
+                style={{ width:'100%', padding:'10px 16px', textAlign:'left', background: tab===id ? `rgba(26,53,232,0.12)` : 'transparent', border:'none', borderLeft: tab===id ? `2px solid ${D.blue}` : '2px solid transparent', color: tab===id ? D.text : D.muted, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', display:'flex', alignItems:'center', gap:10, transition:'all 0.15s' }}>
                 <span style={{ fontSize:13 }}>{id==='explore'?'⊕':'⌂'}</span> {label}
               </button>
             ))}
@@ -645,27 +788,24 @@ function StudentInteractiveDemo() {
         </div>
 
         {/* Main content */}
-        <div style={{ position:'relative', overflow:'hidden' }}>
+        <div style={{ position:'relative', overflow:'hidden', background:D.bg, transition:'background 0.3s' }}>
 
-          {/* ── EXPLORE TAB ── */}
           {tab === 'explore' && (
             <div style={{ padding:'24px', animation:'demoFadeIn 0.3s ease' }}>
               <div style={{ fontFamily:T.display, fontSize:22, fontWeight:500, color:D.text, marginBottom:4, letterSpacing:'-0.01em' }}>
                 Opportunities <em style={{ fontStyle:'italic', color:D.muted }}>for you.</em>
               </div>
-              {/* Search bar */}
-              <div style={{ display:'flex', alignItems:'center', gap:10, background:'#1a1916', border:`1px solid ${D.border}`, padding:'8px 14px', marginBottom:16, marginTop:12 }}>
+              <div style={{ display:'flex', alignItems:'center', gap:10, background:D.input, border:`1px solid ${D.border}`, padding:'8px 14px', marginBottom:16, marginTop:12 }}>
                 <span style={{ color:D.muted, fontSize:13 }}>⌕</span>
                 <span style={{ fontSize:11, color:D.muted, fontFamily:T.mono }}>search roles, companies, skills…</span>
               </div>
               <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>{DEMO_JOBS.length} Opportunities</div>
-              {/* Job cards grid */}
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
                 {DEMO_JOBS.map(job => {
                   const applied = appliedJobs.find(j => j.id === job.id);
                   return (
                     <div key={job.id} onClick={() => setSelectedJob(job)}
-                      style={{ background:'#1a1916', border:`1px solid ${selectedJob?.id===job.id ? D.blue : D.border}`, padding:'14px', cursor:'pointer', transition:'border-color 0.2s', position:'relative' }}>
+                      style={{ background:D.input, border:`1px solid ${selectedJob?.id===job.id ? D.blue : D.border}`, padding:'14px', cursor:'pointer', transition:'border-color 0.2s', position:'relative' }}>
                       <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom:8 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:8 }}>
                           <div style={{ width:24, height:24, background:D.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:9, fontWeight:700, color:'#fff', flexShrink:0 }}>{job.logo}</div>
@@ -676,8 +816,7 @@ function StudentInteractiveDemo() {
                         </div>
                         <div style={{ fontFamily:T.display, fontSize:18, fontWeight:700, color: job.match>=75?D.green:D.amber, letterSpacing:'-0.02em', flexShrink:0 }}>{job.match}<span style={{ fontSize:10 }}>%</span></div>
                       </div>
-                      {/* Match bar */}
-                      <div style={{ height:2, background:'rgba(255,255,255,0.08)', marginBottom:10, borderRadius:1, overflow:'hidden' }}>
+                      <div style={{ height:2, background:`rgba(255,255,255,0.08)`, marginBottom:10, borderRadius:1, overflow:'hidden' }}>
                         <div style={{ height:'100%', width:`${job.match}%`, background: job.match>=75 ? D.green : D.amber, borderRadius:1 }}/>
                       </div>
                       <div style={{ display:'flex', gap:12, fontSize:9, color:D.muted, marginBottom:8 }}>
@@ -687,7 +826,7 @@ function StudentInteractiveDemo() {
                         {job.skills.map(s => <span key={s} style={{ fontSize:8, padding:'2px 7px', border:`1px solid ${D.border}`, color:D.muted, fontFamily:T.mono, letterSpacing:'0.06em' }}>• {s}</span>)}
                       </div>
                       <div style={{ fontSize:9, color:D.muted }}>{job.applicants} applicants · <span style={{ color: job.comp==='Low' ? D.green : D.amber }}>{job.comp} comp</span></div>
-                      {applied && <div style={{ position:'absolute', top:8, right:8, fontSize:8, padding:'2px 7px', background:'rgba(46,173,106,0.15)', border:`1px solid ${D.green}`, color:D.green, letterSpacing:'0.06em' }}>APPLIED</div>}
+                      {applied && <div style={{ position:'absolute', top:8, right:8, fontSize:8, padding:'2px 7px', background:`rgba(46,173,106,0.15)`, border:`1px solid ${D.green}`, color:D.green, letterSpacing:'0.06em' }}>APPLIED</div>}
                     </div>
                   );
                 })}
@@ -695,33 +834,26 @@ function StudentInteractiveDemo() {
             </div>
           )}
 
-          {/* ── HOME TAB ── */}
           {tab === 'home' && (
             <div style={{ padding:'24px', animation:'demoFadeIn 0.3s ease' }}>
               <div style={{ fontSize:10, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>▲ HOME</div>
               <div style={{ fontFamily:T.display, fontSize:22, fontWeight:500, color:D.text, marginBottom:20, letterSpacing:'-0.01em' }}>
                 Welcome back, <em style={{ fontStyle:'italic' }}>Purav.</em>
               </div>
-
-              {/* Profile completion card */}
               {appliedJobs.length === 0 && (
-                <div style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'16px', marginBottom:20 }}>
+                <div style={{ background:D.input, border:`1px solid ${D.border}`, padding:'16px', marginBottom:20 }}>
                   <div style={{ fontSize:10, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>▲ IMPORTANT TASKS · 1</div>
                   <div style={{ fontSize:12, color:D.text, fontWeight:500, marginBottom:4 }}>Complete your profile</div>
                   <div style={{ fontSize:11, color:D.muted, marginBottom:10 }}>You're 80% done — finish to improve match scores.</div>
                   <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:6 }}>PROGRESS · <span style={{ color:D.blue }}>80%</span></div>
-                  <div style={{ height:3, background:'rgba(255,255,255,0.08)', borderRadius:1, overflow:'hidden' }}>
+                  <div style={{ height:3, background:`rgba(255,255,255,0.08)`, borderRadius:1, overflow:'hidden' }}>
                     <div style={{ height:'100%', width:'80%', background:D.blue, borderRadius:1 }}/>
                   </div>
                 </div>
               )}
-
-              {/* Applications tabs */}
               <div style={{ display:'flex', gap:24, borderBottom:`1px solid ${D.border}`, marginBottom:16 }}>
                 {[['APPLICATIONS','APPLICATIONS'],['OFFERS','OFFERS', hasOffer ? '1' : null],['ASSESSMENTS','ASSESSMENTS'],['SAVED','SAVED']].map(([id,label,badge]) => tabBtn(id,label,badge))}
               </div>
-
-              {/* Applications list */}
               {offersTab === 'APPLICATIONS' && (
                 <div>
                   {appliedJobs.length === 0 ? (
@@ -744,7 +876,7 @@ function StudentInteractiveDemo() {
                             </div>
                           </div>
                           <span style={{ fontSize:10, color:D.muted }}>{job.appliedAt}</span>
-                          <span style={{ fontSize:9, padding:'2px 8px', background:'rgba(201,162,39,0.12)', border:`1px solid rgba(201,162,39,0.3)`, color:D.amber, letterSpacing:'0.06em' }}>⊙ {job.status}</span>
+                          <span style={{ fontSize:9, padding:'2px 8px', background:`rgba(201,162,39,0.12)`, border:`1px solid rgba(201,162,39,0.3)`, color:D.amber, letterSpacing:'0.06em' }}>⊙ {job.status}</span>
                           <span style={{ fontFamily:T.display, fontSize:15, color:D.green, fontWeight:600 }}>{job.match}%</span>
                         </div>
                       ))}
@@ -752,14 +884,12 @@ function StudentInteractiveDemo() {
                   )}
                 </div>
               )}
-
-              {/* Offers tab */}
               {offersTab === 'OFFERS' && (
                 <div style={{ animation:'demoFadeIn 0.35s ease' }}>
                   {!hasOffer ? (
                     <div style={{ textAlign:'center', padding:'40px 20px', color:D.muted, fontSize:12 }}>No offers yet.</div>
                   ) : (
-                    <div style={{ background:'rgba(46,173,106,0.06)', border:`1px solid rgba(46,173,106,0.25)`, padding:'16px', animation: offerPulse ? 'offerPop 0.5s ease' : 'demoFadeIn 0.4s ease' }}>
+                    <div style={{ background:`rgba(46,173,106,0.06)`, border:`1px solid rgba(46,173,106,0.25)`, padding:'16px', animation: offerPulse ? 'offerPop 0.5s ease' : 'demoFadeIn 0.4s ease' }}>
                       <div style={{ fontSize:9, color:D.green, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12, display:'flex', alignItems:'center', gap:6 }}>
                         <span>⚑</span> OFFER RECEIVED
                       </div>
@@ -779,24 +909,19 @@ function StudentInteractiveDemo() {
                   )}
                 </div>
               )}
-
               {(offersTab === 'ASSESSMENTS' || offersTab === 'SAVED') && (
                 <div style={{ textAlign:'center', padding:'40px 20px', color:D.muted, fontSize:12 }}>Nothing here yet.</div>
               )}
             </div>
           )}
 
-          {/* ── JOB SIDEBAR ── */}
           {selectedJob && (
-            <div style={{ position:'absolute', top:0, right:0, bottom:0, width:'55%', background:'#0f0e0c', borderLeft:`1px solid ${D.border}`, overflowY:'auto', animation:'demoSlideIn 0.3s cubic-bezier(0.22,1,0.36,1)', zIndex:10 }}>
+            <div style={{ position:'absolute', top:0, right:0, bottom:0, width:'55%', background:D.sidebar, borderLeft:`1px solid ${D.border}`, overflowY:'auto', animation:'demoSlideIn 0.3s cubic-bezier(0.22,1,0.36,1)', zIndex:10 }}>
               <div style={{ padding:'14px 16px', borderBottom:`1px solid ${D.border}`, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
                 <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em' }}>▲ LISTING / #{selectedJob.id.toUpperCase()}</div>
-                <div style={{ display:'flex', gap:10 }}>
-                  <button onClick={() => setSelectedJob(null)} style={{ background:'transparent', border:'none', color:D.muted, cursor:'pointer', fontSize:16, lineHeight:1 }}>×</button>
-                </div>
+                <button onClick={() => setSelectedJob(null)} style={{ background:'transparent', border:'none', color:D.muted, cursor:'pointer', fontSize:16, lineHeight:1 }}>×</button>
               </div>
               <div style={{ padding:'16px' }}>
-                {/* Company + role */}
                 <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:16 }}>
                   <div style={{ width:32, height:32, background:D.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:700, color:'#fff' }}>{selectedJob.logo}</div>
                   <div>
@@ -808,8 +933,7 @@ function StudentInteractiveDemo() {
                   <span style={{ fontSize:9, padding:'3px 8px', border:`1px solid ${D.border}`, color:D.muted, textTransform:'uppercase', letterSpacing:'0.06em' }}>PAID INTERNSHIP</span>
                   {appliedJobs.find(j=>j.id===selectedJob.id) && <span style={{ fontSize:9, padding:'3px 8px', border:`1px solid ${D.green}`, color:D.green, textTransform:'uppercase', letterSpacing:'0.06em' }}>✓ APPLIED</span>}
                 </div>
-                {/* Match score bar */}
-                <div style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'14px', marginBottom:14 }}>
+                <div style={{ background:D.input, border:`1px solid ${D.border}`, padding:'14px', marginBottom:14 }}>
                   <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:8 }}>
                     <div style={{ fontFamily:T.display, fontSize:32, fontWeight:700, color: selectedJob.match>=75?D.green:D.amber, letterSpacing:'-0.03em' }}>{selectedJob.match}<span style={{ fontSize:16 }}>%</span></div>
                     <div style={{ textAlign:'right' }}>
@@ -817,23 +941,18 @@ function StudentInteractiveDemo() {
                       <div style={{ fontSize:9, color:D.muted }}>0/50 slots</div>
                     </div>
                   </div>
-                  <div style={{ position:'relative', height:4, background:'rgba(255,255,255,0.08)', borderRadius:2, overflow:'hidden' }}>
+                  <div style={{ position:'relative', height:4, background:`rgba(255,255,255,0.08)`, borderRadius:2, overflow:'hidden' }}>
                     <div style={{ position:'absolute', left:0, top:0, height:'100%', width:`${selectedJob.match}%`, background: selectedJob.match>=75?D.green:D.amber, borderRadius:2 }}/>
                   </div>
-                  <div style={{ display:'flex', justifyContent:'space-between', fontSize:8, color:D.muted, marginTop:4 }}>
-                    <span>0</span><span>MATCH SCORE</span><span>100</span>
-                  </div>
                 </div>
-                {/* Details grid */}
                 <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:1, marginBottom:14 }}>
                   {[['STIPEND',selectedJob.stipend],['DURATION',selectedJob.duration],['LOCATION',selectedJob.location],['OPEN SLOTS','1/50 slots']].map(([k,v])=>(
-                    <div key={k} style={{ background:'#1a1916', border:`1px solid ${D.border}`, padding:'10px 12px' }}>
+                    <div key={k} style={{ background:D.input, border:`1px solid ${D.border}`, padding:'10px 12px' }}>
                       <div style={{ fontSize:8, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>{k}</div>
                       <div style={{ fontSize:12, color:D.text }}>{v}</div>
                     </div>
                   ))}
                 </div>
-                {/* Match breakdown */}
                 <div style={{ marginBottom:16 }}>
                   <div style={{ fontSize:9, color:D.muted, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:10 }}>▲ MATCH BREAKDOWN</div>
                   {Object.entries(selectedJob.breakdown).map(([k,v]) => (
@@ -841,20 +960,19 @@ function StudentInteractiveDemo() {
                       <div style={{ display:'flex', justifyContent:'space-between', fontSize:10, color:D.muted, marginBottom:3 }}>
                         <span>{k}</span><span style={{ color:D.blue }}>{v}%</span>
                       </div>
-                      <div style={{ height:2, background:'rgba(255,255,255,0.06)', borderRadius:1, overflow:'hidden' }}>
+                      <div style={{ height:2, background:`rgba(255,255,255,0.06)`, borderRadius:1, overflow:'hidden' }}>
                         <div style={{ height:'100%', width:`${v}%`, background:D.blue, borderRadius:1 }}/>
                       </div>
                     </div>
                   ))}
                 </div>
-                {/* Apply button */}
                 {!appliedJobs.find(j=>j.id===selectedJob.id) ? (
                   <button onClick={() => handleApply(selectedJob)}
                     style={{ width:'100%', padding:'12px', background:D.blue, color:'#fff', border:'none', fontSize:12, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', fontWeight:500 }}>
                     APPLY NOW →
                   </button>
                 ) : (
-                  <div style={{ width:'100%', padding:'12px', background:'rgba(46,173,106,0.1)', border:`1px solid ${D.green}`, color:D.green, fontSize:12, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', textAlign:'center' }}>
+                  <div style={{ width:'100%', padding:'12px', background:`rgba(46,173,106,0.1)`, border:`1px solid ${D.green}`, color:D.green, fontSize:12, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', textAlign:'center' }}>
                     ✓ APPLICATION SENT
                   </div>
                 )}
@@ -870,7 +988,7 @@ function StudentInteractiveDemo() {
   );
 }
 
-// ─── RECRUITER INTERACTIVE DEMO ──────────────────────────────────────────────
+// ─── RECRUITER INTERACTIVE DEMO ───────────────────────────────────────────────
 const REC_ROLES = [
   { id:'r1', title:'Backend Engineering Intern', stipend:'₹25,000/mo', location:'Remote', duration:'3 months', skills:['Node.js','PostgreSQL','REST APIs','Git'], applicants:3, slots:50, live:true },
   { id:'r2', title:'Full Stack Developer Intern', stipend:'₹20,000/mo', location:'Mumbai', duration:'6 months', skills:['React','Node.js','MongoDB'], applicants:1, slots:50, live:true },
@@ -888,7 +1006,16 @@ const REC_CANDIDATES = {
 };
 
 function RecruiterInteractiveDemo() {
-  const W = { bg:'#F5F4F0', surface:'#FFFFFF', border:'rgba(10,10,15,0.1)', ink:'#0A0A0F', ink2:'#5A5A56', blue:'#1A35E8', green:'#1A7A4A', greenBg:'rgba(26,122,74,0.08)', amber:'#C9A227' };
+  // CHANGE 1: theme toggle for recruiter demo
+  const [demoTheme, setDemoTheme] = useState('light');
+  const isLight = demoTheme === 'light';
+
+  const W = isLight ? {
+    bg:'#F5F4F0', surface:'#FFFFFF', border:'rgba(10,10,15,0.1)', ink:'#0A0A0F', ink2:'#5A5A56', blue:'#1A35E8', green:'#1A7A4A', greenBg:'rgba(26,122,74,0.08)', amber:'#C9A227', sidebar:'#FFFFFF', input:'#F5F4F0'
+  } : {
+    bg:'#0C0B09', surface:'#131210', border:'rgba(255,255,255,0.08)', ink:'rgba(255,255,255,0.85)', ink2:'rgba(255,255,255,0.45)', blue:'#1A35E8', green:'#2EAD6A', greenBg:'rgba(46,173,106,0.08)', amber:'#C9A227', sidebar:'#0f0e0c', input:'#1a1916'
+  };
+
   const [tab, setTab]             = useState('home');
   const [selectedRole, setRole]   = useState(null);
   const [selectedCand, setCand]   = useState(null);
@@ -933,7 +1060,7 @@ function RecruiterInteractiveDemo() {
 
   const navBtn = (id, label) => (
     <button key={id} onClick={() => { setTab(id); setRole(null); setCand(null); }}
-      style={{ width:'100%', padding:'9px 16px', textAlign:'left', background: tab.startsWith(id) && id!=='home' || tab===id ? 'rgba(26,53,232,0.08)' : 'transparent', border:'none', borderLeft: (tab===id||tab.startsWith(id+'-')) ? `2px solid ${W.blue}` : '2px solid transparent', color: (tab===id||tab.startsWith(id+'-')) ? W.ink : W.ink2, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', transition:'all 0.15s' }}>
+      style={{ width:'100%', padding:'9px 16px', textAlign:'left', background: tab.startsWith(id) && id!=='home' || tab===id ? `rgba(26,53,232,0.08)` : 'transparent', border:'none', borderLeft: (tab===id||tab.startsWith(id+'-')) ? `2px solid ${W.blue}` : '2px solid transparent', color: (tab===id||tab.startsWith(id+'-')) ? W.ink : W.ink2, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', transition:'all 0.15s' }}>
       {label}
     </button>
   );
@@ -941,7 +1068,7 @@ function RecruiterInteractiveDemo() {
   const scoreColor = (s) => s>=85 ? W.green : s>=70 ? W.amber : '#888';
 
   return (
-    <div style={{ background:W.bg, fontFamily:T.mono, position:'relative', minHeight:580 }}>
+    <div style={{ background:W.bg, fontFamily:T.mono, position:'relative', minHeight:580, transition:'background 0.3s' }}>
       <style>{`
         @keyframes recFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
         @keyframes recSlide{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
@@ -949,17 +1076,26 @@ function RecruiterInteractiveDemo() {
         @keyframes huntSortPulse{0%,100%{opacity:0.4}50%{opacity:1}}
       `}</style>
 
-      {/* Toast */}
+      {/* CHANGE 1: theme toggle bar */}
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'flex-end', padding:'8px 16px', borderBottom:`1px solid ${W.border}`, background:W.sidebar }}>
+        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+          <span style={{ fontSize:9, fontFamily:T.mono, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em' }}>Theme</span>
+          <button onClick={() => setDemoTheme(t => t==='light'?'dark':'light')}
+            style={{ display:'flex', alignItems:'center', gap:5, padding:'4px 10px', background:`rgba(26,53,232,0.06)`, border:`1px solid ${W.border}`, color:W.ink2, fontFamily:T.mono, fontSize:9, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer', transition:'all 0.2s' }}>
+            {isLight ? '○ Light' : '◑ Dark'}
+          </button>
+        </div>
+      </div>
+
       {toast && <div style={{ position:'absolute', top:14, left:'50%', transform:'translateX(-50%)', zIndex:99, padding:'9px 18px', background:toast.color, color:'#fff', fontSize:11, fontFamily:T.mono, whiteSpace:'nowrap', animation:'recFadeIn 0.3s ease', pointerEvents:'none', boxShadow:'0 4px 20px rgba(0,0,0,0.15)' }}>{toast.msg}</div>}
 
-      {/* Post role modal */}
       {showPost && (
         <div style={{ position:'absolute', inset:0, background:'rgba(10,10,15,0.5)', zIndex:50, display:'flex', alignItems:'flex-start', justifyContent:'flex-end' }}>
           <div style={{ background:W.surface, width:'52%', height:'100%', padding:'24px', overflowY:'auto', animation:'recSlide 0.3s ease', boxShadow:'-4px 0 24px rgba(0,0,0,0.12)' }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:20 }}>
               <div>
                 <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>POST A ROLE</div>
-                <div style={{ fontFamily:T.display, fontSize:18, fontWeight:500, color:W.ink, letterSpacing:'-0.01em', fontStyle:'italic' }}>Hire your next <em style={{ color:W.blue }}>intern.</em></div>
+                <div style={{ fontFamily:T.display, fontSize:18, fontWeight:500, color:W.ink, letterSpacing:'-0.01em' }}>Hire your next <em style={{ color:W.blue }}>intern.</em></div>
               </div>
               <button onClick={() => setShowPost(false)} style={{ background:'transparent', border:'none', fontSize:18, cursor:'pointer', color:W.ink2 }}>×</button>
             </div>
@@ -976,9 +1112,9 @@ function RecruiterInteractiveDemo() {
         </div>
       )}
 
-      <div style={{ display:'grid', gridTemplateColumns:'190px 1fr', minHeight:580 }}>
+      <div style={{ display:'grid', gridTemplateColumns:'190px 1fr', minHeight:540 }}>
         {/* Sidebar */}
-        <div style={{ background:W.surface, borderRight:`1px solid ${W.border}`, display:'flex', flexDirection:'column', padding:'16px 0' }}>
+        <div style={{ background:W.sidebar, borderRight:`1px solid ${W.border}`, display:'flex', flexDirection:'column', padding:'16px 0', transition:'background 0.3s' }}>
           <div style={{ padding:'0 16px 16px', borderBottom:`1px solid ${W.border}`, marginBottom:8 }}>
             <div style={{ fontSize:13, fontWeight:700, letterSpacing:'0.1em', color:W.ink, marginBottom:2 }}>HUNT</div>
             <button onClick={() => setShowPost(true)} style={{ marginTop:10, width:'100%', padding:'8px 12px', background:W.ink, color:'#fff', border:'none', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', display:'flex', alignItems:'center', gap:6 }}>
@@ -1002,9 +1138,8 @@ function RecruiterInteractiveDemo() {
         </div>
 
         {/* Main */}
-        <div style={{ overflowY:'auto', position:'relative' }}>
+        <div style={{ overflowY:'auto', position:'relative', background:W.bg, transition:'background 0.3s' }}>
 
-          {/* HOME TAB */}
           {tab === 'home' && (
             <div style={{ padding:'24px', animation:'recFadeIn 0.3s ease' }}>
               <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:6 }}>HOME</div>
@@ -1012,7 +1147,6 @@ function RecruiterInteractiveDemo() {
                 Welcome back, <em style={{ fontStyle:'italic' }}>purav.</em>
               </div>
               <div style={{ fontSize:12, color:W.ink2, marginBottom:20 }}>Here's what's happening at toodlers.</div>
-              {/* Stats */}
               <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:24 }}>
                 {[['LIVE ROLES', roles.length],['APPLICANTS', totalApplicants],['SHORTLISTED', Object.values(candStatus).filter(s=>s==='shortlist').length],['HIRED', Object.values(candStatus).filter(s=>s==='hire').length]].map(([label,val])=>(
                   <div key={label} style={{ background:W.surface, border:`1px solid ${W.border}`, padding:'14px' }}>
@@ -1021,7 +1155,6 @@ function RecruiterInteractiveDemo() {
                   </div>
                 ))}
               </div>
-              {/* Recent roles */}
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
                 <div style={{ fontFamily:T.display, fontSize:16, fontWeight:500, color:W.ink }}>Recent roles</div>
                 <button onClick={() => setShowPost(true)} style={{ padding:'7px 14px', background:W.ink, color:'#fff', border:'none', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>+ Post a role</button>
@@ -1050,13 +1183,12 @@ function RecruiterInteractiveDemo() {
             </div>
           )}
 
-          {/* ROLES LIST TAB */}
           {tab === 'roles' && (
             <div style={{ padding:'24px', animation:'recFadeIn 0.3s ease' }}>
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
                 <div>
                   <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>ROLES</div>
-                  <div style={{ fontFamily:T.display, fontSize:20, fontWeight:500, color:W.ink, letterSpacing:'-0.01em', fontStyle:'italic' }}>Manage your <em style={{ color:W.blue }}>roles.</em></div>
+                  <div style={{ fontFamily:T.display, fontSize:20, fontWeight:500, color:W.ink, letterSpacing:'-0.01em' }}>Manage your <em style={{ color:W.blue }}>roles.</em></div>
                 </div>
                 <button onClick={() => setShowPost(true)} style={{ padding:'9px 16px', background:W.ink, color:'#fff', border:'none', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>+ Post a role</button>
               </div>
@@ -1089,18 +1221,14 @@ function RecruiterInteractiveDemo() {
             </div>
           )}
 
-          {/* ROLE DETAIL + CANDIDATES */}
           {tab === 'roles-detail' && selectedRole && (
             <div style={{ display:'grid', gridTemplateColumns:'240px 1fr', height:'100%', animation:'recFadeIn 0.3s ease' }}>
-              {/* Candidate list */}
               <div style={{ borderRight:`1px solid ${W.border}`, overflowY:'auto' }}>
                 <div style={{ padding:'14px 16px', borderBottom:`1px solid ${W.border}`, background:W.bg }}>
                   <div style={{ fontSize:11, fontWeight:500, color:W.ink }}>{selectedRole.title}</div>
                   <div style={{ fontSize:9, color:W.ink2 }}>toodlers · {selectedRole.location}</div>
                   <div style={{ fontSize:9, color:W.green, marginTop:4 }}>{candidates.length}/{selectedRole.slots} matched</div>
                 </div>
-
-                {/* HUNT Sort button */}
                 <div style={{ padding:'12px 16px', borderBottom:`1px solid ${W.border}` }}>
                   {!huntSorted && !huntSorting && (
                     <button onClick={doHuntSort} style={{ width:'100%', padding:'8px', background:W.blue, color:'#fff', border:'none', fontSize:9, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:6 }}>
@@ -1124,8 +1252,6 @@ function RecruiterInteractiveDemo() {
                     <div style={{ fontSize:9, color:W.green, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', textAlign:'center', padding:'6px' }}>▲ HUNT Sort · Top candidates ranked</div>
                   )}
                 </div>
-
-                {/* Candidates */}
                 <div>
                   {(huntSorting ? candidates : sorted).map((c, i) => {
                     const st = candStatus[c.id];
@@ -1154,7 +1280,6 @@ function RecruiterInteractiveDemo() {
                 </div>
               </div>
 
-              {/* Candidate detail */}
               <div style={{ overflowY:'auto', padding: selectedCand ? '0' : '40px', display:'flex', alignItems: selectedCand ? 'flex-start' : 'center', justifyContent: selectedCand ? 'flex-start' : 'center' }}>
                 {!selectedCand ? (
                   <div style={{ textAlign:'center', color:W.ink2 }}>
@@ -1164,7 +1289,6 @@ function RecruiterInteractiveDemo() {
                   </div>
                 ) : (
                   <div style={{ width:'100%', animation:'recFadeIn 0.3s ease' }}>
-                    {/* Header */}
                     <div style={{ padding:'16px 20px', borderBottom:`1px solid ${W.border}`, display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                       <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em' }}>CANDIDATE</div>
                       <div style={{ display:'flex', gap:8 }}>
@@ -1173,7 +1297,6 @@ function RecruiterInteractiveDemo() {
                       </div>
                     </div>
                     <div style={{ padding:'16px 20px' }}>
-                      {/* Name + score */}
                       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:16 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
                           <div style={{ width:40, height:40, borderRadius:'50%', background:'rgba(26,53,232,0.1)', border:'1.5px solid rgba(26,53,232,0.2)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:W.blue }}>
@@ -1189,7 +1312,6 @@ function RecruiterInteractiveDemo() {
                           <div style={{ fontSize:9, color:W.ink2, fontFamily:T.mono }}>MATCH</div>
                         </div>
                       </div>
-                      {/* Score breakdown */}
                       <div style={{ background:W.bg, border:`1px solid ${W.border}`, padding:'12px 14px', marginBottom:12 }}>
                         <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:10 }}>SCORE BREAKDOWN</div>
                         {Object.entries(selectedCand.breakdown).map(([k,v])=>(
@@ -1203,14 +1325,12 @@ function RecruiterInteractiveDemo() {
                           </div>
                         ))}
                       </div>
-                      {/* Skills */}
                       <div style={{ marginBottom:12 }}>
                         <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>SKILLS</div>
                         <div style={{ display:'flex', flexWrap:'wrap', gap:5 }}>
-                          {selectedCand.skills.map(s=><span key={s} style={{ fontSize:10, padding:'3px 9px', border:`1px solid rgba(26,122,74,0.25)`, background:'rgba(26,122,74,0.06)', color:W.green, fontFamily:T.mono }}>{s}</span>)}
+                          {selectedCand.skills.map(s=><span key={s} style={{ fontSize:10, padding:'3px 9px', border:`1px solid rgba(26,122,74,0.25)`, background:W.greenBg, color:W.green, fontFamily:T.mono }}>{s}</span>)}
                         </div>
                       </div>
-                      {/* Project + GitHub */}
                       <div style={{ background:W.bg, border:`1px solid ${W.border}`, padding:'10px 12px', marginBottom:12 }}>
                         <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:6 }}>TOP PROJECT</div>
                         <div style={{ fontSize:12, color:W.ink, fontFamily:T.mono }}>{selectedCand.project}</div>
@@ -1219,12 +1339,11 @@ function RecruiterInteractiveDemo() {
                         <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>GITHUB</div>
                         <div style={{ fontSize:11, color:W.ink2, fontFamily:T.mono }}>{selectedCand.github}</div>
                       </div>
-                      {/* Actions */}
                       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:8 }}>
                         <button onClick={() => handleCandStatus(selectedCand.id,'shortlist')} style={{ padding:'9px', background: candStatus[selectedCand.id]==='shortlist'?W.blue:'rgba(26,53,232,0.06)', color: candStatus[selectedCand.id]==='shortlist'?'#fff':W.blue, border:`1px solid rgba(26,53,232,0.2)`, fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>✓ Shortlist</button>
                         <button onClick={() => handleCandStatus(selectedCand.id,'interview')} style={{ padding:'9px', background: candStatus[selectedCand.id]==='interview'?'#4A6FD8':'rgba(74,111,216,0.06)', color: candStatus[selectedCand.id]==='interview'?'#fff':'#4A6FD8', border:'1px solid rgba(74,111,216,0.2)', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>📅 Interview</button>
                       </div>
-                      <button onClick={() => handleCandStatus(selectedCand.id,'hire')} style={{ width:'100%', padding:'11px', background: candStatus[selectedCand.id]==='hire'?W.green:'rgba(26,122,74,0.08)', color: candStatus[selectedCand.id]==='hire'?'#fff':W.green, border:`1px solid rgba(26,122,74,0.2)`, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', marginBottom:6, fontWeight:500 }}>⚑ Hire</button>
+                      <button onClick={() => handleCandStatus(selectedCand.id,'hire')} style={{ width:'100%', padding:'11px', background: candStatus[selectedCand.id]==='hire'?W.green:W.greenBg, color: candStatus[selectedCand.id]==='hire'?'#fff':W.green, border:`1px solid rgba(26,122,74,0.2)`, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', marginBottom:6, fontWeight:500 }}>⚑ Hire</button>
                       <button onClick={() => handleCandStatus(selectedCand.id,'pass')} style={{ width:'100%', padding:'8px', background:'transparent', color:W.ink2, border:`1px solid ${W.border}`, fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>✕ Pass</button>
                       {candStatus[selectedCand.id] && <div style={{ marginTop:8, fontSize:10, color:W.ink2, fontFamily:T.mono, textAlign:'center' }}>Current status: <span style={{ color: candStatus[selectedCand.id]==='hire'?W.green:W.blue, fontWeight:500, textTransform:'uppercase' }}>{candStatus[selectedCand.id]}</span></div>}
                     </div>
@@ -1234,7 +1353,6 @@ function RecruiterInteractiveDemo() {
             </div>
           )}
 
-          {/* PIPELINE */}
           {tab === 'pipeline' && (
             <div style={{ padding:'24px', animation:'recFadeIn 0.3s ease' }}>
               <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:16 }}>PIPELINE</div>
@@ -1276,41 +1394,18 @@ function DemoSection({ mode }) {
           {isStudent ? <StudentInteractiveDemo/> : <RecruiterInteractiveDemo/>}
         </div>
       </div>
-      <div style={{ height:40 }}/>
+      {/* CHANGE 2: Blue dot textured divider after demo section */}
+      <BlueDotDividerLight/>
     </section>
   );
 }
 
 // ─── HUNT SCORE ───────────────────────────────────────────────────────────────
 const SCORE_PANELS = [
-  {
-    kicker: 'One score. Built from proof.',
-    title: 'Hunt Score isn\'t a guess.',
-    titleBlue: 'It\'s evidence.',
-    body: 'A single number built from real work, not self-reported keywords. Candidates earn it through output. Startups read it to shortlist.',
-    tags: ['Verified signal', 'No resumes', 'Cross-referenced', 'Live reputation'],
-  },
-  {
-    kicker: 'For candidates — build it',
-    title: 'Ship work.',
-    titleBlue: 'The score builds itself.',
-    body: 'Link your GitHub, showcase projects, complete skill assessments. Every thing you prove adds to your score — and it grows with every good review you earn after hire.',
-    tags: ['GitHub activity', 'Shipped projects', 'Skill assessments', 'Post-hire ratings'],
-  },
-  {
-    kicker: 'For startups — trust it',
-    title: 'Open a profile.',
-    titleBlue: 'See the score.',
-    body: 'No resume parsing, no guesswork. A verified signal you can shortlist from in seconds. Cross-referenced, not self-reported. The work does the talking.',
-    tags: ['Shortlist in seconds', 'No keyword filtering', 'Skill evidence', 'Verified output'],
-  },
-  {
-    kicker: 'Beyond the number',
-    title: 'Why they build.',
-    titleBlue: 'Not just what.',
-    body: 'Every Hunt profile has a Why section — what drives them, what they\'re building toward. Hiring isn\'t just about skill. Hunt isn\'t just metrics.',
-    tags: ['Mindset visible', 'Two-way ratings', 'Live reputation', 'Never static'],
-  },
+  { kicker: 'One score. Built from proof.', title: 'Hunt Score isn\'t a guess.', titleBlue: 'It\'s evidence.', body: 'A single number built from real work, not self-reported keywords. Candidates earn it through output. Startups read it to shortlist.', tags: ['Verified signal', 'No resumes', 'Cross-referenced', 'Live reputation'] },
+  { kicker: 'For candidates — build it', title: 'Ship work.', titleBlue: 'The score builds itself.', body: 'Link your GitHub, showcase projects, complete skill assessments. Every thing you prove adds to your score — and it grows with every good review you earn after hire.', tags: ['GitHub activity', 'Shipped projects', 'Skill assessments', 'Post-hire ratings'] },
+  { kicker: 'For startups — trust it', title: 'Open a profile.', titleBlue: 'See the score.', body: 'No resume parsing, no guesswork. A verified signal you can shortlist from in seconds. Cross-referenced, not self-reported. The work does the talking.', tags: ['Shortlist in seconds', 'No keyword filtering', 'Skill evidence', 'Verified output'] },
+  { kicker: 'Beyond the number', title: 'Why they build.', titleBlue: 'Not just what.', body: 'Every Hunt profile has a Why section — what drives them, what they\'re building toward. Hiring isn\'t just about skill. Hunt isn\'t just metrics.', tags: ['Mindset visible', 'Two-way ratings', 'Live reputation', 'Never static'] },
 ];
 
 function HuntScore() {
@@ -1358,68 +1453,37 @@ function HuntScore() {
         @keyframes scoreIn     { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
         @keyframes panelSlideIn{ from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
         .hs-panel-enter { animation: panelSlideIn 0.45s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .hs-link {
-          display:flex; align-items:center; gap:10px; padding:14px 0;
-          border-bottom:1px solid ${T.rule}; font-family:${T.mono};
-          font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
-          color:${T.blue}; text-decoration:none; transition:gap 0.25s, color 0.2s;
-        }
+        .hs-link { display:flex; align-items:center; gap:10px; padding:14px 0; border-bottom:1px solid ${T.rule}; font-family:${T.mono}; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:${T.blue}; text-decoration:none; transition:gap 0.25s, color 0.2s; }
         .hs-link:hover { gap:18px; }
         .hs-tag-blue { font-size:10px; padding:4px 10px; border:1px solid ${T.blue}; color:${T.blue}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; background:rgba(26,53,232,0.04); display:inline-block; }
         .hs-tag-rule { font-size:10px; padding:4px 10px; border:1px solid ${T.rule}; color:${T.ink2}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; display:inline-block; }
       `}</style>
 
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
-
-        {/* LEFT: sticky */}
         <div style={{ position:'sticky', top:58, height:'100vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'40px', borderRight:`1px solid ${T.rule}`, boxSizing:'border-box', overflow:'hidden' }}>
-
-          {/* Chip + score — zoom on scroll */}
           <div className="hunt-reveal-scale" style={{ transform:`scale(${scale})`, transition:'transform 0.12s linear', marginBottom:36, flexShrink:0 }}>
             <div style={{ position:'relative', width:200, height:200, display:'flex', alignItems:'center', justifyContent:'center' }}>
               <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible' }} viewBox="0 0 200 200">
-                {/* outer */}
                 <rect x="1" y="1" width="198" height="198" fill="rgba(26,53,232,0.03)" stroke={T.blue} strokeWidth="1.5"/>
-                {/* inner */}
                 <rect x="14" y="14" width="172" height="172" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.3"/>
-                {/* traces */}
-                {[
-                  'M 100 1 L 100 34',   'M 100 166 L 100 199',
-                  'M 1 100 L 34 100',   'M 166 100 L 199 100',
-                  'M 14 14 L 46 46',    'M 186 14 L 154 46',
-                  'M 14 186 L 46 154',  'M 186 186 L 154 154',
-                  'M 100 34 L 100 60',  'M 100 140 L 100 166',
-                  'M 34 100 L 60 100',  'M 140 100 L 166 100',
-                ].map((d, i) => (
-                  <path key={i} d={d} fill="none" stroke={T.blue} strokeWidth="1"
-                    strokeDasharray="6 4"
-                    style={{ animation:`chipDash ${2 + i*0.25}s linear infinite`, animationDelay:`${i*0.15}s` }}/>
+                {['M 100 1 L 100 34','M 100 166 L 100 199','M 1 100 L 34 100','M 166 100 L 199 100','M 14 14 L 46 46','M 186 14 L 154 46','M 14 186 L 46 154','M 186 186 L 154 154','M 100 34 L 100 60','M 100 140 L 100 166','M 34 100 L 60 100','M 140 100 L 166 100'].map((d, i) => (
+                  <path key={i} d={d} fill="none" stroke={T.blue} strokeWidth="1" strokeDasharray="6 4" style={{ animation:`chipDash ${2 + i*0.25}s linear infinite`, animationDelay:`${i*0.15}s` }}/>
                 ))}
-                {/* corner pads */}
                 {[[14,14],[186,14],[14,186],[186,186]].map(([cx,cy],i) => (
-                  <g key={i}>
-                    <rect x={cx-6} y={cy-6} width="12" height="12" fill="rgba(26,53,232,0.06)" stroke={T.blue} strokeWidth="1"
-                      style={{ animation:`chipGlow 2.2s ease-in-out infinite`, animationDelay:`${i*0.45}s` }}/>
-                  </g>
+                  <g key={i}><rect x={cx-6} y={cy-6} width="12" height="12" fill="rgba(26,53,232,0.06)" stroke={T.blue} strokeWidth="1" style={{ animation:`chipGlow 2.2s ease-in-out infinite`, animationDelay:`${i*0.45}s` }}/></g>
                 ))}
-                {/* mid pads */}
                 {[[100,34],[100,166],[34,100],[166,100]].map(([cx,cy],i) => (
-                  <circle key={i} cx={cx} cy={cy} r="4" fill={T.blue}
-                    style={{ animation:`chipGlow 1.8s ease-in-out infinite`, animationDelay:`${i*0.3}s` }}/>
+                  <circle key={i} cx={cx} cy={cy} r="4" fill={T.blue} style={{ animation:`chipGlow 1.8s ease-in-out infinite`, animationDelay:`${i*0.3}s` }}/>
                 ))}
-                {/* pulse rings */}
                 <circle cx="100" cy="100" r="50" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.15" style={{ animation:'chipPulse 3s ease-in-out infinite' }}/>
                 <circle cx="100" cy="100" r="36" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.1" style={{ animation:'chipPulse 3s ease-in-out infinite 0.8s' }}/>
               </svg>
-              {/* score */}
               <div style={{ position:'relative', zIndex:2, textAlign:'center', animation: boxIn ? 'scoreIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards' : 'none', opacity: boxIn ? 1 : 0 }}>
                 <div style={{ fontFamily:T.display, fontSize:64, fontWeight:600, color:T.blue, letterSpacing:'-0.05em', lineHeight:1 }}>91</div>
                 <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginTop:4 }}>Hunt Score</div>
               </div>
             </div>
           </div>
-
-          {/* Active panel text — animates on change */}
           <div key={activePanel} className="hs-panel-enter" style={{ width:'100%', maxWidth:380 }}>
             <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>{panel.kicker}</div>
             <h2 style={{ fontFamily:T.display, fontSize:'clamp(24px,2.8vw,38px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 14px', lineHeight:1.05 }}>
@@ -1427,13 +1491,9 @@ function HuntScore() {
             </h2>
             <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 20px' }}>{panel.body}</p>
             <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
-              {panel.tags.map((tag, i) => (
-                <span key={tag} className={i < 2 ? 'hs-tag-blue' : 'hs-tag-rule'}>{tag}</span>
-              ))}
+              {panel.tags.map((tag, i) => <span key={tag} className={i < 2 ? 'hs-tag-blue' : 'hs-tag-rule'}>{tag}</span>)}
             </div>
           </div>
-
-          {/* Progress indicator */}
           <div style={{ display:'flex', gap:8, alignItems:'center', marginTop:32 }}>
             {SCORE_PANELS.map((_, i) => (
               <div key={i} style={{ width: i === activePanel ? 24 : 6, height:6, background: i === activePanel ? T.blue : T.rule, transition:'all 0.4s cubic-bezier(0.4,0,0.2,1)', borderRadius:1 }}/>
@@ -1442,9 +1502,7 @@ function HuntScore() {
           </div>
         </div>
 
-        {/* RIGHT: scrollable panels */}
         <div>
-          {/* Panel 1 — what it is */}
           <div ref={el => panelRefs.current[0] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${T.rule}` }}>
             <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>What Hunt Score is</div>
             <p style={{ fontSize:15, color:T.ink2, lineHeight:1.8, fontFamily:T.mono, margin:'0 0 28px', maxWidth:420 }}>
@@ -1456,16 +1514,10 @@ function HuntScore() {
             </div>
             <div style={{ display:'flex', flexDirection:'column' }}>
               {['How Hunt Score is calculated','What signals we use and why','Can the score be gamed? (And why not)'].map((label, i) => (
-                <a key={i} href="#" className="hs-link">
-                  <span style={{ width:5, height:5, background:T.blue, borderRadius:'50%', flexShrink:0 }}/>
-                  {label}
-                  <span style={{ marginLeft:'auto' }}>→</span>
-                </a>
+                <a key={i} href="#" className="hs-link"><span style={{ width:5, height:5, background:T.blue, borderRadius:'50%', flexShrink:0 }}/>{label}<span style={{ marginLeft:'auto' }}>→</span></a>
               ))}
             </div>
           </div>
-
-          {/* Panel 2 — candidates */}
           <div ref={el => panelRefs.current[1] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${T.rule}` }}>
             <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>For candidates</div>
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:1, border:`1px solid ${T.rule}`, marginBottom:28 }}>
@@ -1482,8 +1534,6 @@ function HuntScore() {
               The score builds itself — and grows with every project you add, every skill you prove, every good review you earn after hire.
             </p>
           </div>
-
-          {/* Panel 3 — startups */}
           <div ref={el => panelRefs.current[2] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${T.rule}` }}>
             <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>For startups</div>
             <div style={{ border:`1px solid ${T.rule}`, padding:'24px', marginBottom:28 }}>
@@ -1499,12 +1549,8 @@ function HuntScore() {
               ))}
               <div style={{ marginTop:14, fontSize:11, color:T.blue, fontFamily:T.mono, letterSpacing:'0.08em', textTransform:'uppercase' }}>Verified output · No resume</div>
             </div>
-            <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:0, maxWidth:400 }}>
-              No resume parsing, no guesswork — a verified signal you can shortlist from in seconds, not days.
-            </p>
+            <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:0, maxWidth:400 }}>No resume parsing, no guesswork — a verified signal you can shortlist from in seconds, not days.</p>
           </div>
-
-          {/* Panel 4 — beyond number */}
           <div ref={el => panelRefs.current[3] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px' }}>
             <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>Beyond the number</div>
             <blockquote style={{ fontFamily:T.display, fontSize:'clamp(18px,2.5vw,26px)', fontWeight:500, letterSpacing:'-0.015em', color:T.ink, lineHeight:1.35, margin:'0 0 24px', borderLeft:`3px solid ${T.blue}`, paddingLeft:22, fontStyle:'italic' }}>
@@ -1514,9 +1560,7 @@ function HuntScore() {
               Every Hunt profile has a section for the person's <span style={{ color:T.ink, fontWeight:500 }}>why</span> — what drives them, what they're building toward. That context is part of what startups see, and part of what makes candidates readable as people.
             </p>
             <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
-              {['Mindset visible','Two-way ratings','Live reputation','Never static'].map(tag => (
-                <span key={tag} className="hs-tag-blue">{tag}</span>
-              ))}
+              {['Mindset visible','Two-way ratings','Live reputation','Never static'].map(tag => <span key={tag} className="hs-tag-blue">{tag}</span>)}
             </div>
           </div>
         </div>
@@ -1525,7 +1569,7 @@ function HuntScore() {
   );
 }
 
-// ─── WHY HUNT ─────────────────────────────────────────────────────────────────
+// ─── WHY HUNT (CHANGE 6: aligned rows, bigger text) ──────────────────────────
 const WHY_OLD = [
   { t:'The resume', d:'A one-page fiction, graded in six seconds.' },
   { t:'The tier list', d:'Your college decides the shortlist before anyone sees the work.' },
@@ -1553,12 +1597,14 @@ function WhyHunt({ mode }) {
     ? 'Your score grows with you. Every project you ship and rating you earn updates your Hunt Score — so your effort actually compounds, instead of disappearing into a pile.'
     : 'Scores aren\'t just earned. They\'re maintained. Post-placement ratings feed back into Hunt Score — so it reflects real performance, not just a good test day.';
 
+  // CHANGE 6: Row with aligned grid so both sides match vertically
   const Row = ({ n, t, d, bad }) => (
-    <div style={{ display:'grid', gridTemplateColumns:'30px 1fr', gap:14, padding:'14px 0', borderTop:`1px solid ${T.rule}` }}>
-      <div style={{ fontSize:10, color: bad ? T.ink2 : T.blue, fontFamily:T.mono, paddingTop:3 }}>{String(n).padStart(2,'0')}</div>
+    <div style={{ display:'grid', gridTemplateColumns:'30px 1fr', gap:16, padding:'18px 0', borderTop:`1px solid ${T.rule}` }}>
+      <div style={{ fontSize:11, color: bad ? T.ink2 : T.blue, fontFamily:T.mono, paddingTop:2 }}>{String(n).padStart(2,'0')}</div>
       <div>
-        <div style={{ fontFamily:T.display, fontSize:16, fontWeight:500, letterSpacing:'-0.01em', textDecoration: bad ? 'line-through' : 'none', textDecorationColor: T.blue, textDecorationThickness:2 }}>{t}</div>
-        <div style={{ fontSize:12, color:T.ink2, marginTop:4, lineHeight:1.5, fontFamily:T.mono }}>{d}</div>
+        {/* CHANGE 6: Bigger title and body text */}
+        <div style={{ fontFamily:T.display, fontSize:18, fontWeight:500, letterSpacing:'-0.01em', textDecoration: bad ? 'line-through' : 'none', textDecorationColor: T.blue, textDecorationThickness:2, lineHeight:1.25 }}>{t}</div>
+        <div style={{ fontSize:13, color:T.ink2, marginTop:5, lineHeight:1.6, fontFamily:T.mono }}>{d}</div>
       </div>
     </div>
   );
@@ -1566,15 +1612,14 @@ function WhyHunt({ mode }) {
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }} id="why">
       <div style={css.sectionHead}><span>Why HUNT</span><span>Two Ways to Hire. Pick One.</span></div>
+      {/* CHANGE 6: Use CSS grid on the outer container with equal row heights so items align */}
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
-        {/* Old system */}
         <div className="hunt-reveal-left" style={{ padding:'36px 28px', borderRight:`1px solid ${T.rule}` }}>
           <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:24 }}>Everywhere else / The old system</div>
           <h2 style={{ fontFamily:T.display, fontSize:'clamp(22px,3vw,36px)', fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 6px' }}>How hiring works everywhere else.</h2>
           <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Every friction point, numbered.</div>
           {WHY_OLD.map((r, i) => <Row key={i} n={i+1} t={r.t} d={r.d} bad/>)}
         </div>
-        {/* On HUNT — subtle blue tint */}
         <div className="hunt-reveal-right" style={{ padding:'36px 28px', background:T.blueTint }}>
           <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:24 }}>On HUNT</div>
           <h2 style={{ fontFamily:T.display, fontSize:'clamp(22px,3vw,36px)', fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 6px' }}>How hiring works <em style={{ fontStyle:'italic', color:T.blue }}>on hunt.</em></h2>
@@ -1583,11 +1628,13 @@ function WhyHunt({ mode }) {
           <div style={{ marginTop:24, paddingTop:20, borderTop:`1px solid ${T.rule}`, fontSize:13, color:T.ink2, lineHeight:1.65, fontStyle:'italic', fontFamily:T.mono }}>{closing}</div>
         </div>
       </div>
+      {/* CHANGE 2: Blue dot divider after Why Hunt section */}
+      <BlueDotDividerLight/>
     </section>
   );
 }
 
-// ─── TESTIMONIALS (horizontal scroll) ────────────────────────────────────────
+// ─── TESTIMONIALS ─────────────────────────────────────────────────────────────
 const TESTIMONIALS = [
   { id:'TM.001', quote: 'I shipped the brief in 36 hours, got an offer the next week.', hl:'brief in 36 hours', name:'Aanya Raghavan', role:'Hired — Ligma Labs', initials:'AR' },
   { id:'TM.002', quote: 'We stopped doing coding rounds. The HUNT output is the round. Hiring speed 3×.', hl:'HUNT output is the round', name:'Dev Mehrotra', role:'Founder — Mossy', initials:'DM' },
@@ -1608,7 +1655,6 @@ function Testimonials() {
         @keyframes huntTestiScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .hunt-testi-track { display: inline-flex; animation: huntTestiScroll 28s linear infinite; }
         .hunt-testi-track:hover { animation-play-state: paused; }
-        .hunt-tscroll::-webkit-scrollbar { display: none; }
       `}</style>
       <div style={{ overflow:'hidden', whiteSpace:'nowrap' }}>
         <div className="hunt-testi-track">
@@ -1637,7 +1683,7 @@ function Testimonials() {
   );
 }
 
-// ─── FAQ ─────────────────────────────────────────────────────────────────────
+// ─── FAQ ──────────────────────────────────────────────────────────────────────
 const FAQS = [
   { q:'Who is HUNT for?', a:'Two sides: (1) Startups who want to hire on actual output instead of resumes. (2) Students who can build something, regardless of college, tier, or prior experience.' },
   { q:'Is this only for engineers?', a:'No. We run briefs across engineering, design, product, and ML. If the work is ship-able, it fits on HUNT.' },
@@ -1653,25 +1699,9 @@ function FAQ() {
     <section className="hunt-section-enter" style={{ borderBottom:`1px solid ${T.rule}` }} id="faq">
       <div style={css.sectionHead}><span>FAQ Index</span><span>6 Entries</span></div>
       <style>{`
-        .hunt-faq-answer {
-          max-height: 0;
-          overflow: hidden;
-          opacity: 0;
-          margin-top: 0;
-          transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin-top 0.3s ease;
-          font-size: 13px;
-          line-height: 1.65;
-          font-family: ${T.mono};
-          color: ${T.ink2};
-        }
-        .hunt-faq-answer.open {
-          max-height: 300px;
-          opacity: 1;
-          margin-top: 12px;
-        }
-        .hunt-faq-plus {
-          transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), color 0.2s;
-        }
+        .hunt-faq-answer { max-height:0; overflow:hidden; opacity:0; margin-top:0; transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin-top 0.3s ease; font-size:13px; line-height:1.65; font-family:${T.mono}; color:${T.ink2}; }
+        .hunt-faq-answer.open { max-height:300px; opacity:1; margin-top:12px; }
+        .hunt-faq-plus { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
       `}</style>
       {FAQS.map((f, i) => (
         <div key={i} onClick={() => setOpen(open===i ? null : i)}
@@ -1688,13 +1718,76 @@ function FAQ() {
   );
 }
 
-// ─── FINAL CTA (grid bg, mode-aware buttons) ──────────────────────────────────
+// ─── FINAL CTA (CHANGE 7: shark ASCII art background) ─────────────────────────
+// ASCII art representation of the shark (data-coded, text-art)
+const SHARK_ASCII = `
+        .  .  .  X  X  .  .  .  .  .  .  .  .  .  .
+      .  X  8  8  8  X  .  .  .  .  .  .  .  .  .  .
+    .  X  8  S  S  8  X  .  .  .  .  .  .  .  .  .  .
+  .  X  8  S  0  S  8  X  .  .  .  .  .  .  .  .  .  .
+.  X  8  S  0  0  S  8  X  .  .  .  .  .  .  .  .  .  .
+X  8  S  0  0  0  S  8  X  .  .  .  .  .  .  .  .  .  .
+X  8  S  0  0  S  8  X  .  .  .  .  .  .  .  .  .  .  .
+.  X  8  S  S  8  X  .  .  .  .  .  .  .  .  .  .  .  .
+.  .  X  8  8  X  .  .  X  8  8  X  .  .  .  .  .  .  .
+.  .  .  X  X  .  .  X  8  S  S  8  X  .  .  .  .  .  .
+.  .  .  .  .  .  X  8  S  0  0  S  8  X  .  .  .  .  .
+.  .  .  .  .  X  8  S  0  0  0  S  8  X  .  .  .  .  .
+.  .  .  .  X  8  S  0  S  8  X  .  .  .  .  .  .  .  .
+.  .  .  .  .  X  8  8  X  .  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  X  X  .  .  .  .  .  .  .  .  .  .  .
+`;
+
 function FinalCTA({ mode, onSignIn, onPreBook }) {
   const isStudent = mode === 'candidate';
   return (
     <section style={{ background:T.ink, color:T.paper, padding:'72px 28px', position:'relative', overflow:'hidden' }} id="waitlist">
-      {/* subtle white grid */}
+      {/* CHANGE 7: White subtle grid */}
       <div style={{ position:'absolute', inset:0, backgroundImage:'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize:'48px 48px', pointerEvents:'none' }}/>
+
+      {/* CHANGE 7: ASCII/shark inspired dot-matrix art in background top-right */}
+      <div style={{
+        position:'absolute', top:0, right:0, bottom:0, width:'42%',
+        display:'flex', alignItems:'center', justifyContent:'center',
+        pointerEvents:'none', overflow:'hidden', opacity:0.07,
+      }}>
+        <pre style={{
+          fontFamily:'"JetBrains Mono",monospace',
+          fontSize:'clamp(5px,0.6vw,8px)',
+          lineHeight:1.4,
+          color:'#3B55FF',
+          letterSpacing:'0.3em',
+          margin:0,
+          whiteSpace:'pre',
+          transform:'rotate(-8deg) scale(1.3)',
+          userSelect:'none',
+        }}>{`
+  .  .  X  X  8  8  X  X  .  .  .
+.  X  8  S  S  0  S  S  8  X  .  .
+X  8  S  0  0  0  0  0  S  8  X  .
+8  S  0  0  8  8  8  0  0  S  8  X
+8  S  0  8  S  S  S  8  0  S  8  X
+X  8  0  8  S  0  S  8  0  8  X  .
+.  X  8  0  8  S  8  0  8  X  .  .
+.  .  X  8  0  0  0  8  X  .  .  .
+.  .  .  X  8  0  8  X  .  .  .  .
+.  .  .  .  X  8  X  .  .  .  .  .
+.  .  .  .  .  X  .  .  .  .  .  .
+.  .  .  .  X  8  X  .  .  .  .  .
+.  .  .  X  8  8  8  X  .  .  .  .
+.  .  X  8  S  0  S  8  X  .  .  .
+.  X  8  S  0  0  0  S  8  X  .  .
+X  8  S  0  8  8  8  0  S  8  X  .
+8  S  0  8  X  .  X  8  0  S  8  X
+X  8  S  0  8  X  8  0  S  8  X  .
+.  X  8  S  0  0  0  S  8  X  .  .
+.  .  X  8  8  8  8  8  X  .  .  .
+.  .  .  X  X  X  X  X  .  .  .  .`}</pre>
+      </div>
+
+      {/* CHANGE 7: Subtle blue glow orb */}
+      <div style={{ position:'absolute', bottom:'-20%', left:'30%', width:600, height:400, background:'radial-gradient(ellipse at center, rgba(26,53,232,0.18) 0%, transparent 70%)', pointerEvents:'none', borderRadius:'50%' }}/>
+
       <div style={{ position:'relative', display:'grid', gridTemplateColumns:'1fr 1fr', gap:56, alignItems:'end' }}>
         <div>
           <div style={{ fontSize:10, color:'rgba(255,255,255,0.45)', textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:16 }}>Enrolment</div>
@@ -1714,7 +1807,6 @@ function FinalCTA({ mode, onSignIn, onPreBook }) {
           </div>
         </div>
         <div>
-          {/* I'm Hiring / I'm Building toggle → direct CTA */}
           <CTAForm mode={mode} onSignIn={onSignIn} onPreBook={onPreBook}/>
         </div>
       </div>
@@ -1755,7 +1847,7 @@ function CTAForm({ mode, onSignIn, onPreBook }) {
   );
 }
 
-// ─── FOOTER ───────────────────────────────────────────────────────────────────
+// ─── FOOTER (CHANGE 7: ASCII art background) ──────────────────────────────────
 const FOOTER_LINKS = {
   'Platform':       { 'Live Briefs':'/briefs', 'How it works':'/#how', 'Why HUNT':'/#why', 'Pricing':'/pricing', 'Research':'/research', 'About':'/about' },
   'For Companies':  { 'Post a brief':'/post-role', 'Case studies':'/case-studies', 'Enterprise':'/enterprise' },
@@ -1771,8 +1863,46 @@ function Footer({ navigate }) {
     else { navigate(href); }
   };
   return (
-    <footer style={{ padding:'48px 28px 28px', background:T.ink, position:'relative' }}>
-      {/* fade from CTA grid into footer */}
+    <footer style={{ padding:'48px 28px 28px', background:T.ink, position:'relative', overflow:'hidden' }}>
+      {/* CHANGE 7: ASCII art shark silhouette in footer background */}
+      <div style={{
+        position:'absolute', top:'50%', right:'-5%', transform:'translateY(-50%)',
+        width:'35%', height:'80%', display:'flex', alignItems:'center', justifyContent:'center',
+        pointerEvents:'none', overflow:'hidden', opacity:0.04,
+      }}>
+        <pre style={{
+          fontFamily:'"JetBrains Mono",monospace',
+          fontSize:'clamp(4px,0.5vw,7px)',
+          lineHeight:1.35,
+          color:'#4466FF',
+          letterSpacing:'0.25em',
+          margin:0,
+          whiteSpace:'pre',
+          transform:'rotate(5deg)',
+          userSelect:'none',
+        }}>{`
+X  X  X  X  X  X  X  X
+8  8  8  8  8  8  8  8
+S  S  S  S  S  S  S  S
+0  0  0  0  0  0  0  0
+0  0  0  0  0  0  0  0
+S  S  S  S  S  S  S  S
+8  8  8  8  8  8  8  8
+X  X  X  X  X  X  X  X
+.  .  X  X  8  8  X  X
+.  X  8  8  S  S  8  8
+X  8  S  S  0  0  S  S
+8  S  0  0  0  0  0  0
+S  0  0  0  S  S  0  0
+0  0  0  S  8  8  S  0
+0  0  S  8  X  X  8  S
+0  S  8  X  .  .  X  8
+S  8  X  .  .  .  .  X
+8  X  .  .  .  .  .  .
+X  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  .`}</pre>
+      </div>
+
       <div style={{ position:'absolute', top:0, left:0, right:0, height:60, background:'linear-gradient(to bottom, rgba(10,10,15,0.0), rgba(10,10,15,1))', pointerEvents:'none', zIndex:1 }}/>
       <div style={{ position:'relative', zIndex:2 }}>
         <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32 }}>
@@ -1811,30 +1941,20 @@ function Footer({ navigate }) {
   );
 }
 
-// ─── SCROLL REVEAL INIT ───────────────────────────────────────────────────────
-// Attaches IntersectionObserver to all .hunt-reveal* elements globally
-// and adds nav shadow on scroll. Renders nothing.
+// ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
 function ScrollRevealInit() {
   useEffect(() => {
-    // Reveal observer
     const classes = ['hunt-reveal','hunt-reveal-left','hunt-reveal-right','hunt-reveal-scale','hunt-section-enter'];
     const allEls = [];
     classes.forEach(cls => {
       document.querySelectorAll(`.${cls}`).forEach(el => allEls.push(el));
     });
-
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
     allEls.forEach(el => io.observe(el));
-
-    // Nav shadow on scroll
     const nav = document.querySelector('nav');
     const onScroll = () => {
       if (!nav) return;
@@ -1843,16 +1963,12 @@ function ScrollRevealInit() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    return () => {
-      io.disconnect();
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
   }, []);
   return null;
 }
 
-// ─── AUDIENCE TOGGLE PILL (design-system styled) ─────────────────────────────
+// ─── AUDIENCE TOGGLE ──────────────────────────────────────────────────────────
 function AudiencePill({ mode, onChange }) {
   return (
     <div style={{ position:'fixed', bottom:28, left:'50%', transform:'translateX(-50%)', zIndex:999, display:'flex', alignItems:'center', background:T.paper, border:`1px solid ${T.rule}`, padding:3, gap:3, boxShadow:'0 4px 24px rgba(10,10,15,0.14)', whiteSpace:'nowrap' }}>
@@ -1899,109 +2015,28 @@ export default function LandingPage() {
         html{scroll-behavior:smooth}
         html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased}
         ::selection{background:${T.hl};color:${T.ink}}
-
-        /* ── STICKY SECTION HEADS ── */
-        .hunt-section-head-sticky {
-          position: sticky;
-          top: 57px;
-          z-index: 40;
-          background: ${T.paper};
-          border-bottom: 1px solid ${T.rule};
-          display: flex;
-          justify-content: space-between;
-          padding: 12px 28px;
-          font-size: 10.5px;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
-          color: ${T.ink2};
-          font-family: ${T.mono};
-        }
-
-        /* ── FOOTER HEADING BOLD ── */
-        .hunt-footer-head {
-          font-size: 11px;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          font-family: ${T.mono};
-          margin-bottom: 14px;
-          color: ${T.ink};
-          font-weight: 700;
-        }
-        .hunt-reveal {
-          opacity: 0;
-          transform: translateY(28px);
-          transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
-          will-change: opacity, transform;
-        }
-        .hunt-reveal.in {
-          opacity: 1;
-          transform: translateY(0);
-        }
-        .hunt-reveal-left {
-          opacity: 0;
-          transform: translateX(-24px);
-          transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
-        }
-        .hunt-reveal-left.in {
-          opacity: 1;
-          transform: translateX(0);
-        }
-        .hunt-reveal-right {
-          opacity: 0;
-          transform: translateX(24px);
-          transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
-        }
-        .hunt-reveal-right.in {
-          opacity: 1;
-          transform: translateX(0);
-        }
-        .hunt-reveal-scale {
-          opacity: 0;
-          transform: scale(0.96);
-          transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
-        }
-        .hunt-reveal-scale.in {
-          opacity: 1;
-          transform: scale(1);
-        }
-
-        /* stagger children */
-        .hunt-stagger > *:nth-child(1) { transition-delay: 0s; }
-        .hunt-stagger > *:nth-child(2) { transition-delay: 0.08s; }
-        .hunt-stagger > *:nth-child(3) { transition-delay: 0.16s; }
-        .hunt-stagger > *:nth-child(4) { transition-delay: 0.24s; }
-
-        /* section border entrance */
-        .hunt-section-enter {
-          opacity: 0;
-          transform: translateY(16px);
-          transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1);
-        }
-        .hunt-section-enter.in {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        /* smooth link + button interactions */
-        a, button { transition: opacity 0.15s, color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s; }
-
-        /* page-level fade in */
+        .hunt-section-head-sticky { position:sticky; top:57px; z-index:40; background:${T.paper}; border-bottom:1px solid ${T.rule}; display:flex; justify-content:space-between; padding:12px 28px; font-size:10.5px; text-transform:uppercase; letter-spacing:0.12em; color:${T.ink2}; font-family:${T.mono}; }
+        .hunt-footer-head { font-size:11px; text-transform:uppercase; letter-spacing:0.1em; font-family:${T.mono}; margin-bottom:14px; color:${T.ink}; font-weight:700; }
+        .hunt-reveal { opacity:0; transform:translateY(28px); transition:opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1); will-change:opacity,transform; }
+        .hunt-reveal.in { opacity:1; transform:translateY(0); }
+        .hunt-reveal-left { opacity:0; transform:translateX(-24px); transition:opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+        .hunt-reveal-left.in { opacity:1; transform:translateX(0); }
+        .hunt-reveal-right { opacity:0; transform:translateX(24px); transition:opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+        .hunt-reveal-right.in { opacity:1; transform:translateX(0); }
+        .hunt-reveal-scale { opacity:0; transform:scale(0.96); transition:opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+        .hunt-reveal-scale.in { opacity:1; transform:scale(1); }
+        .hunt-stagger > *:nth-child(1) { transition-delay:0s; }
+        .hunt-stagger > *:nth-child(2) { transition-delay:0.08s; }
+        .hunt-stagger > *:nth-child(3) { transition-delay:0.16s; }
+        .hunt-stagger > *:nth-child(4) { transition-delay:0.24s; }
+        .hunt-section-enter { opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+        .hunt-section-enter.in { opacity:1; transform:translateY(0); }
+        a, button { transition:opacity 0.15s, color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s; }
         @keyframes huntPageIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         .hunt-page-in { animation: huntPageIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
-
-        /* nav scroll shadow */
         .hunt-nav-scrolled { box-shadow: 0 1px 0 ${T.rule}, 0 4px 24px rgba(10,10,15,0.06); }
-
-        @media(max-width:900px){
-          .hunt-grid-4{grid-template-columns:repeat(2,1fr)!important}
-          .hunt-2col{grid-template-columns:1fr!important}
-          .hunt-nav-links{display:none!important}
-        }
-        @media(max-width:600px){
-          .hunt-grid-4{grid-template-columns:1fr 1fr!important}
-          .hunt-stat-3{grid-template-columns:1fr!important}
-          .hunt-footer-grid{grid-template-columns:1fr!important}
-        }
+        @media(max-width:900px){.hunt-grid-4{grid-template-columns:repeat(2,1fr)!important}.hunt-2col{grid-template-columns:1fr!important}.hunt-nav-links{display:none!important}}
+        @media(max-width:600px){.hunt-grid-4{grid-template-columns:1fr 1fr!important}.hunt-stat-3{grid-template-columns:1fr!important}.hunt-footer-grid{grid-template-columns:1fr!important}}
       `}</style>
 
       <ScrollRevealInit/>
