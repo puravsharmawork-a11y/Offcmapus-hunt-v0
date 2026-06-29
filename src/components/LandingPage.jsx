@@ -391,7 +391,7 @@ function Problem({ mode }) {
           </div>
           <h2 style={{ fontFamily:T.display, fontSize:'clamp(32px,4.5vw,60px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 22px', lineHeight:1.05, color:T.ink }}>
             {isStudent
-              ? <>Your next opportunity<br/>shouldn't depend on<br/><em style={{ fontStyle:'italic', color:T.blue }}>a piece of paper.</em></>
+              ? <>Your next opportunity<br/>shouldn't depend on <em style={{ fontStyle:'italic', color:T.blue }}>a piece of paper.</em></>
               : <>Hiring is<br/><em style={{ fontStyle:'italic', color:T.blue }}>broken.</em></>}
           </h2>
           <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 28px' }}>
@@ -527,6 +527,130 @@ function HowItWorks({ mode }) {
             )}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+  const isStudent = mode === 'candidate';
+  const steps = isStudent
+    ? [{ n:'01', title:'Build', body:'Create your profile. Link your GitHub, showcase real projects, and complete skill assessments.' },
+       { n:'02', title:'Get Scored', body:'Hunt evaluates your skills, projects, and growth — and builds your Hunt Score. Not on your college.' },
+       { n:'03', title:'Get Matched', body:'Startups see your Hunt Score and project evidence against their open roles. You show up where you\'re actually a fit.' },
+       { n:'04', title:'Get Hired', body:'Interview, get hired, skip the pile of 400 other applicants. Your placement updates your profile — so you keep getting better matches.' }]
+    : [{ n:'01', title:'Post', body:'Post a real brief — not a JD. We auto-spec it with the stack, scope, and deadline.' },
+       { n:'02', title:'Match', body:'Hunt scores every candidate against your role — based on projects, skills, and assessments. Not pretty resumes and hard filters.' },
+       { n:'03', title:'Review', body:'Get a ranked shortlist of top candidates. Each comes with a Hunt Score, skill score, project evidence, and a match breakdown.' },
+       { n:'04', title:'Hire', body:'Interview, hire, done. Post-placement ratings update both profiles — so the system gets smarter every time.' }];
+
+  const [activeStep, setActiveStep] = useState(0);
+  const [prevStep, setPrevStep] = useState(0);
+  const [animating, setAnimating] = useState(false);
+  const stepRefs = useRef([]);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observers = stepRefs.current.map((el, i) => {
+      if (!el) return null;
+      const obs = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          setPrevStep(prev => {
+            if (prev !== i) {
+              setAnimating(true);
+              setTimeout(() => setAnimating(false), 400);
+            }
+            return i;
+          });
+          setActiveStep(i);
+        }
+      }, { threshold: 0.5, rootMargin: '-10% 0px -40% 0px' });
+      obs.observe(el);
+      return obs;
+    });
+    return () => observers.forEach(o => o && o.disconnect());
+  }, [steps.length]);
+
+  const step = steps[activeStep];
+
+  return (
+    <section style={{ borderBottom:`1px solid ${T.rule}` }} id="how">
+      <style>{`
+        @keyframes huntStepIn  { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes huntStepOut { from { opacity:1; transform:translateY(0);    } to { opacity:0; transform:translateY(-12px); } }
+        .hunt-step-enter { animation: huntStepIn 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+        .hunt-step-exit  { animation: huntStepOut 0.25s ease forwards; }
+        .hunt-prog-fill  { transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+      `}</style>
+      <div style={css.sectionHead}><span>How It Works</span><span>{isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}</span></div>
+
+      <div ref={sectionRef} style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
+
+        {/* LEFT: sticky panel */}
+        <div style={{ position:'sticky', top:60, height:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'48px 40px', borderRight:`1px solid ${T.rule}`, boxSizing:'border-box', overflow:'hidden' }}>
+          {/* kicker + heading — static */}
+          <div style={{ marginBottom:40 }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:12 }}>
+              {isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}
+            </div>
+            <h2 style={{ fontFamily:T.display, fontSize:'clamp(26px,3vw,40px)', fontWeight:500, letterSpacing:'-0.025em', margin:0, lineHeight:1.05 }}>
+              {isStudent ? <>Four moves.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></> : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>}
+            </h2>
+          </div>
+
+          {/* Active step content — animates on change */}
+          <div key={activeStep} className="hunt-step-enter" style={{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center' }}>
+            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.15em', fontFamily:T.mono, marginBottom:16 }}>{step.n} —</div>
+            <h3 style={{ fontFamily:T.display, fontSize:'clamp(32px,3.5vw,52px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 18px', lineHeight:1.0, color:T.ink }}>
+              {step.title}
+            </h3>
+            <p style={{ margin:0, color:T.ink2, fontSize:15, lineHeight:1.7, fontFamily:T.mono, maxWidth:400 }}>
+              {step.body}
+            </p>
+          </div>
+
+          {/* Progress dots */}
+          <div style={{ display:'flex', gap:10, alignItems:'center', marginTop:40 }}>
+            {steps.map((_, i) => (
+              <div key={i} style={{ height:2, flex:1, background: i <= activeStep ? T.blue : T.rule, transition:'background 0.4s ease', borderRadius:1 }}/>
+            ))}
+          </div>
+          <div style={{ fontSize:10, color:T.ink2, fontFamily:T.mono, letterSpacing:'0.1em', marginTop:10 }}>
+            {String(activeStep + 1).padStart(2,'0')} / {String(steps.length).padStart(2,'0')}
+          </div>
+        </div>
+
+        {/* RIGHT: scrollable step panels */}
+        <div>
+          {steps.map((s, i) => {
+            // Real product images for candidate side
+            const candidateImgs = [
+              '/mnt/user-data/uploads/ChatGPT_Image_Jun_26__2026__04_26_12_AM.png', // Build — student profile card
+              '/mnt/user-data/uploads/1782428840317_image.png',                       // Get Scored — hunt score UI
+              '/mnt/user-data/uploads/1782428705014_image.png',                       // Get Matched — job listing card
+              '/mnt/user-data/uploads/1782428957441_Screenshot_2026-05-09_114844.png', // Get Hired — offer/interview screen
+            ];
+            const imgSrc = isStudent ? candidateImgs[i] : null;
+            return (
+              <div key={i} ref={el => stepRefs.current[i] = el}
+                style={{ height:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'28px', borderBottom: i < steps.length - 1 ? `1px solid ${T.rule}` : 'none' }}>
+                <div style={{ width:'100%', height:'80%', position:'relative', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden' }}>
+                  {imgSrc ? (
+                    <img
+                      src={imgSrc}
+                      alt={s.title}
+                      style={{ maxWidth:'92%', maxHeight:'92%', objectFit:'contain', display:'block' }}
+                    />
+                  ) : (
+                    <div style={{ textAlign:'center', color:T.ink2 }}>
+                      <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>FIG_{s.n} — MEDIA</div>
+                      <div style={{ fontSize:11, fontFamily:T.mono }}>Image / video / demo</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );
@@ -870,6 +994,394 @@ function StudentInteractiveDemo() {
   );
 }
 
+// ─── RECRUITER INTERACTIVE DEMO ──────────────────────────────────────────────
+const REC_ROLES = [
+  { id:'r1', title:'Backend Engineering Intern', stipend:'₹25,000/mo', location:'Remote', duration:'3 months', skills:['Node.js','PostgreSQL','REST APIs','Git'], applicants:3, slots:50, live:true },
+  { id:'r2', title:'Full Stack Developer Intern', stipend:'₹20,000/mo', location:'Mumbai', duration:'6 months', skills:['React','Node.js','MongoDB'], applicants:1, slots:50, live:true },
+];
+const REC_CANDIDATES = {
+  r1:[
+    { id:'c1', name:'Priya Sharma',  college:'VJTI Mumbai',    year:'3rd Year', score:88, status:null, skills:['Node.js','PostgreSQL','REST APIs','Git'], project:'E-commerce Dashboard · React + Node · Live on GitHub', github:'92 repos · 847 contributions', breakdown:{'Required Skill Match':38,'Experience Fit':15,'Consistency Score':9,'Project Relevance':22,'Tool Match':4} },
+    { id:'c2', name:'Rahul Kumar',   college:'LNMIIT Jaipur',  year:'3rd Year', score:81, status:null, skills:['Node.js','Python','PostgreSQL'],           project:'API Gateway Service · FastAPI · Production deployed', github:'67 repos · 623 contributions', breakdown:{'Required Skill Match':33,'Experience Fit':15,'Consistency Score':9,'Project Relevance':20,'Tool Match':4} },
+    { id:'c3', name:'Arjun Mehta',   college:'PES University', year:'4th Year', score:74, status:null, skills:['Node.js','REST APIs','Git'],               project:'Open-source CLI Tool · Node.js · 340 GitHub stars',  github:'48 repos · 401 contributions', breakdown:{'Required Skill Match':28,'Experience Fit':15,'Consistency Score':8,'Project Relevance':16,'Tool Match':7} },
+  ],
+  r2:[
+    { id:'c4', name:'Sara Khan',   college:'IIT Bombay',   year:'3rd Year', score:92, status:null, skills:['React','Node.js','MongoDB','TypeScript'], project:'Design System Library · 500+ GitHub stars', github:'104 repos · 1200 contributions', breakdown:{'Required Skill Match':40,'Experience Fit':15,'Consistency Score':10,'Project Relevance':22,'Tool Match':5} },
+    { id:'c5', name:'Dev Sharma',  college:'NIT Trichy',   year:'4th Year', score:79, status:null, skills:['React','MongoDB','CSS'],                  project:'SaaS Dashboard · React + Mongo',            github:'55 repos · 512 contributions', breakdown:{'Required Skill Match':32,'Experience Fit':15,'Consistency Score':7,'Project Relevance':20,'Tool Match':5} },
+  ],
+};
+
+function RecruiterInteractiveDemo() {
+  const W = { bg:'#F5F4F0', surface:'#FFFFFF', border:'rgba(10,10,15,0.1)', ink:'#0A0A0F', ink2:'#5A5A56', blue:'#1A35E8', green:'#1A7A4A', greenBg:'rgba(26,122,74,0.08)', amber:'#C9A227' };
+  const [tab, setTab]             = useState('home');
+  const [selectedRole, setRole]   = useState(null);
+  const [selectedCand, setCand]   = useState(null);
+  const [candStatus, setCandStatus] = useState({});
+  const [huntSorting, setHuntSorting] = useState(false);
+  const [huntSorted, setHuntSorted]   = useState(false);
+  const [showPost, setShowPost]   = useState(false);
+  const [toast, setToast]         = useState(null);
+  const [newRole, setNewRole]     = useState({ title:'', stipend:'', location:'', skills:'' });
+  const [roles, setRoles]         = useState(REC_ROLES);
+
+  const showToast = (msg, color=W.green) => { setToast({msg,color}); setTimeout(()=>setToast(null),2500); };
+
+  const openRole = (role) => {
+    setRole(role); setTab('roles-detail');
+    setCand(null); setHuntSorted(false); setHuntSorting(false);
+  };
+
+  const doHuntSort = () => {
+    setHuntSorting(true); setHuntSorted(false);
+    setTimeout(() => { setHuntSorting(false); setHuntSorted(true); showToast('HUNT Sort complete — top candidates ranked'); }, 2200);
+  };
+
+  const handleCandStatus = (cid, status) => {
+    setCandStatus(p => ({ ...p, [cid]: status }));
+    const msgs = { shortlist:'Shortlisted ✓', interview:'Interview request sent', hire:'Offer sent! 🎉', pass:'Passed on candidate' };
+    showToast(msgs[status] || 'Done', status==='pass' ? W.amber : W.green);
+  };
+
+  const handlePostRole = () => {
+    if (!newRole.title.trim()) return;
+    const r = { id:`r${Date.now()}`, title:newRole.title, stipend:newRole.stipend||'TBD', location:newRole.location||'Remote', duration:'3 months', skills: newRole.skills.split(',').map(s=>s.trim()).filter(Boolean), applicants:0, slots:50, live:true };
+    setRoles(prev => [...prev, r]);
+    setShowPost(false); setNewRole({ title:'', stipend:'', location:'', skills:'' });
+    showToast('Role posted! Matching candidates…');
+    setTab('home');
+  };
+
+  const candidates = selectedRole ? (REC_CANDIDATES[selectedRole.id] || []) : [];
+  const sorted = huntSorted ? [...candidates].sort((a,b)=>b.score-a.score) : candidates;
+  const totalApplicants = roles.reduce((s,r)=>s+r.applicants,0);
+
+  const navBtn = (id, label) => (
+    <button key={id} onClick={() => { setTab(id); setRole(null); setCand(null); }}
+      style={{ width:'100%', padding:'9px 16px', textAlign:'left', background: tab.startsWith(id) && id!=='home' || tab===id ? 'rgba(26,53,232,0.08)' : 'transparent', border:'none', borderLeft: (tab===id||tab.startsWith(id+'-')) ? `2px solid ${W.blue}` : '2px solid transparent', color: (tab===id||tab.startsWith(id+'-')) ? W.ink : W.ink2, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', transition:'all 0.15s' }}>
+      {label}
+    </button>
+  );
+
+  const scoreColor = (s) => s>=85 ? W.green : s>=70 ? W.amber : '#888';
+
+  return (
+    <div style={{ background:W.bg, fontFamily:T.mono, position:'relative', minHeight:580 }}>
+      <style>{`
+        @keyframes recFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes recSlide{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes huntSortLine{0%{width:0}100%{width:100%}}
+        @keyframes huntSortPulse{0%,100%{opacity:0.4}50%{opacity:1}}
+      `}</style>
+
+      {/* Toast */}
+      {toast && <div style={{ position:'absolute', top:14, left:'50%', transform:'translateX(-50%)', zIndex:99, padding:'9px 18px', background:toast.color, color:'#fff', fontSize:11, fontFamily:T.mono, whiteSpace:'nowrap', animation:'recFadeIn 0.3s ease', pointerEvents:'none', boxShadow:'0 4px 20px rgba(0,0,0,0.15)' }}>{toast.msg}</div>}
+
+      {/* Post role modal */}
+      {showPost && (
+        <div style={{ position:'absolute', inset:0, background:'rgba(10,10,15,0.5)', zIndex:50, display:'flex', alignItems:'flex-start', justifyContent:'flex-end' }}>
+          <div style={{ background:W.surface, width:'52%', height:'100%', padding:'24px', overflowY:'auto', animation:'recSlide 0.3s ease', boxShadow:'-4px 0 24px rgba(0,0,0,0.12)' }}>
+            <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:20 }}>
+              <div>
+                <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>POST A ROLE</div>
+                <div style={{ fontFamily:T.display, fontSize:18, fontWeight:500, color:W.ink, letterSpacing:'-0.01em', fontStyle:'italic' }}>Hire your next <em style={{ color:W.blue }}>intern.</em></div>
+              </div>
+              <button onClick={() => setShowPost(false)} style={{ background:'transparent', border:'none', fontSize:18, cursor:'pointer', color:W.ink2 }}>×</button>
+            </div>
+            {[['Role title *','title','Backend Engineering Intern'],['Stipend','stipend','₹25,000/month'],['Location','location','Remote / Mumbai'],['Required skills (comma-sep)','skills','Node.js, PostgreSQL, Git']].map(([label,key,ph])=>(
+              <div key={key} style={{ marginBottom:14 }}>
+                <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:5 }}>{label}</div>
+                <input value={newRole[key]} onChange={e=>setNewRole(p=>({...p,[key]:e.target.value}))} placeholder={ph}
+                  style={{ width:'100%', padding:'10px 12px', border:`1px solid ${W.border}`, background:W.bg, fontSize:12, fontFamily:T.mono, color:W.ink, outline:'none', boxSizing:'border-box' }}/>
+              </div>
+            ))}
+            <button onClick={handlePostRole} style={{ width:'100%', padding:'12px', background:W.ink, color:'#fff', border:'none', fontSize:12, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', marginTop:8 }}>Post role →</button>
+            <p style={{ fontSize:10, color:W.ink2, textAlign:'center', marginTop:10 }}>Demo only — no real data posted</p>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display:'grid', gridTemplateColumns:'190px 1fr', minHeight:580 }}>
+        {/* Sidebar */}
+        <div style={{ background:W.surface, borderRight:`1px solid ${W.border}`, display:'flex', flexDirection:'column', padding:'16px 0' }}>
+          <div style={{ padding:'0 16px 16px', borderBottom:`1px solid ${W.border}`, marginBottom:8 }}>
+            <div style={{ fontSize:13, fontWeight:700, letterSpacing:'0.1em', color:W.ink, marginBottom:2 }}>HUNT</div>
+            <button onClick={() => setShowPost(true)} style={{ marginTop:10, width:'100%', padding:'8px 12px', background:W.ink, color:'#fff', border:'none', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', display:'flex', alignItems:'center', gap:6 }}>
+              + Post a role
+            </button>
+          </div>
+          <div style={{ padding:'8px 0', flex:1 }}>
+            {navBtn('home','Home')}
+            {navBtn('roles','Roles')}
+            {navBtn('pipeline','Pipeline')}
+          </div>
+          <div style={{ padding:'14px 16px', borderTop:`1px solid ${W.border}` }}>
+            <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+              <div style={{ width:24, height:24, background:W.blue, display:'flex', alignItems:'center', justifyContent:'center', fontSize:9, fontWeight:700, color:'#fff', borderRadius:'50%' }}>P</div>
+              <div>
+                <div style={{ fontSize:11, color:W.ink, fontWeight:500 }}>purav</div>
+                <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.06em' }}>toodlers · Founder</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Main */}
+        <div style={{ overflowY:'auto', position:'relative' }}>
+
+          {/* HOME TAB */}
+          {tab === 'home' && (
+            <div style={{ padding:'24px', animation:'recFadeIn 0.3s ease' }}>
+              <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:6 }}>HOME</div>
+              <div style={{ fontFamily:T.display, fontSize:22, fontWeight:500, color:W.ink, letterSpacing:'-0.01em', marginBottom:4 }}>
+                Welcome back, <em style={{ fontStyle:'italic' }}>purav.</em>
+              </div>
+              <div style={{ fontSize:12, color:W.ink2, marginBottom:20 }}>Here's what's happening at toodlers.</div>
+              {/* Stats */}
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:24 }}>
+                {[['LIVE ROLES', roles.length],['APPLICANTS', totalApplicants],['SHORTLISTED', Object.values(candStatus).filter(s=>s==='shortlist').length],['HIRED', Object.values(candStatus).filter(s=>s==='hire').length]].map(([label,val])=>(
+                  <div key={label} style={{ background:W.surface, border:`1px solid ${W.border}`, padding:'14px' }}>
+                    <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:6 }}>{label}</div>
+                    <div style={{ fontFamily:T.display, fontSize:28, fontWeight:500, color:W.ink, letterSpacing:'-0.03em' }}>{val}</div>
+                  </div>
+                ))}
+              </div>
+              {/* Recent roles */}
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
+                <div style={{ fontFamily:T.display, fontSize:16, fontWeight:500, color:W.ink }}>Recent roles</div>
+                <button onClick={() => setShowPost(true)} style={{ padding:'7px 14px', background:W.ink, color:'#fff', border:'none', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>+ Post a role</button>
+              </div>
+              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
+                {roles.map(role => (
+                  <div key={role.id} onClick={() => openRole(role)} style={{ background:W.surface, border:`1px solid ${W.border}`, padding:'16px', cursor:'pointer', transition:'border-color 0.15s' }}
+                    onMouseEnter={e=>e.currentTarget.style.borderColor=W.blue} onMouseLeave={e=>e.currentTarget.style.borderColor=W.border}>
+                    <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:10 }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                        <div style={{ width:28, height:28, background:W.ink, display:'flex', alignItems:'center', justifyContent:'center', fontSize:9, fontWeight:700, color:'#fff' }}>TO</div>
+                        <div>
+                          <div style={{ fontSize:12, fontWeight:500, color:W.ink, lineHeight:1.2 }}>{role.title}</div>
+                          <div style={{ fontSize:9, color:W.ink2 }}>{role.stipend} · {role.location}</div>
+                        </div>
+                      </div>
+                      <span style={{ fontSize:8, padding:'2px 7px', background:W.greenBg, border:`1px solid rgba(26,122,74,0.2)`, color:W.green, letterSpacing:'0.06em' }}>● LIVE</span>
+                    </div>
+                    <div style={{ height:2, background:'rgba(10,10,15,0.06)', borderRadius:1, marginBottom:8, overflow:'hidden' }}>
+                      <div style={{ height:'100%', width:`${Math.min(100,(role.applicants/role.slots)*100)}%`, background:W.blue, borderRadius:1 }}/>
+                    </div>
+                    <div style={{ fontSize:10, color:W.ink2 }}>{role.applicants}/{role.slots} slots · <span style={{ color:W.blue, cursor:'pointer' }} onClick={e=>{e.stopPropagation();openRole(role);}}>View candidates →</span></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ROLES LIST TAB */}
+          {tab === 'roles' && (
+            <div style={{ padding:'24px', animation:'recFadeIn 0.3s ease' }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
+                <div>
+                  <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>ROLES</div>
+                  <div style={{ fontFamily:T.display, fontSize:20, fontWeight:500, color:W.ink, letterSpacing:'-0.01em', fontStyle:'italic' }}>Manage your <em style={{ color:W.blue }}>roles.</em></div>
+                </div>
+                <button onClick={() => setShowPost(true)} style={{ padding:'9px 16px', background:W.ink, color:'#fff', border:'none', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>+ Post a role</button>
+              </div>
+              <div style={{ display:'flex', gap:16, borderBottom:`1px solid ${W.border}`, marginBottom:16 }}>
+                <div style={{ fontSize:11, fontFamily:T.mono, padding:'8px 0', borderBottom:`2px solid ${W.ink}`, color:W.ink }}>Live ({roles.length})</div>
+                <div style={{ fontSize:11, fontFamily:T.mono, padding:'8px 0', color:W.ink2 }}>Paused (0)</div>
+              </div>
+              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
+                {roles.map(role => (
+                  <div key={role.id} style={{ background:W.surface, border:`1px solid ${W.border}`, padding:'16px' }}>
+                    <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:8 }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                        <div style={{ width:26, height:26, background:W.ink, display:'flex', alignItems:'center', justifyContent:'center', fontSize:8, fontWeight:700, color:'#fff' }}>TO</div>
+                        <div>
+                          <div style={{ fontSize:11, fontWeight:500, color:W.ink }}>{role.title}</div>
+                          <div style={{ fontSize:9, color:W.ink2 }}>{role.stipend} · {role.location}</div>
+                        </div>
+                      </div>
+                      <span style={{ fontSize:8, padding:'2px 7px', background:W.greenBg, color:W.green, letterSpacing:'0.06em' }}>● LIVE</span>
+                    </div>
+                    <div style={{ height:2, background:'rgba(10,10,15,0.06)', marginBottom:8, overflow:'hidden' }}>
+                      <div style={{ height:'100%', width:`${(role.applicants/role.slots)*100}%`, background:W.blue }}/>
+                    </div>
+                    <div style={{ display:'flex', gap:8 }}>
+                      <button onClick={() => openRole(role)} style={{ padding:'6px 12px', background:W.blue, color:'#fff', border:'none', fontSize:9, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>View candidates</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ROLE DETAIL + CANDIDATES */}
+          {tab === 'roles-detail' && selectedRole && (
+            <div style={{ display:'grid', gridTemplateColumns:'240px 1fr', height:'100%', animation:'recFadeIn 0.3s ease' }}>
+              {/* Candidate list */}
+              <div style={{ borderRight:`1px solid ${W.border}`, overflowY:'auto' }}>
+                <div style={{ padding:'14px 16px', borderBottom:`1px solid ${W.border}`, background:W.bg }}>
+                  <div style={{ fontSize:11, fontWeight:500, color:W.ink }}>{selectedRole.title}</div>
+                  <div style={{ fontSize:9, color:W.ink2 }}>toodlers · {selectedRole.location}</div>
+                  <div style={{ fontSize:9, color:W.green, marginTop:4 }}>{candidates.length}/{selectedRole.slots} matched</div>
+                </div>
+
+                {/* HUNT Sort button */}
+                <div style={{ padding:'12px 16px', borderBottom:`1px solid ${W.border}` }}>
+                  {!huntSorted && !huntSorting && (
+                    <button onClick={doHuntSort} style={{ width:'100%', padding:'8px', background:W.blue, color:'#fff', border:'none', fontSize:9, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:6 }}>
+                      ▲ HUNT Sort
+                    </button>
+                  )}
+                  {huntSorting && (
+                    <div style={{ padding:'8px', border:`1px solid ${W.blue}`, textAlign:'center' }}>
+                      <div style={{ fontSize:9, color:W.blue, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:6, animation:'huntSortPulse 1s ease infinite' }}>▲ Analysing candidates…</div>
+                      {['Scoring skill match','Checking GitHub activity','Ranking by evidence'].map((step,i)=>(
+                        <div key={i} style={{ marginBottom:5 }}>
+                          <div style={{ fontSize:8, color:W.ink2, fontFamily:T.mono, textAlign:'left', marginBottom:2 }}>{step}</div>
+                          <div style={{ height:2, background:'rgba(26,53,232,0.1)', overflow:'hidden' }}>
+                            <div style={{ height:'100%', background:W.blue, animation:`huntSortLine 0.6s ease ${i*0.4}s forwards`, width:0 }}/>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {huntSorted && (
+                    <div style={{ fontSize:9, color:W.green, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', textAlign:'center', padding:'6px' }}>▲ HUNT Sort · Top candidates ranked</div>
+                  )}
+                </div>
+
+                {/* Candidates */}
+                <div>
+                  {(huntSorting ? candidates : sorted).map((c, i) => {
+                    const st = candStatus[c.id];
+                    return (
+                      <div key={c.id} onClick={() => setCand(c)}
+                        style={{ padding:'12px 16px', cursor:'pointer', background: selectedCand?.id===c.id ? W.bg : W.surface, borderBottom:`1px solid ${W.border}`, borderLeft: selectedCand?.id===c.id ? `3px solid ${W.blue}` : '3px solid transparent', transition:'all 0.15s', opacity: huntSorting ? 0.4 : 1 }}>
+                        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:4 }}>
+                          <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                            {huntSorted && <div style={{ fontSize:9, color:W.blue, fontFamily:T.mono, width:14 }}>{i+1}</div>}
+                            <div style={{ width:24, height:24, borderRadius:'50%', background:`rgba(26,53,232,0.1)`, border:`1px solid rgba(26,53,232,0.2)`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:8, fontWeight:700, color:W.blue, flexShrink:0 }}>
+                              {c.name.split(' ').map(n=>n[0]).join('')}
+                            </div>
+                            <div>
+                              <div style={{ fontSize:11, fontWeight:500, color:W.ink, lineHeight:1.2 }}>{c.name}</div>
+                              <div style={{ fontSize:9, color:W.ink2 }}>{c.college}</div>
+                            </div>
+                          </div>
+                          <div style={{ fontFamily:T.display, fontSize:16, fontWeight:600, color:scoreColor(c.score), letterSpacing:'-0.02em' }}>{c.score}%</div>
+                        </div>
+                        {st && <div style={{ fontSize:8, padding:'2px 7px', display:'inline-block', background: st==='hire'?W.greenBg:st==='pass'?'rgba(0,0,0,0.04)':'rgba(26,53,232,0.08)', color: st==='hire'?W.green:st==='pass'?W.ink2:W.blue, border:`1px solid ${st==='hire'?'rgba(26,122,74,0.2)':st==='pass'?W.border:'rgba(26,53,232,0.2)'}`, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:T.mono }}>{st}</div>}
+                        {i===0 && huntSorted && !st && <div style={{ fontSize:8, color:W.green, fontFamily:T.mono, letterSpacing:'0.04em' }}>Top match</div>}
+                      </div>
+                    );
+                  })}
+                  {candidates.length === 0 && <div style={{ padding:'24px 16px', textAlign:'center', fontSize:11, color:W.ink2 }}>No applicants yet</div>}
+                </div>
+              </div>
+
+              {/* Candidate detail */}
+              <div style={{ overflowY:'auto', padding: selectedCand ? '0' : '40px', display:'flex', alignItems: selectedCand ? 'flex-start' : 'center', justifyContent: selectedCand ? 'flex-start' : 'center' }}>
+                {!selectedCand ? (
+                  <div style={{ textAlign:'center', color:W.ink2 }}>
+                    <div style={{ fontSize:24, marginBottom:12 }}>←</div>
+                    <div style={{ fontSize:12, fontFamily:T.mono }}>Select a candidate to review</div>
+                    {!huntSorted && candidates.length > 0 && <div style={{ fontSize:11, color:W.blue, marginTop:8, fontFamily:T.mono, cursor:'pointer' }} onClick={doHuntSort}>Run HUNT Sort to rank them →</div>}
+                  </div>
+                ) : (
+                  <div style={{ width:'100%', animation:'recFadeIn 0.3s ease' }}>
+                    {/* Header */}
+                    <div style={{ padding:'16px 20px', borderBottom:`1px solid ${W.border}`, display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                      <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em' }}>CANDIDATE</div>
+                      <div style={{ display:'flex', gap:8 }}>
+                        <button style={{ fontSize:10, padding:'4px 10px', border:`1px solid ${W.border}`, background:'transparent', color:W.ink2, cursor:'pointer', fontFamily:T.mono }}>Full profile ↗</button>
+                        <button onClick={() => setCand(null)} style={{ background:'transparent', border:'none', fontSize:16, cursor:'pointer', color:W.ink2 }}>×</button>
+                      </div>
+                    </div>
+                    <div style={{ padding:'16px 20px' }}>
+                      {/* Name + score */}
+                      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:16 }}>
+                        <div style={{ display:'flex', alignItems:'center', gap:12 }}>
+                          <div style={{ width:40, height:40, borderRadius:'50%', background:'rgba(26,53,232,0.1)', border:'1.5px solid rgba(26,53,232,0.2)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, fontWeight:700, color:W.blue }}>
+                            {selectedCand.name.split(' ').map(n=>n[0]).join('')}
+                          </div>
+                          <div>
+                            <div style={{ fontFamily:T.display, fontSize:16, fontWeight:500, color:W.ink }}>{selectedCand.name}</div>
+                            <div style={{ fontSize:10, color:W.ink2, fontFamily:T.mono }}>{selectedCand.college} · {selectedCand.year}</div>
+                          </div>
+                        </div>
+                        <div style={{ textAlign:'right' }}>
+                          <div style={{ fontFamily:T.display, fontSize:28, fontWeight:600, color:scoreColor(selectedCand.score), letterSpacing:'-0.03em', lineHeight:1 }}>{selectedCand.score}%</div>
+                          <div style={{ fontSize:9, color:W.ink2, fontFamily:T.mono }}>MATCH</div>
+                        </div>
+                      </div>
+                      {/* Score breakdown */}
+                      <div style={{ background:W.bg, border:`1px solid ${W.border}`, padding:'12px 14px', marginBottom:12 }}>
+                        <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:10 }}>SCORE BREAKDOWN</div>
+                        {Object.entries(selectedCand.breakdown).map(([k,v])=>(
+                          <div key={k} style={{ marginBottom:7 }}>
+                            <div style={{ display:'flex', justifyContent:'space-between', fontSize:10, color:W.ink2, fontFamily:T.mono, marginBottom:3 }}>
+                              <span>{k}</span><span style={{ color:W.blue }}>{v}%</span>
+                            </div>
+                            <div style={{ height:3, background:'rgba(10,10,15,0.06)', overflow:'hidden' }}>
+                              <div style={{ height:'100%', width:`${(v/40)*100}%`, background:W.blue }}/>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      {/* Skills */}
+                      <div style={{ marginBottom:12 }}>
+                        <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>SKILLS</div>
+                        <div style={{ display:'flex', flexWrap:'wrap', gap:5 }}>
+                          {selectedCand.skills.map(s=><span key={s} style={{ fontSize:10, padding:'3px 9px', border:`1px solid rgba(26,122,74,0.25)`, background:'rgba(26,122,74,0.06)', color:W.green, fontFamily:T.mono }}>{s}</span>)}
+                        </div>
+                      </div>
+                      {/* Project + GitHub */}
+                      <div style={{ background:W.bg, border:`1px solid ${W.border}`, padding:'10px 12px', marginBottom:12 }}>
+                        <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:6 }}>TOP PROJECT</div>
+                        <div style={{ fontSize:12, color:W.ink, fontFamily:T.mono }}>{selectedCand.project}</div>
+                      </div>
+                      <div style={{ background:W.bg, border:`1px solid ${W.border}`, padding:'10px 12px', marginBottom:14 }}>
+                        <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:4 }}>GITHUB</div>
+                        <div style={{ fontSize:11, color:W.ink2, fontFamily:T.mono }}>{selectedCand.github}</div>
+                      </div>
+                      {/* Actions */}
+                      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:8 }}>
+                        <button onClick={() => handleCandStatus(selectedCand.id,'shortlist')} style={{ padding:'9px', background: candStatus[selectedCand.id]==='shortlist'?W.blue:'rgba(26,53,232,0.06)', color: candStatus[selectedCand.id]==='shortlist'?'#fff':W.blue, border:`1px solid rgba(26,53,232,0.2)`, fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>✓ Shortlist</button>
+                        <button onClick={() => handleCandStatus(selectedCand.id,'interview')} style={{ padding:'9px', background: candStatus[selectedCand.id]==='interview'?'#4A6FD8':'rgba(74,111,216,0.06)', color: candStatus[selectedCand.id]==='interview'?'#fff':'#4A6FD8', border:'1px solid rgba(74,111,216,0.2)', fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>📅 Interview</button>
+                      </div>
+                      <button onClick={() => handleCandStatus(selectedCand.id,'hire')} style={{ width:'100%', padding:'11px', background: candStatus[selectedCand.id]==='hire'?W.green:'rgba(26,122,74,0.08)', color: candStatus[selectedCand.id]==='hire'?'#fff':W.green, border:`1px solid rgba(26,122,74,0.2)`, fontSize:11, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', cursor:'pointer', marginBottom:6, fontWeight:500 }}>⚑ Hire</button>
+                      <button onClick={() => handleCandStatus(selectedCand.id,'pass')} style={{ width:'100%', padding:'8px', background:'transparent', color:W.ink2, border:`1px solid ${W.border}`, fontSize:10, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.08em', cursor:'pointer' }}>✕ Pass</button>
+                      {candStatus[selectedCand.id] && <div style={{ marginTop:8, fontSize:10, color:W.ink2, fontFamily:T.mono, textAlign:'center' }}>Current status: <span style={{ color: candStatus[selectedCand.id]==='hire'?W.green:W.blue, fontWeight:500, textTransform:'uppercase' }}>{candStatus[selectedCand.id]}</span></div>}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* PIPELINE */}
+          {tab === 'pipeline' && (
+            <div style={{ padding:'24px', animation:'recFadeIn 0.3s ease' }}>
+              <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:16 }}>PIPELINE</div>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10 }}>
+                {[['Shortlisted',W.blue],['Interviewing','#4A6FD8'],['Hired',W.green],['Passed',W.ink2]].map(([stage,color])=>{
+                  const count = Object.values(candStatus).filter(s=>s===(stage==='Passed'?'pass':stage==='Hired'?'hire':stage==='Interviewing'?'interview':'shortlist')).length;
+                  return (
+                    <div key={stage} style={{ background:W.surface, border:`1px solid ${W.border}`, padding:'14px' }}>
+                      <div style={{ fontSize:9, color:W.ink2, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:8 }}>{stage}</div>
+                      <div style={{ fontFamily:T.display, fontSize:32, fontWeight:500, color, letterSpacing:'-0.03em' }}>{count}</div>
+                    </div>
+                  );
+                })}
+              </div>
+              {Object.keys(candStatus).length === 0 && <div style={{ textAlign:'center', padding:'32px', color:W.ink2, fontSize:12, fontFamily:T.mono, marginTop:16 }}>Review candidates on roles to populate your pipeline</div>}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── DEMO SECTION ─────────────────────────────────────────────────────────────
 function DemoSection({ mode }) {
   const isStudent = mode === 'candidate';
@@ -885,14 +1397,7 @@ function DemoSection({ mode }) {
           </div>
         </div>
         <div style={{ border:'1px solid rgba(255,255,255,0.08)', borderTop:'none' }}>
-          {isStudent ? <StudentInteractiveDemo/> : (
-            <div style={{ background:'#0C0B09', minHeight:520, display:'flex', alignItems:'center', justifyContent:'center' }}>
-              <div style={{ textAlign:'center' }}>
-                <div style={{ fontSize:9, color:'rgba(26,53,232,0.8)', letterSpacing:'0.2em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>RECRUITER DEMO — COMING SOON</div>
-                <p style={{ fontSize:13, color:'rgba(255,255,255,0.38)', fontFamily:T.mono, margin:0 }}>Startup side demo in progress</p>
-              </div>
-            </div>
-          )}
+          {isStudent ? <StudentInteractiveDemo/> : <RecruiterInteractiveDemo/>}
         </div>
       </div>
       <div style={{ height:40 }}/>
