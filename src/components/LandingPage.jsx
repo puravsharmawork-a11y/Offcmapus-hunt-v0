@@ -414,6 +414,7 @@ function Problem({ mode }) {
 
 // ─── HOW IT WORKS — tab auto-advance ─────────────────────────────────────────
 
+const FIXED_PANEL_HEIGHT = 460;
 function HowItWorks({ mode }) {
   const isStudent = mode === 'candidate';
 
