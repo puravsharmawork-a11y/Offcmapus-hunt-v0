@@ -1556,7 +1556,7 @@ function WhyHunt({ mode }) {
   const isStudent = mode === 'candidate';
   const closing = isStudent
     ? 'Your score grows with you. Every project you ship and rating you earn updates your Hunt Score — so your effort actually compounds, instead of disappearing into a pile.'
-    : 'Scores aren't just earned. They're maintained. Post-placement ratings feed back into Hunt Score — so it reflects real performance, not just a good test day.';
+    : "Scores aren't just earned. They're maintained. Post-placement ratings feed back into Hunt Score — so it reflects real performance, not just a good test day.";
 
   // CHANGE 6: fixed row height so old/new rows line up exactly; bumped font sizes
   const Row = ({ n, t, d, bad }) => (
