@@ -407,7 +407,7 @@ function HowItWorks({ mode }) {
   const steps = isStudent
     ? [{ n:'01', title:'Build', body:'Create your profile. Link your GitHub, showcase real projects, and complete skill assessments.', img:'/images/step-build.png' },
        { n:'02', title:'Get Scored', body:'Hunt evaluates your skills, projects, and growth — and builds your Hunt Score. Not on your college.', img:'/images/step-scored.png' },
-       { n:'03', title:'Get Matched', body:'Startups see your Hunt Score and project evidence against their open roles. You show up where you're actually a fit.', img:'/images/step-matched.png' },
+       { n:'03', title:'Get Matched', body:'Startups see your Hunt Score and project evidence against their open roles. You show up where you\'re actually a fit.', img:'/images/step-matched.png' },
        { n:'04', title:'Get Hired', body:'Interview, get hired, skip the pile of 400 other applicants. Your placement updates your profile — so you keep getting better matches.', img:'/images/step-hired.png' }]
     : [{ n:'01', title:'Post', body:'Post a real brief — not a JD. We auto-spec it with the stack, scope, and deadline.', img:null },
        { n:'02', title:'Match', body:'Hunt scores every candidate against your role — based on projects, skills, and assessments. Not pretty resumes and hard filters.', img:null },
@@ -1542,9 +1542,9 @@ const WHY_OLD = [
   { t:'Game it once', d:'Cheat once, no consequence. The system never remembers.' },
 ];
 const WHY_NEW = [
-  { t:'The brief', d:'A real task, scoped. If you can build it, you're in the running.' },
+  { t:'The brief', d:'A real task, scoped. If you can build it, you\'re in the running.' },
   { t:'The shipped thing', d:'Repo, demo, artefacts speak first. Proof of work is the filter.' },
-  { t:'The conversation', d:'One meeting, with someone who's already read your work.' },
+  { t:'The conversation', d:'One meeting, with someone who\'s already read your work.' },
   { t:'The offer', d:'Signed in hours/days, not months. Hiring on merit.' },
   { t:'Hunt Score', d:'Verifies skill + proof of use. Not just what you claim.' },
   { t:'The "Why" section', d:'See what drives them — not just what they coded.' },
@@ -1647,10 +1647,10 @@ function Testimonials() {
 const FAQS = [
   { q:'Who is HUNT for?', a:'Two sides: (1) Startups who want to hire on actual output instead of resumes. (2) Students who can build something, regardless of college, tier, or prior experience.' },
   { q:'Is this only for engineers?', a:'No. We run briefs across engineering, design, product, and ML. If the work is ship-able, it fits on HUNT.' },
-  { q:'How does payment work for students?', a:'Students always get paid per shipped brief, even if they don't get hired. Hiring is an outcome, not a gate to getting paid for your work.' },
+  { q:'How does payment work for students?', a:'Students always get paid per shipped brief, even if they don\'t get hired. Hiring is an outcome, not a gate to getting paid for your work.' },
   { q:'What does a company pay?', a:'Flat fee per brief + success fee on hire. No ATS clutter, no subscription. We only win when you hire someone great.' },
-  { q:'How does the Hunt Score work?', a:'Hunt Score is built from your skill assessments, project evidence, and post-placement ratings. It compounds over time — every shipped project and earned rating updates it. Game it once, it shows. It's not a test-day score; it reflects real performance.' },
-  { q:'Is this India-only?', a:'We're starting in India. Remote briefs are open globally. Companies from anywhere can post.' },
+  { q:'How does the Hunt Score work?', a:'Hunt Score is built from your skill assessments, project evidence, and post-placement ratings. It compounds over time — every shipped project and earned rating updates it. Game it once, it shows. It\'s not a test-day score; it reflects real performance.' },
+  { q:'Is this India-only?', a:'We\'re starting in India. Remote briefs are open globally. Companies from anywhere can post.' },
 ];
 
 function FAQ() {
