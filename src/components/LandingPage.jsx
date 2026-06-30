@@ -1927,8 +1927,8 @@ export default function LandingPage() {
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
       <style>{`
         *{box-sizing:border-box}
-        html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-color:${T.blue} transparent;scrollbar-width:thin}
-        html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+        html{scroll-behavior:smooth;scrollbar-color:${T.blue} transparent;scrollbar-width:thin}
+        html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased;width:100%}
         ::selection{background:${T.hl};color:${T.ink}}
         html::-webkit-scrollbar, body::-webkit-scrollbar{width:12px;height:0}
         html::-webkit-scrollbar:horizontal, body::-webkit-scrollbar:horizontal{height:0}
@@ -2051,7 +2051,7 @@ export default function LandingPage() {
 
       <div className="hunt-page-in" style={{ maxWidth:1240, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
-        <div style={{ position:'relative', overflow:'hidden', width:'100vw', marginLeft:'50%', transform:'translateX(-50%)' }}>
+        <div style={{ position:'relative', overflow:'hidden' }}>
           <div
             style={{
               position:'absolute',
@@ -2068,7 +2068,7 @@ export default function LandingPage() {
               zIndex:0,
             }}
           />
-          <div style={{ position:'relative', zIndex:1, maxWidth:1240, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}` }}>
+          <div style={{ position:'relative', zIndex:1 }}>
             <Hero mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} onFounder={handleTalkToFounder}/>
             <DemoSection mode={mode}/>
           </div>
