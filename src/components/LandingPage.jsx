@@ -2047,13 +2047,9 @@ export default function LandingPage() {
               right:0,
               top:'68%',
               bottom:0,
-              backgroundImage:[
-                'radial-gradient(circle, rgba(138,188,255,0.26) 0.45px, transparent 0.75px)',
-                'radial-gradient(circle, rgba(44,112,255,0.44) 0.6px, transparent 0.95px)',
-                'radial-gradient(circle, rgba(0,70,255,0.62) 0.85px, transparent 1.18px)'
-              ].join(', '),
-              backgroundSize:'6px 6px, 10px 10px, 18px 18px',
-              backgroundPosition:'0 0, 3px 4px, 8px 10px',
+              backgroundImage:'radial-gradient(circle, rgba(0,82,255,0.66) 1.05px, transparent 1.45px)',
+              backgroundSize:'10px 10px',
+              backgroundPosition:'0 0',
               WebkitMaskImage:'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.28) 20%, rgba(0,0,0,0.68) 58%, #000 100%)',
               maskImage:'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.28) 20%, rgba(0,0,0,0.68) 58%, #000 100%)',
               pointerEvents:'none',
