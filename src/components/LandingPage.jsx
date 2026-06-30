@@ -1331,7 +1331,7 @@ const SCORE_PANELS = [
     kicker: 'Beyond the number',
     title: 'Why they build.',
     titleBlue: 'Not just what.',
-    body: 'Every Hunt profile has a Why section — what drives them, what they're building toward. Hiring isn't just about skill. Hunt isn't just metrics.',
+    body: "Every Hunt profile has a Why section — what drives them, what they're building toward. Hiring isn't just about skill. Hunt isn't just metrics.",
     tags: ['Mindset visible', 'Two-way ratings', 'Live reputation', 'Never static'],
   },
 ];
