@@ -51,6 +51,13 @@ const HuntLogo = ({ height = 28, bg = '#F2F0E8' }) => (
   </svg>
 );
 
+const FOOTER_LINKS = {
+  'Platform':       { 'Live Briefs':'/briefs', 'How it works':'/#how', 'Why HUNT':'/#why', 'Pricing':'/pricing', 'Research':'/research', 'About':'/about' },
+  'For Companies':  { 'Post a brief':'/post-role', 'Case studies':'/case-studies', 'Enterprise':'/enterprise' },
+  'For Candidates': { 'Start hunting':'/', 'The field guide':'/guide', 'Paid briefs':'/briefs' },
+  'Co.':            { 'Manifesto':'/manifesto', 'Twitter / X':'https://twitter.com', 'LinkedIn':'https://linkedin.com', 'Instagram':'https://instagram.com' },
+};
+
 // ─── SHARED STYLES (inline-style helpers) ─────────────────────────────────────
 const css = {
   shell: {
@@ -1799,12 +1806,7 @@ function CTAAndFooter({ mode, onSignIn, onPreBook, navigate }) {
       </div>
  
       {/* ── FOOTER BLOCK — same section, no border/seam from the CTA above ── */}
-      const FOOTER_LINKS = {
-        'Platform':       { 'Live Briefs':'/briefs', 'How it works':'/#how', 'Why HUNT':'/#why', 'Pricing':'/pricing', 'Research':'/research', 'About':'/about' },
-        'For Companies':  { 'Post a brief':'/post-role', 'Case studies':'/case-studies', 'Enterprise':'/enterprise' },
-        'For Candidates': { 'Start hunting':'/', 'The field guide':'/guide', 'Paid briefs':'/briefs' },
-        'Co.':            { 'Manifesto':'/manifesto', 'Twitter / X':'https://twitter.com', 'LinkedIn':'https://linkedin.com', 'Instagram':'https://instagram.com' },
-      };
+      
       <div style={{ position:'relative', zIndex:2, padding:'0 28px 28px' }}>
         <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32, paddingTop:48 }}>
           <div>
