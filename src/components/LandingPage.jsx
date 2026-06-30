@@ -1771,7 +1771,6 @@ function CTAAndFooter({ mode, onSignIn, onPreBook, navigate }) {
           backgroundSize:'cover',
           backgroundPosition:'center',
           backgroundRepeat:'no-repeat',
-          opacity:0.08,
           pointerEvents:'none',
           zIndex:0,
         }}
