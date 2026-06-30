@@ -1927,8 +1927,8 @@ export default function LandingPage() {
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
       <style>{`
         *{box-sizing:border-box}
-        html{scroll-behavior:smooth;scrollbar-color:${T.blue} transparent;scrollbar-width:thin}
-        html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased;width:100%}
+        html{scroll-behavior:smooth;overflow-x:clip;scrollbar-color:#9DB7FF transparent;scrollbar-width:thin}
+        html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased;width:100%;overflow-x:clip}
         ::selection{background:${T.hl};color:${T.ink}}
         html::-webkit-scrollbar, body::-webkit-scrollbar{width:12px;height:0}
         html::-webkit-scrollbar:horizontal, body::-webkit-scrollbar:horizontal{height:0}
@@ -1936,12 +1936,12 @@ export default function LandingPage() {
         html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb{
           border:3px solid ${T.paper};
           border-radius:999px;
-          background-color:rgba(0,82,255,0.14);
-          background-image:radial-gradient(circle, ${T.blue} 1.2px, transparent 1.45px);
+          background-color:rgba(0,82,255,0.06);
+          background-image:radial-gradient(circle, rgba(26,53,232,0.38) 1.1px, transparent 1.4px);
           background-size:6px 6px;
           background-position:center;
         }
-        html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover{background-color:rgba(0,82,255,0.24)}
+        html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover{background-color:rgba(0,82,255,0.12)}
 
         /* ── STICKY SECTION HEADS ── */
         .hunt-section-head-sticky {
