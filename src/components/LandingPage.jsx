@@ -358,6 +358,53 @@ function Problem({ mode }) {
     { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'55%', right:'4%' }, anim:3 },
   ];
   const icons = isStudent ? studentIcons : startupIcons;
+  const problemBoxes = isStudent
+    ? [
+        {
+          kicker:'APPLICATION LOOP',
+          title:'Proof gets buried.',
+          body:'Real projects sit behind resumes, forms, and filters that never read the work.',
+          Icon: ProblemIcons.Resume,
+          chips:['Resume #247','200 applications','2 replies'],
+        },
+        {
+          kicker:'SIGNAL LOST',
+          title:'The wrong things win.',
+          body:'College names and shortcuts become the screen before your output gets a chance.',
+          Icon: ProblemIcons.Lock,
+          chips:['Tier-1 only','CGPA: 7.8','screened out'],
+        },
+        {
+          kicker:'NO FEEDBACK',
+          title:'Nothing compounds.',
+          body:'Rejections arrive without reasons, so every application feels like starting from zero.',
+          Icon: ProblemIcons.Mail,
+          chips:['0 callbacks','no reason','try again'],
+        },
+      ]
+    : [
+        {
+          kicker:'INBOX FLOOD',
+          title:'Volume hides fit.',
+          body:'A role goes live and the resume pile grows faster than your team can read it.',
+          Icon: ProblemIcons.Stack,
+          chips:['400 resumes','one afternoon','no shortlist'],
+        },
+        {
+          kicker:'WEAK SIGNAL',
+          title:'Screening is guesswork.',
+          body:'Keywords and calls do not prove whether someone can actually build what you need.',
+          Icon: ProblemIcons.Search,
+          chips:['wrong fit','resume != skill','no proof'],
+        },
+        {
+          kicker:'TIME COST',
+          title:'Hiring drags.',
+          body:'Weeks disappear before you know who is real, who is ready, and who can ship.',
+          Icon: ProblemIcons.Cal,
+          chips:['2-3 weeks','wrong hire','start over'],
+        },
+      ];
 
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }}>
@@ -368,6 +415,10 @@ function Problem({ mode }) {
         @keyframes chipFloat2 { 0%,100%{transform:translateY(-3px)} 50%{transform:translateY(9px)} }
         @keyframes chipFloat3 { 0%,100%{transform:translateY(5px)} 50%{transform:translateY(-7px)} }
         @keyframes lineFloat  { 0%,100%{opacity:0.06} 50%{opacity:0.14} }
+        @keyframes problemCardIn { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes problemChipLoop { 0%,16%{opacity:0;transform:translateY(8px)} 26%,72%{opacity:1;transform:translateY(0)} 84%,100%{opacity:0;transform:translateY(-8px)} }
+        @keyframes problemIconPulse { 0%,100%{box-shadow:0 0 0 rgba(26,53,232,0)} 50%{box-shadow:0 0 0 8px rgba(26,53,232,0.07)} }
+        @media(max-width:900px){ .problem-box-grid{grid-template-columns:1fr!important} .problem-box-card{border-right:none!important;border-bottom:1px solid ${T.rule}} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
 
@@ -416,6 +467,68 @@ function Problem({ mode }) {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="problem-box-grid" style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', borderTop:`1px solid ${T.rule}` }}>
+        {problemBoxes.map(({ kicker, title, body, Icon, chips }, i) => (
+          <div
+            key={title}
+            className="hunt-reveal problem-box-card"
+            style={{
+              minHeight:310,
+              padding:'34px 28px',
+              borderRight:i < problemBoxes.length - 1 ? `1px solid ${T.rule}` : 'none',
+              position:'relative',
+              overflow:'hidden',
+              animation:`problemCardIn 0.55s cubic-bezier(0.22,1,0.36,1) ${i * 0.08}s both`,
+              background:i === 1 ? 'rgba(255,255,255,0.18)' : 'transparent',
+            }}
+          >
+            <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:46 }}>
+              {kicker}
+            </div>
+            <div style={{ position:'absolute', top:28, right:28, width:38, height:38, border:`1px solid ${T.rule}`, background:'rgba(255,255,255,0.38)', display:'flex', alignItems:'center', justifyContent:'center', color:T.blue, animation:`problemIconPulse ${2.6 + i * 0.3}s ease-in-out infinite` }}>
+              <Icon/>
+            </div>
+            <h3 style={{ fontFamily:T.display, fontSize:'clamp(24px,2.6vw,34px)', lineHeight:1.05, letterSpacing:'-0.03em', fontWeight:500, color:T.ink, margin:'0 0 16px' }}>
+              {title}
+            </h3>
+            <p style={{ fontFamily:T.mono, fontSize:13, lineHeight:1.65, color:T.ink2, margin:0, maxWidth:340 }}>
+              {body}
+            </p>
+            <div style={{ position:'absolute', left:28, right:28, bottom:26, height:72, overflow:'hidden' }}>
+              {chips.map((chip, j) => (
+                <div
+                  key={chip}
+                  style={{
+                    position:'absolute',
+                    left:0,
+                    right:0,
+                    top:0,
+                    display:'flex',
+                    alignItems:'center',
+                    gap:10,
+                    padding:'12px 14px',
+                    border:`1px solid ${T.rule}`,
+                    background:'rgba(255,255,255,0.52)',
+                    boxShadow:'0 12px 30px rgba(10,10,15,0.06)',
+                    color:j === 0 ? T.ink : T.ink2,
+                    fontFamily:T.mono,
+                    fontSize:10,
+                    textTransform:'uppercase',
+                    letterSpacing:'0.06em',
+                    animation:`problemChipLoop 6s ease-in-out infinite`,
+                    animationDelay:`${j * 2}s`,
+                    opacity:0,
+                  }}
+                >
+                  <span style={{ color:T.blue, display:'flex', flexShrink:0 }}><Icon/></span>
+                  <span>{chip}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
