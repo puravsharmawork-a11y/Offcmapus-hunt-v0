@@ -499,16 +499,14 @@ function HowItWorks({ mode }) {
               onClick={() => { goTo(i); setPaused(false); }}
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
-              style={{ padding:'34px 44px', cursor:'pointer', borderTop: i===0 ? 'none' : `1px solid ${T.rule}`, background: active===i ? 'rgba(26,53,232,0.04)' : 'transparent', transition:'background 0.2s', borderLeft: active===i ? `4px solid ${T.blue}` : '4px solid transparent' }}>
-              <div style={{ display:'flex', alignItems:'baseline', gap:18, marginBottom: active===i ? 16 : 0 }}>
-                <div style={{ fontSize:13, color: active===i ? T.blue : T.ink2, fontFamily:T.mono, letterSpacing:'0.12em', flexShrink:0 }}>{step.n}</div>
-                <div style={{ fontFamily:T.display, fontSize: active===i ? 32 : 24, fontWeight:500, letterSpacing:'-0.02em', color: active===i ? T.ink : T.ink2, transition:'font-size 0.3s, color 0.3s', lineHeight:1.1 }}>{step.title}</div>
-              </div>
+              style={{ padding:'34px 44px', cursor:'pointer', borderTop: i===0 ? 'none' : `1px solid ${T.rule}`, opacity: active===i ? 1 : 0.4, transition:'opacity 0.4s cubic-bezier(0.22,1,0.36,1)' }}>
+              <div style={{ fontSize:11, color:T.blue, fontFamily:T.mono, letterSpacing:'0.14em', textTransform:'uppercase', marginBottom:10 }}>STEP {step.n}</div>
+              <div style={{ fontFamily:T.display, fontSize:28, fontWeight:500, letterSpacing:'-0.02em', color:T.ink, lineHeight:1.1, marginBottom: active===i ? 14 : 0 }}>{step.title}</div>
               {active===i && (
-                <p style={{ margin:'0 0 20px 32px', color:T.ink2, fontSize:16, lineHeight:1.7, fontFamily:T.mono, maxWidth:440 }}>{step.body}</p>
+                <p style={{ margin:'0 0 20px 0', color:T.ink2, fontSize:16, lineHeight:1.7, fontFamily:T.mono, maxWidth:440 }}>{step.body}</p>
               )}
               {active===i && (
-                <div style={{ marginLeft:32, height:3, background:`rgba(26,53,232,0.12)`, borderRadius:1, overflow:'hidden' }}>
+                <div style={{ height:3, background:`rgba(26,53,232,0.12)`, borderRadius:1, overflow:'hidden' }}>
                   <div style={{ height:'100%', width:`${progress}%`, background:T.blue, borderRadius:1, transition:'width 0.05s linear' }}/>
                 </div>
               )}
@@ -553,7 +551,7 @@ function HowItWorks({ mode }) {
     </section>
   );
 }
-
+ 
 // ─── INTERACTIVE STUDENT DEMO ────────────────────────────────────────────────
 const DEMO_JOBS = [
   { id:'j1', company:'TechFlow AI', logo:'TF', role:'Backend Engineering Intern', stipend:'₹25,000', location:'Remote', duration:'1-3 months', skills:['NODE.JS','POSTGRESQL','REST APIs'], applicants:'23/50', match:88, comp:'Low', breakdown:{ 'Required Skill Match':38, 'Experience Fit':15, 'Consistency Score':9, 'Project Relevance':22 } },
