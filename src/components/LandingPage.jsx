@@ -368,10 +368,10 @@ function Problem({ mode }) {
   const icons = isStudent ? studentIcons : startupFloatingIcons;
   const iconColors = ['#1A35E8', '#0F8B8D', '#7C4DFF', '#C2410C', '#D62828', '#6A4C93'];
   const panelMotions = [
-    { type:'pile', rows:['PX 247  |  JS  REACT  API','AM 102  |  PY  SQL  ML','RS 401  |  NODE  DB','NK 088  |  UI  FIGMA'], stat:'400+' },
-    { type:'gate', rows:['PORTFOLIO','PROJECTS','SKILLS'], stat:'FILTER' },
-    { type:'mail', rows:['SENT','WAITING','NO REPLY'], stat:'0' },
-    { type:'work', rows:['API','DASHBOARD','MODEL','CLI'], stat:'UNSEEN' },
+    { type:'pile', rows:['PROFILE REVIEWED','RESUME RECEIVED','APPLICATION #247','PORTFOLIO ATTACHED'] },
+    null,
+    { type:'reject', logos:['G','S','N','F','L','C','A'] },
+    null,
   ];
 
   const renderProblemPanelMotion = (i) => {
@@ -382,34 +382,22 @@ function Problem({ mode }) {
       return (
         <div className="problem-motion problem-motion-pile" aria-hidden="true">
           <div className="problem-pile-stream">
-            {rows.map((row, idx) => <div key={idx} className="problem-profile-pill"><span>{String(idx + 1).padStart(2, '0')}</span>{row}</div>)}
+            {rows.map((row, idx) => (
+              <div key={idx} className="problem-profile-pill">
+                <span className="problem-pill-icon">{String(idx + 1).padStart(2, '0')}</span>
+                <span className="problem-pill-copy"><strong>{row}</strong><small>{idx % 2 === 0 ? 'NO SIGNAL FOUND' : 'WAITING IN STACK'}</small></span>
+              </div>
+            ))}
           </div>
-          <div className="problem-motion-number">{motion.stat}</div>
-        </div>
-      );
-    }
-    if (motion.type === 'gate') {
-      return (
-        <div className="problem-motion problem-motion-gate" aria-hidden="true">
-          <div className="problem-gate-bars">{[0,1,2,3].map(n => <span key={n}/>)}</div>
-          <div className="problem-gate-card">{motion.rows.map(r => <span key={r}>{r}</span>)}</div>
-          <div className="problem-motion-number">{motion.stat}</div>
-        </div>
-      );
-    }
-    if (motion.type === 'mail') {
-      return (
-        <div className="problem-motion problem-motion-mail" aria-hidden="true">
-          {motion.rows.map((row, idx) => <div key={row} className="problem-mail-slip" style={{ animationDelay:`${idx * 0.7}s` }}>{row}</div>)}
-          <div className="problem-mail-pulse"/>
-          <div className="problem-motion-number">{motion.stat}</div>
         </div>
       );
     }
     return (
-      <div className="problem-motion problem-motion-work" aria-hidden="true">
-        {motion.rows.map((row, idx) => <div key={row} className="problem-work-tile" style={{ animationDelay:`${idx * 0.45}s` }}>{row}</div>)}
-        <div className="problem-work-mask">{motion.stat}</div>
+      <div className="problem-motion problem-motion-reject" aria-hidden="true">
+        <div className="problem-reject-line"/>
+        {motion.logos.map((logo, idx) => (
+          <span key={logo} className="problem-reject-pill" style={{ animationDelay: (idx * 0.42) + 's' }}>{logo}</span>
+        ))}
       </div>
     );
   };
@@ -495,29 +483,19 @@ function Problem({ mode }) {
         .problem-box-card:hover { transform:translateY(-6px); background:rgba(255,255,255,0.26)!important; box-shadow:0 18px 40px rgba(10,10,15,0.08); }
         .problem-chip-row { animation:problemChipIn 0.5s cubic-bezier(0.22,1,0.36,1) both; }
         .problem-chip-row:nth-child(1){animation-delay:0.18s}.problem-chip-row:nth-child(2){animation-delay:0.28s}.problem-chip-row:nth-child(3){animation-delay:0.38s}
-        @keyframes problemPileFlow { from{transform:translateY(0)} to{transform:translateY(-50%)} }
-        @keyframes problemGateSlide { 0%,100%{transform:translateX(-22px);opacity:0.42} 50%{transform:translateX(22px);opacity:0.85} }
-        @keyframes problemGateReject { 0%{transform:translateX(-72px);opacity:0} 20%,62%{opacity:0.82} 100%{transform:translateX(72px);opacity:0} }
-        @keyframes problemMailFade { 0%{transform:translateY(22px);opacity:0} 20%,48%{opacity:0.78} 100%{transform:translateY(-58px);opacity:0} }
-        @keyframes problemPulseOut { 0%{transform:scale(0.2);opacity:0.5} 100%{transform:scale(1.9);opacity:0} }
-        @keyframes problemTileBlink { 0%,100%{opacity:0.24;transform:translateY(0)} 45%{opacity:0.9;transform:translateY(-5px)} 70%{opacity:0.16} }
-        .problem-motion { position:absolute!important; inset:72px 22px 82px; z-index:0!important; pointer-events:none; overflow:hidden; opacity:0.72; }
-        .problem-motion-number { position:absolute; right:4px; bottom:-4px; font-family:${T.display}; font-size:54px; line-height:1; letter-spacing:-0.05em; color:rgba(26,53,232,0.10); font-weight:700; }
-        .problem-pile-stream { display:flex; flex-direction:column; gap:9px; animation:problemPileFlow 10s linear infinite; }
-        .problem-profile-pill { display:flex; align-items:center; gap:9px; height:30px; padding:0 11px; border:1px solid rgba(26,53,232,0.16); background:rgba(242,240,232,0.72); color:rgba(42,42,53,0.46); font-family:${T.mono}; font-size:9px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap; }
-        .problem-profile-pill span { color:${T.blue}; font-weight:700; }
-        .problem-motion-gate { display:flex; align-items:center; justify-content:center; }
-        .problem-gate-bars { position:absolute; inset:12px 22%; display:flex; justify-content:space-between; }
-        .problem-gate-bars span { width:1px; height:100%; background:rgba(26,53,232,0.24); animation:problemGateSlide 2.8s ease-in-out infinite; }
-        .problem-gate-bars span:nth-child(2){animation-delay:0.25s}.problem-gate-bars span:nth-child(3){animation-delay:0.5s}.problem-gate-bars span:nth-child(4){animation-delay:0.75s}
-        .problem-gate-card { width:145px; padding:14px 16px; border:1px solid rgba(10,10,15,0.16); background:rgba(242,240,232,0.8); animation:problemGateReject 4.2s ease-in-out infinite; display:flex; flex-direction:column; gap:7px; }
-        .problem-gate-card span { font-family:${T.mono}; font-size:9px; letter-spacing:0.09em; color:rgba(42,42,53,0.5); text-align:left; }
-        .problem-motion-mail { display:flex; align-items:center; justify-content:center; }
-        .problem-mail-slip { position:absolute; width:142px; height:34px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(106,76,147,0.22); background:rgba(242,240,232,0.78); color:rgba(42,42,53,0.48); font-family:${T.mono}; font-size:9px; letter-spacing:0.11em; animation:problemMailFade 3.4s ease-in-out infinite; }
-        .problem-mail-pulse { width:86px; height:86px; border:1px solid rgba(106,76,147,0.18); border-radius:50%; animation:problemPulseOut 2.4s ease-out infinite; }
-        .problem-motion-work { display:grid; grid-template-columns:1fr 1fr; gap:9px; align-content:center; }
-        .problem-work-tile { min-height:48px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(15,139,141,0.18); background:rgba(242,240,232,0.62); color:rgba(42,42,53,0.45); font-family:${T.mono}; font-size:9px; letter-spacing:0.1em; animation:problemTileBlink 3.2s ease-in-out infinite; }
-        .problem-work-mask { position:absolute; inset:34% 8%; display:flex; align-items:center; justify-content:center; background:rgba(242,240,232,0.64); border:1px dashed rgba(26,53,232,0.18); color:rgba(26,53,232,0.26); font-family:${T.display}; font-size:28px; font-weight:700; letter-spacing:0.04em; }
+        @keyframes problemPileFlow { from{transform:translateY(-34%)} to{transform:translateY(0)} }
+        @keyframes problemRejectWave { 0%{transform:translateX(180%) scale(0.86);color:rgba(10,10,15,0.24);border-color:rgba(10,10,15,0.08);background:rgba(255,255,255,0.62);box-shadow:0 8px 22px rgba(10,10,15,0.04)} 44%{color:rgba(10,10,15,0.34);border-color:rgba(10,10,15,0.10);background:rgba(255,255,255,0.78)} 52%{transform:translateX(0) scale(1);color:#D62828;border-color:rgba(214,40,40,0.22);background:rgba(255,255,255,0.94);box-shadow:0 12px 30px rgba(214,40,40,0.10)} 100%{transform:translateX(-180%) scale(0.92);color:#D62828;border-color:rgba(214,40,40,0.18);background:rgba(255,255,255,0.72);box-shadow:0 8px 22px rgba(214,40,40,0.06)} }
+        .problem-motion { position:absolute!important; inset:70px 22px 86px; z-index:0!important; pointer-events:none; overflow:hidden; opacity:0.95; }
+        .problem-motion-pile { inset:68px 26px 44%; -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); }
+        .problem-pile-stream { display:flex; flex-direction:column; gap:12px; animation:problemPileFlow 8s linear infinite; }
+        .problem-profile-pill { min-height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; border:1px solid rgba(10,10,15,0.06); background:rgba(255,255,255,0.74); color:rgba(10,10,15,0.54); font-family:${T.mono}; box-shadow:0 16px 34px rgba(10,10,15,0.06); backdrop-filter:blur(4px); }
+        .problem-pill-icon { width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:9px; background:rgba(10,10,15,0.05); color:rgba(10,10,15,0.42); font-size:10px; font-weight:700; flex:0 0 auto; }
+        .problem-pill-copy { display:flex; flex-direction:column; gap:4px; text-align:left; min-width:0; }
+        .problem-pill-copy strong { font-size:11px; letter-spacing:0.03em; color:rgba(10,10,15,0.56); white-space:nowrap; }
+        .problem-pill-copy small { font-size:9px; color:rgba(42,42,53,0.28); letter-spacing:0.04em; white-space:nowrap; }
+        .problem-motion-reject { inset:36% 0 28%; display:flex; align-items:center; justify-content:center; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+        .problem-reject-line { position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(180deg, transparent, rgba(214,40,40,0.28), transparent); }
+        .problem-reject-pill { position:absolute; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid rgba(10,10,15,0.08); background:rgba(255,255,255,0.72); color:rgba(10,10,15,0.26); font-family:${T.display}; font-size:13px; font-weight:700; animation:problemRejectWave 4.2s linear infinite; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
