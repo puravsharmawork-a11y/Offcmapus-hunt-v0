@@ -193,7 +193,7 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
   const isStudent = mode === 'candidate';
   const navLinkStyle = { color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
   return (
-    <nav style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'14px 28px', borderBottom:`1px solid ${T.rule}`, background:'rgba(242,240,232,0.72)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)', position:'sticky', top:0, zIndex:50, transition:'background 0.2s, box-shadow 0.2s, backdrop-filter 0.2s' }}>
+    <nav style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'14px 28px', borderBottom:`1px solid ${T.rule}`, background:'rgba(242,240,232,0.84)', backdropFilter:'blur(10px)', WebkitBackdropFilter:'blur(10px)', position:'sticky', top:0, zIndex:50, transition:'background 0.2s, box-shadow 0.2s, backdrop-filter 0.2s' }}>
       <div style={{ display:'flex', alignItems:'center', gap:12, flex:'0 0 auto' }}>
         <HuntLogo height={28} bg={T.paper}/>
       </div>
@@ -2033,7 +2033,7 @@ export default function LandingPage() {
         .hunt-page-in { animation: huntPageIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
 
         /* nav scroll shadow */
-        .hunt-nav-scrolled { background:rgba(242,240,232,0.56)!important; box-shadow: 0 1px 0 ${T.rule}, 0 4px 24px rgba(10,10,15,0.06); }
+        .hunt-nav-scrolled { background:rgba(242,240,232,0.76)!important; box-shadow: 0 1px 0 ${T.rule}, 0 4px 24px rgba(10,10,15,0.05); }
 
         @media(max-width:900px){
           .hunt-grid-4{grid-template-columns:repeat(2,1fr)!important}
@@ -2051,12 +2051,12 @@ export default function LandingPage() {
 
       <div className="hunt-page-in" style={{ maxWidth:1240, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
-        <div style={{ position:'relative', overflow:'hidden' }}>
+        <div style={{ position:'relative' }}>
           <div
             style={{
               position:'absolute',
-              left:0,
-              right:0,
+              left:'min(calc((1240px - 100vw) / 2), 0px)',
+              right:'min(calc((1240px - 100vw) / 2), 0px)',
               top:'68%',
               bottom:0,
               backgroundImage:'radial-gradient(circle, rgba(0,82,255,0.66) 1.05px, transparent 1.45px)',
