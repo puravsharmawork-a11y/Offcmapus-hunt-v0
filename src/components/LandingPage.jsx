@@ -2039,8 +2039,21 @@ export default function LandingPage() {
 
       <div className="hunt-page-in" style={{ maxWidth:1240, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
-        <Hero mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} onFounder={handleTalkToFounder}/>
-        <DemoSection mode={mode}/>
+        <div style={{ position:'relative', overflow:'hidden', marginLeft:'calc(50% - 50vw)', marginRight:'calc(50% - 50vw)' }}>
+          <div
+            style={{
+              position:'absolute',
+              inset:0,
+              background:'linear-gradient(180deg, rgba(221,238,255,0.92) 0%, rgba(97,159,255,0.28) 58%, rgba(10,28,72,0.24) 100%)',
+              pointerEvents:'none',
+              zIndex:0,
+            }}
+          />
+          <div style={{ position:'relative', zIndex:1, maxWidth:1240, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}` }}>
+            <Hero mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} onFounder={handleTalkToFounder}/>
+            <DemoSection mode={mode}/>
+          </div>
+        </div>
         <Marquee/>
         <Stats mode={mode}/>
         <Problem mode={mode}/>
