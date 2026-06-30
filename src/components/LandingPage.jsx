@@ -342,27 +342,27 @@ function Problem({ mode }) {
   const isStudent = mode === 'candidate';
 
   const studentIcons = [
-    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'13%', left:'15%' }, anim:0, color:'#1A35E8' },
-    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'17%', right:'15%' }, anim:1, color:'#7C4DFF' },
-    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'20%', left:'18%' }, anim:2, color:'#C2410C' },
-    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'16%', right:'17%' }, anim:3, color:'#D62828' },
-    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'48%', left:'13%' }, anim:0, color:'#0F8B8D' },
-    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'52%', right:'13%' }, anim:2, color:'#6A4C93' },
+    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'10%', left:'10%' }, anim:0, color:'#1A35E8' },
+    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'12%', right:'10%' }, anim:1, color:'#7C4DFF' },
+    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'13%', left:'11%' }, anim:2, color:'#C2410C' },
+    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'11%', right:'11%' }, anim:3, color:'#D62828' },
+    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'57%', left:'7%' }, anim:0, color:'#0F8B8D' },
+    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'59%', right:'7%' }, anim:2, color:'#6A4C93' },
   ];
   const startupIcons = [
-    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'13%', left:'15%' }, anim:0, color:'#1A35E8' },
-    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'17%', right:'15%' }, anim:1, color:'#0F8B8D' },
-    { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ bottom:'18%', left:'7%' }, anim:2 },
-    { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
-    { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'45%', left:'3%'  }, anim:1 },
-    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'52%', right:'13%' }, anim:3, color:'#6A4C93' },
+    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'10%', left:'10%' }, anim:0, color:'#1A35E8' },
+    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'12%', right:'10%' }, anim:1, color:'#0F8B8D' },
+    { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ bottom:'13%', left:'8%' }, anim:2 },
+    { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ bottom:'10%', right:'8%' }, anim:3 },
+    { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'56%', left:'6%'  }, anim:1 },
+    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'58%', right:'7%' }, anim:3, color:'#6A4C93' },
   ];
   const startupFloatingIcons = startupIcons.map((item, i) => [
     item,
     item,
-    { ...item, label:'2-3 weeks', sub:'just to shortlist', pos:{ bottom:'20%', left:'18%' } },
-    { ...item, sub:'costs 3x salary', pos:{ bottom:'16%', right:'17%' } },
-    { ...item, sub:'resume != skill', pos:{ top:'48%', left:'13%' } },
+    { ...item, label:'2-3 weeks', sub:'just to shortlist', pos:{ bottom:'13%', left:'11%' } },
+    { ...item, sub:'costs 3x salary', pos:{ bottom:'11%', right:'11%' } },
+    { ...item, sub:'resume != skill', pos:{ top:'57%', left:'7%' } },
     item,
   ][i]);
   const icons = isStudent ? studentIcons : startupFloatingIcons;
@@ -438,6 +438,17 @@ function Problem({ mode }) {
         @keyframes chipFloat2 { 0%,100%{transform:translateY(-3px)} 50%{transform:translateY(9px)} }
         @keyframes chipFloat3 { 0%,100%{transform:translateY(5px)} 50%{transform:translateY(-7px)} }
         @keyframes lineFloat  { 0%,100%{opacity:0.06} 50%{opacity:0.14} }
+        @keyframes problemPanelIn { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes problemPanelScan { 0%{transform:translateX(-130%) skewX(-12deg);opacity:0} 35%{opacity:1} 100%{transform:translateX(170%) skewX(-12deg);opacity:0} }
+        @keyframes problemChipIn { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+        .problem-box-card { isolation:isolate; animation:problemPanelIn 0.75s cubic-bezier(0.22,1,0.36,1) both; transition:transform 0.28s cubic-bezier(0.22,1,0.36,1), background 0.28s, box-shadow 0.28s; }
+        .problem-box-card:nth-child(1){animation-delay:0s}.problem-box-card:nth-child(2){animation-delay:0.08s}.problem-box-card:nth-child(3){animation-delay:0.16s}.problem-box-card:nth-child(4){animation-delay:0.24s}
+        .problem-box-card::before { content:''; position:absolute; inset:-30% -55%; z-index:0; pointer-events:none; background:linear-gradient(90deg, transparent, rgba(26,53,232,0.08), transparent); animation:problemPanelScan 4.8s ease-in-out infinite; animation-delay:inherit; }
+        .problem-box-card::after { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0.36; background-image:radial-gradient(circle, rgba(26,53,232,0.16) 1px, transparent 1.4px); background-size:18px 18px; mask-image:linear-gradient(135deg, transparent 0%, #000 70%); }
+        .problem-box-card > * { position:relative; z-index:1; }
+        .problem-box-card:hover { transform:translateY(-6px); background:rgba(255,255,255,0.26)!important; box-shadow:0 18px 40px rgba(10,10,15,0.08); }
+        .problem-chip-row { animation:problemChipIn 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+        .problem-chip-row:nth-child(1){animation-delay:0.18s}.problem-chip-row:nth-child(2){animation-delay:0.28s}.problem-chip-row:nth-child(3){animation-delay:0.38s}
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
@@ -524,6 +535,7 @@ function Problem({ mode }) {
               {chips.map((chip, j) => (
                 <div
                   key={chip}
+                  className="problem-chip-row"
                   style={{
                     display:'flex',
                     alignItems:'center',
