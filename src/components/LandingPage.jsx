@@ -471,7 +471,7 @@ function Problem({ mode }) {
           </div>
           <h2 style={{ fontFamily:T.display, fontSize:'clamp(32px,4.5vw,60px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 22px', lineHeight:1.05, color:T.ink }}>
             {isStudent
-              ? <>Your next opportunity<br/>shouldn't depend on<br/><em style={{ fontStyle:'italic', color:T.blue }}>a piece of paper.</em></>
+              ? <>Your next opportunity<br/>shouldn't depend on a<br/><em style={{ fontStyle:'italic', color:T.blue }}>piece of paper.</em></>
               : <>Hiring is<br/><em style={{ fontStyle:'italic', color:T.blue }}>broken.</em></>}
           </h2>
           <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 28px' }}>
