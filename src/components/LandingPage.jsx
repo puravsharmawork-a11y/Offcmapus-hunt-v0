@@ -508,9 +508,11 @@ function Problem({ mode }) {
             <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:44 }}>
               {kicker}
             </div>
-            <div style={{ position:'absolute', top:28, right:26, width:32, height:32, display:'flex', alignItems:'center', justifyContent:'center', color:T.blue }}>
-              <Icon/>
-            </div>
+            {!(i === 1 || i === 2) && (
+              <div style={{ position:'absolute', top:28, right:26, width:32, height:32, display:'flex', alignItems:'center', justifyContent:'center', color:T.blue }}>
+                <Icon/>
+              </div>
+            )}
             <h3 style={{ fontFamily:T.display, fontSize:'clamp(22px,2.2vw,30px)', lineHeight:1.08, letterSpacing:'-0.03em', fontWeight:500, color:T.ink, margin:'0 0 14px' }}>
               {title}
             </h3>
@@ -532,7 +534,9 @@ function Problem({ mode }) {
                     letterSpacing:'0.06em',
                   }}
                 >
-                  <span style={{ color:T.blue, display:'flex', flexShrink:0 }}><Icon/></span>
+                  {!(i === 1 || i === 2) && (
+                    <span style={{ color:T.blue, display:'flex', flexShrink:0 }}><Icon/></span>
+                  )}
                   <span>{chip}</span>
                 </div>
               ))}
