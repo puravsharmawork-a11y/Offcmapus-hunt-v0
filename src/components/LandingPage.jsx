@@ -20,7 +20,7 @@ const T = {
 const FOUNDER_CALL_URL =
   'https://wa.me/916367146875?text=Hi%20Purav%2C%20I%20found%20HUNT%20and%20want%20to%20hire%20an%20intern';
 
-const SHARK_IMG = '/images/Shark.svg';
+const SHARK_IMG = '/images/Shark.jpeg';
 
 // ─── LOGO SVG ─────────────────────────────────────────────────────────────────
 const HuntLogo = ({ height = 28, bg = '#F2F0E8' }) => (
@@ -342,22 +342,30 @@ function Problem({ mode }) {
   const isStudent = mode === 'candidate';
 
   const studentIcons = [
-    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'8%',  left:'5%'  }, anim:0 },
-    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'12%', right:'6%' }, anim:1 },
-    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'18%', left:'7%' }, anim:2 },
-    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
-    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'45%', left:'3%'  }, anim:0 },
-    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'55%', right:'4%' }, anim:2 },
+    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'13%', left:'15%' }, anim:0 },
+    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'17%', right:'15%' }, anim:1 },
+    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'20%', left:'18%' }, anim:2 },
+    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'16%', right:'17%' }, anim:3 },
+    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'48%', left:'13%' }, anim:0 },
+    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'52%', right:'13%' }, anim:2 },
   ];
   const startupIcons = [
-    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'8%',  left:'5%'  }, anim:0 },
-    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'12%', right:'6%' }, anim:1 },
+    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'13%', left:'15%' }, anim:0 },
+    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'17%', right:'15%' }, anim:1 },
     { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ bottom:'18%', left:'7%' }, anim:2 },
     { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
     { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'45%', left:'3%'  }, anim:1 },
-    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'55%', right:'4%' }, anim:3 },
+    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'52%', right:'13%' }, anim:3 },
   ];
-  const icons = isStudent ? studentIcons : startupIcons;
+  const startupFloatingIcons = startupIcons.map((item, i) => [
+    item,
+    item,
+    { ...item, label:'2-3 weeks', sub:'just to shortlist', pos:{ bottom:'20%', left:'18%' } },
+    { ...item, sub:'costs 3x salary', pos:{ bottom:'16%', right:'17%' } },
+    { ...item, sub:'resume != skill', pos:{ top:'48%', left:'13%' } },
+    item,
+  ][i]);
+  const icons = isStudent ? studentIcons : startupFloatingIcons;
   const problemBoxes = isStudent
     ? [
         {
@@ -429,8 +437,7 @@ function Problem({ mode }) {
         @keyframes chipFloat2 { 0%,100%{transform:translateY(-3px)} 50%{transform:translateY(9px)} }
         @keyframes chipFloat3 { 0%,100%{transform:translateY(5px)} 50%{transform:translateY(-7px)} }
         @keyframes lineFloat  { 0%,100%{opacity:0.06} 50%{opacity:0.14} }
-        @media(max-width:900px){ .problem-box-grid{grid-template-columns:1fr 1fr!important} .problem-box-card:nth-child(2n){border-right:none!important} }
-        @media(max-width:600px){ .problem-box-grid{grid-template-columns:1fr!important} .problem-box-card{border-right:none!important;border-bottom:1px solid ${T.rule}} }
+        @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
 
@@ -446,11 +453,11 @@ function Problem({ mode }) {
         {/* Floating SVG icon chips */}
         {icons.map(({ Icon, label, sub, pos, anim }, i) => (
           <div key={i} style={{ position:'absolute', ...pos, animation:`chipFloat${anim} ${3.8 + i*0.5}s ease-in-out infinite`, zIndex:2 }}>
-            <div style={{ background:T.paper2, border:`1px solid ${T.rule}`, padding:'10px 14px', minWidth:120, boxShadow:'0 2px 16px rgba(10,10,15,0.06)', display:'flex', alignItems:'center', gap:10 }}>
-              <span style={{ color:T.blue, flexShrink:0, display:'flex' }}><Icon/></span>
-              <div style={{ textAlign:'left' }}>
-                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:500, lineHeight:1.2 }}>{label}</div>
-                <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:2 }}>{sub}</div>
+            <div style={{ minWidth:96, display:'flex', flexDirection:'column', alignItems:'center', gap:7, color:T.blue }}>
+              <span style={{ display:'flex' }}><Icon/></span>
+              <div style={{ textAlign:'center' }}>
+                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:600, lineHeight:1.2 }}>{label}</div>
+                <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:3 }}>{sub}</div>
               </div>
             </div>
           </div>
@@ -481,18 +488,21 @@ function Problem({ mode }) {
         </div>
       </div>
 
-      <div className="problem-box-grid" style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', borderTop:`1px solid ${T.rule}` }}>
+      <div className="problem-box-layout" style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
         {problemBoxes.map(({ kicker, title, body, Icon, chips }, i) => (
           <div
             key={title}
             className="problem-box-card"
             style={{
-              minHeight:300,
+              minHeight:(i === 1 || i === 2) ? 250 : 500,
               padding:'30px 26px 28px',
-              borderRight:i < problemBoxes.length - 1 ? `1px solid ${T.rule}` : 'none',
+              borderRight:i === 3 ? 'none' : `1px solid ${T.rule}`,
+              borderBottom:i === 1 ? `1px solid ${T.rule}` : 'none',
               position:'relative',
               overflow:'hidden',
               background:i % 2 === 1 ? 'rgba(255,255,255,0.16)' : 'transparent',
+              gridColumn:i === 0 ? 1 : i === 3 ? 3 : 2,
+              gridRow:i === 0 || i === 3 ? '1 / span 2' : 'auto',
             }}
           >
             <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:44 }}>
