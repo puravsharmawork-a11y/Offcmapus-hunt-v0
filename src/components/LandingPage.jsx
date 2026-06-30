@@ -413,8 +413,10 @@ function Problem({ mode }) {
 }
 
 // ─── HOW IT WORKS — tab auto-advance ─────────────────────────────────────────
+
 function HowItWorks({ mode }) {
   const isStudent = mode === 'candidate';
+
   const steps = isStudent
     ? [{ n:'01', title:'Build', body:'Create your profile. Link your GitHub, showcase real projects, and complete skill assessments.', img:'/images/step-build.png' },
        { n:'02', title:'Get Scored', body:'Hunt evaluates your skills, projects, and growth — and builds your Hunt Score. Not on your college.', img:'/images/step-scored.png' },
@@ -424,6 +426,14 @@ function HowItWorks({ mode }) {
        { n:'02', title:'Match', body:'Hunt scores every candidate against your role — based on projects, skills, and assessments. Not pretty resumes and hard filters.', img:null },
        { n:'03', title:'Review', body:'Get a ranked shortlist of top candidates. Each with a Hunt Score, skill score, project evidence, and match breakdown.', img:null },
        { n:'04', title:'Hire', body:'Interview, hire, done. Post-placement ratings update both profiles — so the system gets smarter every time.', img:null }];
+
+  const kicker   = isStudent ? 'Show your work. Get found.' : 'Post a role. We match you.';
+  const headline = isStudent
+    ? <>Four moves.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></>
+    : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>;
+  const subtext  = isStudent
+    ? 'Build your profile, get scored on real work, and get matched to roles you actually fit — no resumes, no gatekeeping.'
+    : 'Tell us what you need, let Hunt do the screening, and walk away with a ranked shortlist — not a stack of resumes.';
 
   const DURATION = 4000;
   const [active, setActive] = useState(0);
@@ -461,26 +471,33 @@ function HowItWorks({ mode }) {
         @keyframes howPanelIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
         .how-panel-enter { animation: howPanelIn 0.45s cubic-bezier(0.22,1,0.36,1) forwards; }
       `}</style>
-      <div style={css.sectionHead}><span>How It Works</span><span>{isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}</span></div>
 
+      <div style={css.sectionHead}><span>How It Works</span><span>Sheet 03 / 05</span></div>
+
+      {/* ── INTRO BAND (separate section, sits ABOVE the steps/image area) ── */}
+      <div style={{ padding:'56px 28px 44px', borderBottom:`1px solid ${T.rule}`, textAlign:'center' }}>
+        <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.14em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:18 }}>
+          {kicker}
+        </div>
+        <h2 style={{ fontFamily:T.display, fontSize:'clamp(34px,5vw,56px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 auto 16px', lineHeight:1.04, maxWidth:680 }}>
+          {headline}
+        </h2>
+        <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 auto', maxWidth:480 }}>
+          {subtext}
+        </p>
+      </div>
+
+      {/* ── STEPS SECTION: left = 4 points only, right = fixed-size visual ── */}
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
 
-        {/* LEFT: all steps listed, click to jump */}
-        <div style={{ borderRight:`1px solid ${T.rule}`, padding:'0' }}>
-          <div style={{ padding:'32px 36px 20px' }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:12 }}>
-              {isStudent ? 'Show your work. Get found.' : 'Four moves. No theatre.'}
-            </div>
-            <h2 style={{ fontFamily:T.display, fontSize:'clamp(26px,3vw,38px)', fontWeight:500, letterSpacing:'-0.025em', margin:0, lineHeight:1.05 }}>
-              {isStudent ? <>Four moves.<br/><em style={{ fontStyle:'italic', color:T.blue }}>No theatre.</em></> : <>Post a role.<br/><em style={{ fontStyle:'italic', color:T.blue }}>Meet your shortlist.</em></>}
-            </h2>
-          </div>
+        {/* LEFT: numbered steps, click to jump — no heading here anymore */}
+        <div style={{ borderRight:`1px solid ${T.rule}`, height:FIXED_PANEL_HEIGHT, overflowY:'auto' }}>
           {steps.map((step, i) => (
             <div key={i}
               onClick={() => { goTo(i); setPaused(false); }}
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
-              style={{ padding:'20px 36px', cursor:'pointer', borderTop:`1px solid ${T.rule}`, background: active===i ? 'rgba(26,53,232,0.04)' : 'transparent', transition:'background 0.2s', borderLeft: active===i ? `3px solid ${T.blue}` : '3px solid transparent' }}>
+              style={{ padding:'22px 36px', cursor:'pointer', borderTop: i===0 ? 'none' : `1px solid ${T.rule}`, background: active===i ? 'rgba(26,53,232,0.04)' : 'transparent', transition:'background 0.2s', borderLeft: active===i ? `3px solid ${T.blue}` : '3px solid transparent' }}>
               <div style={{ display:'flex', alignItems:'baseline', gap:14, marginBottom: active===i ? 10 : 0 }}>
                 <div style={{ fontSize:10, color: active===i ? T.blue : T.ink2, fontFamily:T.mono, letterSpacing:'0.12em', flexShrink:0 }}>{step.n}</div>
                 <div style={{ fontFamily:T.display, fontSize: active===i ? 22 : 18, fontWeight:500, letterSpacing:'-0.02em', color: active===i ? T.ink : T.ink2, transition:'font-size 0.3s, color 0.3s', lineHeight:1.1 }}>{step.title}</div>
@@ -488,7 +505,6 @@ function HowItWorks({ mode }) {
               {active===i && (
                 <p style={{ margin:'0 0 14px 24px', color:T.ink2, fontSize:13, lineHeight:1.6, fontFamily:T.mono }}>{step.body}</p>
               )}
-              {/* progress bar for active step */}
               {active===i && (
                 <div style={{ marginLeft:24, height:2, background:`rgba(26,53,232,0.12)`, borderRadius:1, overflow:'hidden' }}>
                   <div style={{ height:'100%', width:`${progress}%`, background:T.blue, borderRadius:1, transition:'width 0.05s linear' }}/>
@@ -498,15 +514,19 @@ function HowItWorks({ mode }) {
           ))}
         </div>
 
-        {/* RIGHT: animated panel */}
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:520, padding:'28px', background:'rgba(255,255,255,0.3)' }}
+        {/* RIGHT: fixed-size visual panel — height never changes between steps */}
+        <div
+          style={{ height:FIXED_PANEL_HEIGHT, display:'flex', alignItems:'center', justifyContent:'center', padding:'28px', background:'rgba(255,255,255,0.3)', overflow:'hidden' }}
           onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div key={animKey} className="how-panel-enter" style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center', minHeight:460 }}>
+          <div key={animKey} className="how-panel-enter" style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center' }}>
             {steps[active].img ? (
-              <img src={steps[active].img} alt={steps[active].title} style={{ maxWidth:'90%', maxHeight:'90%', objectFit:'contain', display:'block' }}/>
+              <img
+                src={steps[active].img}
+                alt={steps[active].title}
+                style={{ maxWidth:'100%', maxHeight:'100%', width:'auto', height:'auto', objectFit:'contain', display:'block' }}
+              />
             ) : (
-              <div style={{ textAlign:'center', padding:40, border:`1px solid ${T.rule}`, width:'100%', height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
-                {/* HUNT-themed visual placeholder per step */}
+              <div style={{ textAlign:'center', padding:40, border:`1px solid ${T.rule}`, width:'100%', height:'100%', boxSizing:'border-box', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
                 <div style={{ marginBottom:24 }}>
                   {active===0 && (
                     <svg width="80" height="80" viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="18" y="18" width="44" height="44" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.4"/><line x1="40" y1="8" x2="40" y2="18" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="40" y1="62" x2="40" y2="72" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="8" y1="40" x2="18" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="62" y1="40" x2="72" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><circle cx="40" cy="40" r="10" fill="rgba(26,53,232,0.1)" stroke={T.blue} strokeWidth="1.5"/><text x="40" y="44" textAnchor="middle" fontSize="10" fill={T.blue} fontFamily="monospace">91</text></svg>
