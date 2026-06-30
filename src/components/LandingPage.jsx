@@ -2042,7 +2042,7 @@ export default function LandingPage() {
         <WhyHunt mode={mode}/>
         <Testimonials/>
         <FAQ/>
-        <CTAAndFooter mode={mode} onSignIn={onSignIn} onPreBook={() => setPreBook(true)} navigate={navigate}/>
+        <CTAAndFooter mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)} navigate={navigate}/>
       </div>
 
       <AudiencePill mode={mode} onChange={setMode}/>
