@@ -342,20 +342,20 @@ function Problem({ mode }) {
   const isStudent = mode === 'candidate';
 
   const studentIcons = [
-    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'13%', left:'15%' }, anim:0 },
-    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'17%', right:'15%' }, anim:1 },
-    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'20%', left:'18%' }, anim:2 },
-    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'16%', right:'17%' }, anim:3 },
-    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'48%', left:'13%' }, anim:0 },
-    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'52%', right:'13%' }, anim:2 },
+    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'13%', left:'15%' }, anim:0, color:'#1A35E8' },
+    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'17%', right:'15%' }, anim:1, color:'#7C4DFF' },
+    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'20%', left:'18%' }, anim:2, color:'#C2410C' },
+    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'16%', right:'17%' }, anim:3, color:'#D62828' },
+    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'48%', left:'13%' }, anim:0, color:'#0F8B8D' },
+    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'52%', right:'13%' }, anim:2, color:'#6A4C93' },
   ];
   const startupIcons = [
-    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'13%', left:'15%' }, anim:0 },
-    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'17%', right:'15%' }, anim:1 },
+    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'13%', left:'15%' }, anim:0, color:'#1A35E8' },
+    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'17%', right:'15%' }, anim:1, color:'#0F8B8D' },
     { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ bottom:'18%', left:'7%' }, anim:2 },
     { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ bottom:'10%', right:'5%' }, anim:3 },
     { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'45%', left:'3%'  }, anim:1 },
-    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'52%', right:'13%' }, anim:3 },
+    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'52%', right:'13%' }, anim:3, color:'#6A4C93' },
   ];
   const startupFloatingIcons = startupIcons.map((item, i) => [
     item,
@@ -366,6 +366,7 @@ function Problem({ mode }) {
     item,
   ][i]);
   const icons = isStudent ? studentIcons : startupFloatingIcons;
+  const iconColors = ['#1A35E8', '#0F8B8D', '#7C4DFF', '#C2410C', '#D62828', '#6A4C93'];
   const problemBoxes = isStudent
     ? [
         {
@@ -451,10 +452,10 @@ function Problem({ mode }) {
         </svg>
 
         {/* Floating SVG icon chips */}
-        {icons.map(({ Icon, label, sub, pos, anim }, i) => (
+        {icons.map(({ Icon, label, sub, pos, anim, color }, i) => (
           <div key={i} style={{ position:'absolute', ...pos, animation:`chipFloat${anim} ${3.8 + i*0.5}s ease-in-out infinite`, zIndex:2 }}>
-            <div style={{ minWidth:96, display:'flex', flexDirection:'column', alignItems:'center', gap:7, color:T.blue }}>
-              <span style={{ display:'flex' }}><Icon/></span>
+            <div style={{ minWidth:96, display:'flex', flexDirection:'column', alignItems:'center', gap:7, color:color || iconColors[i % iconColors.length] }}>
+              <span style={{ display:'flex', transform:'scale(1.35)', transformOrigin:'center' }}><Icon/></span>
               <div style={{ textAlign:'center' }}>
                 <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:600, lineHeight:1.2 }}>{label}</div>
                 <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:3 }}>{sub}</div>
@@ -470,13 +471,13 @@ function Problem({ mode }) {
           </div>
           <h2 style={{ fontFamily:T.display, fontSize:'clamp(32px,4.5vw,60px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 22px', lineHeight:1.05, color:T.ink }}>
             {isStudent
-              ? <>Your next opportunity<br/>shouldn't depend on <em style={{ fontStyle:'italic', color:T.blue }}>a piece of paper.</em></>
+              ? <>Your next opportunity<br/>shouldn't depend on<br/><em style={{ fontStyle:'italic', color:T.blue }}>a piece of paper.</em></>
               : <>Hiring is<br/><em style={{ fontStyle:'italic', color:T.blue }}>broken.</em></>}
           </h2>
           <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 28px' }}>
             {isStudent
-              ? <>You built real things. Yet you send <span style={{ color:T.blue, fontWeight:500 }}>200 applications</span>, get <span style={{ color:T.blue, fontWeight:500 }}>2 replies</span>, and no explanation — just a system that rewards your <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>college name over your code.</span></>
-              : <>You post a role. <span style={{ color:T.blue, fontWeight:500 }}>400 resumes arrive.</span> You spend <span style={{ color:T.blue, fontWeight:500 }}>2–3 weeks</span> screening — and still end up with the wrong hire. <span style={{ background:T.hl, padding:'0 2px', color:T.ink }}>No proof of skill. No signal.</span></>}
+              ? <>You built real things. Yet you send <span style={{ color:T.blue, fontWeight:500 }}>200 applications</span>, get <span style={{ color:T.blue, fontWeight:500 }}>2 replies</span>, and no explanation — just a system that rewards your <span style={{ color:T.ink, fontWeight:500 }}>college name over your code.</span></>
+              : <>You post a role. <span style={{ color:T.blue, fontWeight:500 }}>400 resumes arrive.</span> You spend <span style={{ color:T.blue, fontWeight:500 }}>2–3 weeks</span> screening — and still end up with the wrong hire. <span style={{ color:T.ink, fontWeight:500 }}>No proof of skill. No signal.</span></>}
           </p>
           <div style={{ display:'flex', gap:8, justifyContent:'center', flexWrap:'wrap' }}>
             {(isStudent
@@ -494,7 +495,7 @@ function Problem({ mode }) {
             key={title}
             className="problem-box-card"
             style={{
-              minHeight:(i === 1 || i === 2) ? 250 : 500,
+              minHeight:(i === 1 || i === 2) ? 360 : 500,
               padding:'30px 26px 28px',
               borderRight:i === 3 ? 'none' : `1px solid ${T.rule}`,
               borderBottom:i === 1 ? `1px solid ${T.rule}` : 'none',
@@ -516,7 +517,7 @@ function Problem({ mode }) {
             <h3 style={{ fontFamily:T.display, fontSize:'clamp(22px,2.2vw,30px)', lineHeight:1.08, letterSpacing:'-0.03em', fontWeight:500, color:T.ink, margin:'0 0 14px' }}>
               {title}
             </h3>
-            <p style={{ fontFamily:T.mono, fontSize:12.5, lineHeight:1.65, color:T.ink2, margin:0, maxWidth:300 }}>
+            <p style={{ fontFamily:T.mono, fontSize:12.5, lineHeight:1.65, color:T.ink2, margin:0, maxWidth:300, paddingBottom:(i === 1 || i === 2) ? 92 : 0 }}>
               {body}
             </p>
             <div style={{ position:'absolute', left:26, right:26, bottom:26, display:'flex', flexDirection:'column', gap:11 }}>
