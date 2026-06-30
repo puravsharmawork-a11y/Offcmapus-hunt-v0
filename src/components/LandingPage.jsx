@@ -493,7 +493,7 @@ function HowItWorks({ mode }) {
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
  
         {/* LEFT: numbered steps, click to jump — no heading here anymore */}
-        <div style={{ borderRight:`1px solid ${T.rule}`, height:FIXED_PANEL_HEIGHT, overflowY:'auto' }}>
+        <div style={{ borderRight:`1px solid ${T.rule}`, height:FIXED_PANEL_HEIGHT, display:'flex', flexDirection:'column', justifyContent:'space-evenly' }}>
           {steps.map((step, i) => (
             <div key={i}
               onClick={() => { goTo(i); setPaused(false); }}
@@ -551,7 +551,7 @@ function HowItWorks({ mode }) {
     </section>
   );
 }
- 
+
 // ─── INTERACTIVE STUDENT DEMO ────────────────────────────────────────────────
 const DEMO_JOBS = [
   { id:'j1', company:'TechFlow AI', logo:'TF', role:'Backend Engineering Intern', stipend:'₹25,000', location:'Remote', duration:'1-3 months', skills:['NODE.JS','POSTGRESQL','REST APIs'], applicants:'23/50', match:88, comp:'Low', breakdown:{ 'Required Skill Match':38, 'Experience Fit':15, 'Consistency Score':9, 'Project Relevance':22 } },
