@@ -20,7 +20,7 @@ const T = {
 const FOUNDER_CALL_URL =
   'https://wa.me/916367146875?text=Hi%20Purav%2C%20I%20found%20HUNT%20and%20want%20to%20hire%20an%20intern';
 
-const SHARK_IMG = '/images/Shark.svg';
+const SHARK_IMG = '/images/Shark.jpeg';
 
 // ─── LOGO SVG ─────────────────────────────────────────────────────────────────
 const HuntLogo = ({ height = 28, bg = '#F2F0E8' }) => (
