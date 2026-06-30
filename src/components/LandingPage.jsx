@@ -2048,12 +2048,12 @@ export default function LandingPage() {
               top:'48%',
               bottom:0,
               backgroundImage:[
-                'radial-gradient(circle, rgba(26,53,232,0.24) 1px, transparent 1.4px)',
-                'radial-gradient(circle, rgba(26,53,232,0.13) 1px, transparent 1.6px)',
-                'linear-gradient(180deg, rgba(242,240,232,0) 0%, rgba(111,166,255,0.18) 38%, rgba(10,36,96,0.28) 100%)'
+                'radial-gradient(circle, rgba(26,53,232,0.20) 0.65px, transparent 0.95px)',
+                'radial-gradient(circle, rgba(88,146,255,0.14) 0.55px, transparent 0.9px)',
+                'linear-gradient(180deg, rgba(242,240,232,0) 0%, rgba(212,230,255,0.24) 26%, rgba(83,145,255,0.30) 62%, rgba(10,58,176,0.46) 100%)'
               ].join(', '),
-              backgroundSize:'12px 12px, 28px 28px, 100% 100%',
-              backgroundPosition:'0 0, 8px 10px, center',
+              backgroundSize:'8px 8px, 16px 16px, 100% 100%',
+              backgroundPosition:'0 0, 4px 6px, center',
               pointerEvents:'none',
               zIndex:0,
             }}
