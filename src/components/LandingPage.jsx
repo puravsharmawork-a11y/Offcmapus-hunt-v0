@@ -465,13 +465,13 @@ function Problem({ mode }) {
         ))}
 
         {/* Centre content */}
-        <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:560 }}>
+        <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:720 }}>
           <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.14em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>
             {isStudent ? 'The candidate reality' : 'The recruiter reality'}
           </div>
           <h2 style={{ fontFamily:T.display, fontSize:'clamp(32px,4.5vw,60px)', fontWeight:500, letterSpacing:'-0.03em', margin:'0 0 22px', lineHeight:1.05, color:T.ink }}>
             {isStudent
-              ? <>Your next opportunity<br/>shouldn't depend on a<br/><em style={{ fontStyle:'italic', color:T.blue }}>piece of paper.</em></>
+              ? <>Your next opportunity<br/>shouldn't depend on<br/><em style={{ fontStyle:'italic', color:T.blue }}>a piece of paper.</em></>
               : <>Hiring is<br/><em style={{ fontStyle:'italic', color:T.blue }}>broken.</em></>}
           </h2>
           <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 28px' }}>
