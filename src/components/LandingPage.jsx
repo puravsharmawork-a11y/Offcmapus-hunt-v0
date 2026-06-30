@@ -1308,8 +1308,8 @@ function DemoSection({ mode }) {
 const SCORE_PANELS = [
   {
     kicker: 'One score. Built from proof.',
-    title: 'Hunt Score isn't a guess.',
-    titleBlue: 'It's evidence.',
+    title: "Hunt Score isn't a guess.",
+    titleBlue: "It's evidence.",
     body: 'A single number built from real work, not self-reported keywords. Candidates earn it through output. Startups read it to shortlist.',
     tags: ['Verified signal', 'No resumes', 'Cross-referenced', 'Live reputation'],
   },
