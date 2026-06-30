@@ -193,7 +193,7 @@ function Nav({ mode, onSignIn, onRecruiterSignIn, navigate }) {
   const isStudent = mode === 'candidate';
   const navLinkStyle = { color:T.ink, textDecoration:'none', fontSize:11, textTransform:'uppercase', letterSpacing:'0.08em', fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer' };
   return (
-    <nav style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'14px 28px', borderBottom:`1px solid ${T.rule}`, background:T.paper, position:'sticky', top:0, zIndex:50 }}>
+    <nav style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'14px 28px', borderBottom:`1px solid ${T.rule}`, background:'rgba(242,240,232,0.72)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)', position:'sticky', top:0, zIndex:50, transition:'background 0.2s, box-shadow 0.2s, backdrop-filter 0.2s' }}>
       <div style={{ display:'flex', alignItems:'center', gap:12, flex:'0 0 auto' }}>
         <HuntLogo height={28} bg={T.paper}/>
       </div>
@@ -1927,9 +1927,21 @@ export default function LandingPage() {
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
       <style>{`
         *{box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased}
+        html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-color:${T.blue} transparent;scrollbar-width:thin}
+        html,body{margin:0;padding:0;background:${T.paper};-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
         ::selection{background:${T.hl};color:${T.ink}}
+        html::-webkit-scrollbar, body::-webkit-scrollbar{width:12px;height:0}
+        html::-webkit-scrollbar:horizontal, body::-webkit-scrollbar:horizontal{height:0}
+        html::-webkit-scrollbar-track, body::-webkit-scrollbar-track{background:transparent}
+        html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb{
+          border:3px solid ${T.paper};
+          border-radius:999px;
+          background-color:rgba(0,82,255,0.14);
+          background-image:radial-gradient(circle, ${T.blue} 1.2px, transparent 1.45px);
+          background-size:6px 6px;
+          background-position:center;
+        }
+        html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover{background-color:rgba(0,82,255,0.24)}
 
         /* ── STICKY SECTION HEADS ── */
         .hunt-section-head-sticky {
@@ -2021,7 +2033,7 @@ export default function LandingPage() {
         .hunt-page-in { animation: huntPageIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
 
         /* nav scroll shadow */
-        .hunt-nav-scrolled { box-shadow: 0 1px 0 ${T.rule}, 0 4px 24px rgba(10,10,15,0.06); }
+        .hunt-nav-scrolled { background:rgba(242,240,232,0.56)!important; box-shadow: 0 1px 0 ${T.rule}, 0 4px 24px rgba(10,10,15,0.06); }
 
         @media(max-width:900px){
           .hunt-grid-4{grid-template-columns:repeat(2,1fr)!important}
@@ -2039,7 +2051,7 @@ export default function LandingPage() {
 
       <div className="hunt-page-in" style={{ maxWidth:1240, margin:'0 auto', borderLeft:`1px solid ${T.rule}`, borderRight:`1px solid ${T.rule}`, background:T.paper, position:'relative', minHeight:'100vh' }}>
         <Nav mode={mode} onSignIn={handleSignIn} onRecruiterSignIn={handleRecruiterSignIn} navigate={navigate}/>
-        <div style={{ position:'relative', overflow:'hidden', marginLeft:'calc(50% - 50vw)', marginRight:'calc(50% - 50vw)' }}>
+        <div style={{ position:'relative', overflow:'hidden', width:'100vw', marginLeft:'50%', transform:'translateX(-50%)' }}>
           <div
             style={{
               position:'absolute',
