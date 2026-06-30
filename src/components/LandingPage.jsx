@@ -2043,8 +2043,17 @@ export default function LandingPage() {
           <div
             style={{
               position:'absolute',
-              inset:0,
-              background:'linear-gradient(180deg, rgba(221,238,255,0.92) 0%, rgba(97,159,255,0.28) 58%, rgba(10,28,72,0.24) 100%)',
+              left:0,
+              right:0,
+              top:'48%',
+              bottom:0,
+              backgroundImage:[
+                'radial-gradient(circle, rgba(26,53,232,0.24) 1px, transparent 1.4px)',
+                'radial-gradient(circle, rgba(26,53,232,0.13) 1px, transparent 1.6px)',
+                'linear-gradient(180deg, rgba(242,240,232,0) 0%, rgba(111,166,255,0.18) 38%, rgba(10,36,96,0.28) 100%)'
+              ].join(', '),
+              backgroundSize:'12px 12px, 28px 28px, 100% 100%',
+              backgroundPosition:'0 0, 8px 10px, center',
               pointerEvents:'none',
               zIndex:0,
             }}
