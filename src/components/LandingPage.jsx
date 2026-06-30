@@ -20,6 +20,8 @@ const T = {
 const FOUNDER_CALL_URL =
   'https://wa.me/916367146875?text=Hi%20Purav%2C%20I%20found%20HUNT%20and%20want%20to%20hire%20an%20intern';
 
+const SHARK_IMG = '/images/shark.svg';
+
 // ─── LOGO SVG ─────────────────────────────────────────────────────────────────
 const HuntLogo = ({ height = 28, bg = '#F2F0E8' }) => (
   <svg height={height} viewBox="0 0 680 220" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="HUNT" style={{ display: 'block', width: 'auto' }}>
@@ -1708,44 +1710,10 @@ function FAQ() {
   );
 }
 
-// ─── FINAL CTA (grid bg, mode-aware buttons) ──────────────────────────────────
-function FinalCTA({ mode, onSignIn, onPreBook }) {
-  const isStudent = mode === 'candidate';
-  return (
-    <section style={{ background:T.ink, color:T.paper, padding:'72px 28px', position:'relative', overflow:'hidden' }} id="waitlist">
-      {/* subtle white grid */}
-      <div style={{ position:'absolute', inset:0, backgroundImage:'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)', backgroundSize:'48px 48px', pointerEvents:'none' }}/>
-      <div style={{ position:'relative', display:'grid', gridTemplateColumns:'1fr 1fr', gap:56, alignItems:'end' }}>
-        <div>
-          <div style={{ fontSize:10, color:'rgba(255,255,255,0.45)', textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:16 }}>Enrolment</div>
-          {isStudent ? (
-            <h2 style={{ fontFamily:T.display, fontSize:'clamp(40px,6vw,76px)', fontWeight:500, letterSpacing:'-0.03em', lineHeight:0.92, margin:'0 0 16px' }}>
-              Apply smart.<br/><span style={{ background:T.hl, color:T.ink, padding:'0 6px' }}>Get seen.</span>
-            </h2>
-          ) : (
-            <h2 style={{ fontFamily:T.display, fontSize:'clamp(40px,6vw,76px)', fontWeight:500, letterSpacing:'-0.03em', lineHeight:0.92, margin:'0 0 16px' }}>
-              Stop reading<br/><span style={{ textDecoration:'line-through', textDecorationColor:'#6B83FF', textDecorationThickness:2, color:'rgba(255,255,255,0.4)' }}>resumes</span>.<br/>Start reading <span style={{ background:T.hl, color:T.ink, padding:'0 6px' }}>output.</span>
-            </h2>
-          )}
-          <div style={{ display:'flex', gap:10, flexWrap:'wrap', fontSize:10, color:'rgba(255,255,255,0.65)', letterSpacing:'0.1em', textTransform:'uppercase', fontFamily:T.mono }}>
-            {['Skill Verified','Rolling Intake','No Resumes'].map(tag => (
-              <span key={tag}><span style={{ color:'#6B83FF' }}>[ </span>{tag}<span style={{ color:'#6B83FF' }}> ]</span></span>
-            ))}
-          </div>
-        </div>
-        <div>
-          {/* I'm Hiring / I'm Building toggle → direct CTA */}
-          <CTAForm mode={mode} onSignIn={onSignIn} onPreBook={onPreBook}/>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function CTAForm({ mode, onSignIn, onPreBook }) {
   const [role, setRole] = useState(mode === 'startup' ? 'company' : 'student');
   useEffect(() => { setRole(mode === 'startup' ? 'company' : 'student'); }, [mode]);
-
+ 
   return (
     <div>
       <div style={{ display:'flex', border:'1px solid rgba(255,255,255,0.25)', marginBottom:18 }}>
@@ -1774,28 +1742,65 @@ function CTAForm({ mode, onSignIn, onPreBook }) {
     </div>
   );
 }
-
-// ─── FOOTER ───────────────────────────────────────────────────────────────────
-const FOOTER_LINKS = {
-  'Platform':       { 'Live Briefs':'/briefs', 'How it works':'/#how', 'Why HUNT':'/#why', 'Pricing':'/pricing', 'Research':'/research', 'About':'/about' },
-  'For Companies':  { 'Post a brief':'/post-role', 'Case studies':'/case-studies', 'Enterprise':'/enterprise' },
-  'For Candidates': { 'Start hunting':'/', 'The field guide':'/guide', 'Paid briefs':'/briefs' },
-  'Co.':            { 'Manifesto':'/manifesto', 'Twitter / X':'https://twitter.com', 'LinkedIn':'https://linkedin.com', 'Instagram':'https://instagram.com' },
-};
-
-function Footer({ navigate }) {
+ 
+function CTAAndFooter({ mode, onSignIn, onPreBook, navigate }) {
+  const isStudent = mode === 'candidate';
   const linkStyle = { color:'rgba(255,255,255,0.55)', textDecoration:'none', fontSize:12, fontFamily:T.mono, transition:'color 0.15s', cursor:'pointer', background:'transparent', border:'none', padding:0, display:'inline' };
+ 
   const handleLink = (href) => {
     if (href.startsWith('http')) { window.open(href, '_blank', 'noopener,noreferrer'); }
     else if (href.startsWith('/#')) { navigate('/'); setTimeout(() => { const el = document.getElementById(href.slice(2)); if (el) el.scrollIntoView({ behavior:'smooth' }); }, 100); }
     else { navigate(href); }
   };
+ 
   return (
-    <footer style={{ padding:'48px 28px 28px', background:T.ink, position:'relative' }}>
-      {/* fade from CTA grid into footer */}
-      <div style={{ position:'absolute', top:0, left:0, right:0, height:60, background:'linear-gradient(to bottom, rgba(10,10,15,0.0), rgba(10,10,15,1))', pointerEvents:'none', zIndex:1 }}/>
-      <div style={{ position:'relative', zIndex:2 }}>
-        <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32 }}>
+    <section style={{ background:T.ink, color:T.paper, position:'relative', overflow:'hidden' }} id="waitlist">
+ 
+      {/* Subtle full-width background image — sits behind everything, low opacity */}
+      <div
+        style={{
+          position:'absolute', inset:0,
+          backgroundImage:`url(${SHARK_IMG})`,
+          backgroundSize:'cover',
+          backgroundPosition:'center',
+          backgroundRepeat:'no-repeat',
+          opacity:0.08,
+          pointerEvents:'none',
+          zIndex:0,
+        }}
+      />
+      {/* uniform dark overlay so CTA and footer read as the exact same shade */}
+      <div style={{ position:'absolute', inset:0, background:'rgba(10,10,15,0.92)', pointerEvents:'none', zIndex:1 }}/>
+ 
+      {/* ── CTA BLOCK ── */}
+      <div style={{ position:'relative', zIndex:2, padding:'72px 28px 64px' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:56, alignItems:'end' }}>
+          <div>
+            <div style={{ fontSize:10, color:'rgba(255,255,255,0.45)', textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:16 }}>Enrolment</div>
+            {isStudent ? (
+              <h2 style={{ fontFamily:T.display, fontSize:'clamp(40px,6vw,76px)', fontWeight:500, letterSpacing:'-0.03em', lineHeight:0.92, margin:'0 0 16px' }}>
+                Apply smart.<br/><span style={{ background:T.hl, color:T.ink, padding:'0 6px' }}>Get seen.</span>
+              </h2>
+            ) : (
+              <h2 style={{ fontFamily:T.display, fontSize:'clamp(40px,6vw,76px)', fontWeight:500, letterSpacing:'-0.03em', lineHeight:0.92, margin:'0 0 16px' }}>
+                Stop reading<br/><span style={{ textDecoration:'line-through', textDecorationColor:'#6B83FF', textDecorationThickness:2, color:'rgba(255,255,255,0.4)' }}>resumes</span>.<br/>Start reading <span style={{ background:T.hl, color:T.ink, padding:'0 6px' }}>output.</span>
+              </h2>
+            )}
+            <div style={{ display:'flex', gap:10, flexWrap:'wrap', fontSize:10, color:'rgba(255,255,255,0.65)', letterSpacing:'0.1em', textTransform:'uppercase', fontFamily:T.mono }}>
+              {['Skill Verified','Rolling Intake','No Resumes'].map(tag => (
+                <span key={tag}><span style={{ color:'#6B83FF' }}>[ </span>{tag}<span style={{ color:'#6B83FF' }}> ]</span></span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <CTAForm mode={mode} onSignIn={onSignIn} onPreBook={onPreBook}/>
+          </div>
+        </div>
+      </div>
+ 
+      {/* ── FOOTER BLOCK — same section, no border/seam from the CTA above ── */}
+      <div style={{ position:'relative', zIndex:2, padding:'0 28px 28px' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr', gap:32, marginBottom:32, paddingTop:48 }}>
           <div>
             <HuntLogo height={26} bg={T.ink}/>
             <div style={{ fontSize:12, color:'rgba(255,255,255,0.45)', maxWidth:280, lineHeight:1.6, marginTop:14, fontFamily:T.mono }}>Hiring, disassembled. A platform where output outranks the résumé.</div>
@@ -1803,7 +1808,7 @@ function Footer({ navigate }) {
           </div>
           {Object.entries(FOOTER_LINKS).map(([head, links]) => (
             <div key={head}>
-              <div className="hunt-footer-head" style={{ color:'rgba(255,255,255,0.9)' }}>{head}</div>
+              <div style={{ fontSize:11, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:14, color:T.paper, fontWeight:700 }}>{head}</div>
               <ul style={{ listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:9 }}>
                 {Object.entries(links).map(([label, href]) => (
                   <li key={label}>
@@ -1827,10 +1832,9 @@ function Footer({ navigate }) {
           </div>
         </div>
       </div>
-    </footer>
+    </section>
   );
 }
-
 // ─── SCROLL REVEAL INIT ───────────────────────────────────────────────────────
 // Attaches IntersectionObserver to all .hunt-reveal* elements globally
 // and adds nav shadow on scroll. Renders nothing.
@@ -2038,8 +2042,7 @@ export default function LandingPage() {
         <WhyHunt mode={mode}/>
         <Testimonials/>
         <FAQ/>
-        <FinalCTA mode={mode} onSignIn={handleSignIn} onPreBook={() => setPreBook(true)}/>
-        <Footer navigate={navigate}/>
+        <CTAAndFooter mode={mode} onSignIn={onSignIn} onPreBook={() => setPreBook(true)} navigate={navigate}/>
       </div>
 
       <AudiencePill mode={mode} onChange={setMode}/>
