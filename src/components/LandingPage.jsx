@@ -427,22 +427,44 @@ function Problem({ mode }) {
       );
     }
 
-    // reject — circular pills moving in a horizontal wave
+    // reject — pills riding a smooth SVG sine wave
+    const LOGOS = motion.logos;
+    const W = 600; // SVG width (one period repeated twice = 1200)
+    const H = 90;
+    const amp = 28;
+    const cy = H / 2;
+    // build a smooth sine path across 2 periods
+    const pts = Array.from({length:121},(_,k)=>{
+      const x = (k/120)*(W*2);
+      const y = cy - amp*Math.sin((k/120)*Math.PI*4);
+      return `${k===0?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    // place pills evenly along one period
+    const pillPositions = LOGOS.map((_,idx)=>{
+      const t = idx / LOGOS.length;
+      const x = t * W;
+      const y = cy - amp * Math.sin(t * Math.PI * 2);
+      return { x, y, label:LOGOS[idx] };
+    });
     return (
       <div className="problem-motion problem-motion-reject" aria-hidden="true">
-        <div className="problem-reject-line"/>
-        {motion.logos.map((logo, idx) => (
-          <span
-            key={logo}
-            className="problem-reject-pill"
-            style={{
-              animationDelay: (idx * (4.2 / motion.logos.length)) + 's',
-              top: `calc(50% + ${Math.sin(idx * 1.15) * 34}px)`,
-            }}
-          >
-            {logo}
-          </span>
-        ))}
+        <svg className="problem-sine-svg" viewBox={`0 0 ${W*2} ${H}`} preserveAspectRatio="none">
+          <path d={pts} fill="none" stroke="rgba(10,10,15,0.07)" strokeWidth="1.5"/>
+          {/* duplicate pills at +W offset so the loop is seamless */}
+          {[0, W].map(offset =>
+            pillPositions.map(({x,y,label},idx)=>(
+              <g key={`${offset}-${idx}`} transform={`translate(${x+offset},${y})`}>
+                <circle r="18" fill="rgba(255,255,255,0.88)" stroke="rgba(10,10,15,0.09)" strokeWidth="1"/>
+                <text textAnchor="middle" dominantBaseline="central" fontSize="11" fontWeight="700"
+                  fontFamily="Space Grotesk, sans-serif"
+                  fill={idx===0?"#D62828":"rgba(10,10,15,0.30)"}
+                  style={{animation:`sinePillFocus ${2.4+idx*0.3}s ease-in-out infinite`, animationDelay:`${idx*0.38}s`}}>
+                  {label}
+                </text>
+              </g>
+            ))
+          )}
+        </svg>
       </div>
     );
   };
@@ -540,8 +562,8 @@ function Problem({ mode }) {
         /* Panel 1 — Resume pile: candidate cards scrolling bottom to top */
         .problem-motion-profile {
           inset:44% 32px 68px;
-          -webkit-mask-image:linear-gradient(0deg, transparent 0%, #000 22%, #000 72%, transparent 100%);
-          mask-image:linear-gradient(0deg, transparent 0%, #000 22%, #000 72%, transparent 100%);
+          -webkit-mask-image:linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.5) 18%, #000 42%, #000 58%, rgba(0,0,0,0.5) 82%, transparent 100%);
+          mask-image:linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.5) 18%, #000 42%, #000 58%, rgba(0,0,0,0.5) 82%, transparent 100%);
         }
         .problem-profile-stream { display:flex; flex-direction:column; gap:8px; animation:problemProfileFlow 11s linear infinite; }
         .problem-resume-card {
@@ -552,7 +574,6 @@ function Problem({ mode }) {
           background:rgba(255,255,255,0.82);
           box-shadow:0 2px 10px rgba(10,10,15,0.05);
           font-family:${T.mono};
-          transition:opacity 0.3s, box-shadow 0.3s;
           width:100%;
         }
         .problem-resume-avatar {
@@ -578,14 +599,13 @@ function Problem({ mode }) {
           color:#A07800;
           text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap;
         }
-        /* focus: cards in the middle of the stream pop, others fade */
-        .problem-profile-stream .problem-resume-card:nth-child(3n+2) { opacity:1; box-shadow:0 4px 16px rgba(10,10,15,0.10); }
-        .problem-profile-stream .problem-resume-card:not(:nth-child(3n+2)) { opacity:0.35; }
 
-        /* Panel 3 — Silent rejection: circular pills moving in a wave */
-        .problem-motion-reject { inset:36% 0 28%; display:flex; align-items:center; justify-content:center; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
-        .problem-reject-line { position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(180deg, transparent, rgba(214,40,40,0.28), transparent); }
-        .problem-reject-pill { position:absolute; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid rgba(10,10,15,0.08); background:rgba(255,255,255,0.72); color:rgba(10,10,15,0.26); font-family:${T.display}; font-size:13px; font-weight:700; animation:problemRejectWave 4.2s linear infinite; will-change:transform, top; }
+        /* Panel 3 — Silent rejection: smooth sine wave */
+        @keyframes sineTravel { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+        @keyframes sinePillFocus { 0%,100%{opacity:0.18;transform:scale(0.82)} 50%{opacity:1;transform:scale(1)} }
+        .problem-motion-reject { inset:36% 0 28%; display:flex; align-items:center; justify-content:center; overflow:hidden; pointer-events:none; }
+        .problem-sine-svg { width:200%; height:100%; flex-shrink:0; animation:sineTravel 6s linear infinite; }
+        .problem-reject-pill { display:flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid rgba(10,10,15,0.10); background:rgba(255,255,255,0.80); color:rgba(10,10,15,0.28); font-family:${T.display}; font-size:12px; font-weight:700; animation:sinePillFocus 3s ease-in-out infinite; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
@@ -669,8 +689,19 @@ function Problem({ mode }) {
             <p style={{ fontFamily:T.mono, fontSize:12.5, lineHeight:1.65, color:T.ink2, margin:0, maxWidth:300, paddingBottom:(i === 1 || i === 2) ? 92 : 0 }}>
               {body}
             </p>
+            {/* Panel 0 only: chips inline under body as plain subtext lines */}
+            {i === 0 && (
+              <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
+                {chips.map((chip, j) => (
+                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:7, fontFamily:T.mono, fontSize:9.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
+                    <span style={{ width:4, height:4, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
+                    {chip}
+                  </div>
+                ))}
+              </div>
+            )}
             <div style={{ position:'absolute', left:26, right:26, bottom:26, display:'flex', flexDirection:'column', gap:11 }}>
-              {chips.map((chip, j) => (
+              {i !== 0 && chips.map((chip, j) => (
                 <div
                   key={chip}
                   className="problem-chip-row"
