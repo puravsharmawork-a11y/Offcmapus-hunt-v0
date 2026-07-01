@@ -613,7 +613,7 @@ function Problem({ mode }) {
         }
 
         /* Panel 3 — Silent rejection: smooth sine wave */
-        .problem-motion-timer { position:absolute!important; left:0; right:0; bottom:20px; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; opacity:0.7; }
+        .problem-motion-timer { position:absolute!important; left:0; right:0; bottom:50px; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; opacity:0.7; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
