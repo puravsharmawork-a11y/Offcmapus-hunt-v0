@@ -370,7 +370,7 @@ function Problem({ mode }) {
   const panelMotions = [
     { type:'profile' },
     null,
-    { type:'timer' },
+    isStudent ? null : { type:'timer' },
     null,
   ];
 
@@ -427,15 +427,15 @@ function Problem({ mode }) {
       );
     }
 
-    // timer — minimal stopwatch for "Weeks lost" / "Silent rejection"
+    // timer — minimal stopwatch for "Weeks lost" (startup only)
     return (
       <div className="problem-motion problem-motion-timer" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="100" height="100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* outer ring */}
-          <circle cx="60" cy="64" r="44" stroke="rgba(10,10,15,0.08)" strokeWidth="1.5"/>
-          {/* sweep arc — animates continuously */}
+        <svg viewBox="0 0 120 120" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {/* white clock face */}
+          <circle cx="60" cy="64" r="44" fill="white" stroke="rgba(10,10,15,0.10)" strokeWidth="1.5"/>
+          {/* sweep arc */}
           <circle cx="60" cy="64" r="44"
-            stroke="rgba(10,10,15,0.18)" strokeWidth="1.5"
+            stroke="rgba(10,10,15,0.14)" strokeWidth="1.5"
             strokeDasharray="276.5" strokeDashoffset="276.5"
             strokeLinecap="round"
             transform="rotate(-90 60 64)"
@@ -444,36 +444,35 @@ function Problem({ mode }) {
           {/* tick marks */}
           {Array.from({length:12},(_,k)=>{
             const a = (k/12)*Math.PI*2 - Math.PI/2;
-            const r1 = k%3===0 ? 36 : 38;
+            const r1 = k%3===0 ? 35 : 38;
             const r2 = 42;
             return (
               <line key={k}
                 x1={60+r1*Math.cos(a)} y1={64+r1*Math.sin(a)}
                 x2={60+r2*Math.cos(a)} y2={64+r2*Math.sin(a)}
-                stroke="rgba(10,10,15,0.15)" strokeWidth={k%3===0?1.5:0.8}
+                stroke="rgba(10,10,15,0.18)" strokeWidth={k%3===0?1.5:0.8}
               />
             );
           })}
-          {/* crown / button */}
-          <rect x="54" y="14" width="12" height="5" rx="2" fill="rgba(10,10,15,0.12)"/>
-          <rect x="57" y="19" width="6" height="3" rx="1" fill="rgba(10,10,15,0.10)"/>
+          {/* crown */}
+          <rect x="54" y="14" width="12" height="5" rx="2" fill="rgba(10,10,15,0.10)"/>
+          <rect x="57" y="19" width="6" height="3" rx="1" fill="rgba(10,10,15,0.08)"/>
           {/* side button */}
-          <rect x="102" y="46" width="6" height="3" rx="1.5" fill="rgba(10,10,15,0.10)"/>
-          {/* minute hand — slow */}
-          <line x1="60" y1="64" x2="60" y2="34"
-            stroke="rgba(10,10,15,0.30)" strokeWidth="1.5" strokeLinecap="round"
+          <rect x="102" y="46" width="6" height="3" rx="1.5" fill="rgba(10,10,15,0.08)"/>
+          {/* minute hand */}
+          <line x1="60" y1="64" x2="60" y2="36"
+            stroke="rgba(10,10,15,0.35)" strokeWidth="1.5" strokeLinecap="round"
             style={{ transformOrigin:'60px 64px', animation:'timerMinute 8s linear infinite' }}
           />
-          {/* second hand — fast */}
-          <line x1="60" y1="64" x2="60" y2="28"
-            stroke="rgba(10,10,15,0.70)" strokeWidth="1" strokeLinecap="round"
+          {/* second hand */}
+          <line x1="60" y1="64" x2="60" y2="26"
+            stroke="rgba(10,10,15,0.65)" strokeWidth="1" strokeLinecap="round"
             style={{ transformOrigin:'60px 64px', animation:'timerSecond 1.6s linear infinite' }}
           />
           {/* centre dot */}
-          <circle cx="60" cy="64" r="2.5" fill="rgba(10,10,15,0.40)"/>
+          <circle cx="60" cy="64" r="2.5" fill="rgba(10,10,15,0.45)"/>
         </svg>
-        {/* elapsed label */}
-        <div style={{ fontFamily:T.mono, fontSize:10, color:'rgba(10,10,15,0.30)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:10 }}>
+        <div style={{ fontFamily:T.mono, fontSize:9, color:'rgba(10,10,15,0.25)', letterSpacing:'0.14em', textTransform:'uppercase' }}>
           screening…
         </div>
       </div>
@@ -614,7 +613,7 @@ function Problem({ mode }) {
         }
 
         /* Panel 3 — Silent rejection: smooth sine wave */
-        .problem-motion-timer { inset:auto 0 72px; height:auto; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:4px; position:absolute; left:0; right:0; pointer-events:none; z-index:0; }
+        .problem-motion-timer { position:absolute!important; left:0; right:0; bottom:80px; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
@@ -695,10 +694,10 @@ function Problem({ mode }) {
             <h3 style={{ fontFamily:T.display, fontSize:'clamp(22px,2.2vw,30px)', lineHeight:1.08, letterSpacing:'-0.03em', fontWeight:500, color:T.ink, margin:'0 0 14px' }}>
               {title}
             </h3>
-            <p style={{ fontFamily:T.mono, fontSize:12.5, lineHeight:1.65, color:T.ink2, margin:0, maxWidth:300, paddingBottom:(i === 1 || i === 2) ? 92 : 0 }}>
+            <p style={{ fontFamily:T.mono, fontSize:12.5, lineHeight:1.65, color:T.ink2, margin:0, maxWidth:300, paddingBottom:(i === 1) ? 92 : (i === 2 && isStudent) ? 92 : 0 }}>
               {body}
             </p>
-            {/* Panel 0 only: chips inline under body as plain subtext lines */}
+            {/* Panel 0 inline chips */}
             {i === 0 && (
               <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
                 {chips.map((chip, j) => (
@@ -709,8 +708,19 @@ function Problem({ mode }) {
                 ))}
               </div>
             )}
+            {/* Startup panel 2 (Weeks lost) — chips inline under body, above clock */}
+            {i === 2 && !isStudent && (
+              <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
+                {chips.map((chip, j) => (
+                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:7, fontFamily:T.mono, fontSize:9.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
+                    <span style={{ width:4, height:4, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
+                    {chip}
+                  </div>
+                ))}
+              </div>
+            )}
             <div style={{ position:'absolute', left:26, right:26, bottom:26, display:'flex', flexDirection:'column', gap:11 }}>
-              {i !== 0 && chips.map((chip, j) => (
+              {(i !== 0 && !(i === 2 && !isStudent)) && chips.map((chip, j) => (
                 <div
                   key={chip}
                   className="problem-chip-row"
