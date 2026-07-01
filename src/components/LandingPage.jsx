@@ -544,7 +544,7 @@ function Problem({ mode }) {
         .problem-pill-copy small { font-size:9px; color:rgba(42,42,53,0.28); letter-spacing:0.04em; white-space:nowrap; }
 
         /* Panel 2 — Credential filter: candidate/resume cards drifting downward */
-        .problem-motion-profile { inset:68px 26px 44%; -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); }
+        .problem-motion-profile { inset:44% 26px 86px; -webkit-mask-image:linear-gradient(0deg, #000 0%, #000 48%, transparent 100%); mask-image:linear-gradient(0deg, #000 0%, #000 48%, transparent 100%); }
         .problem-profile-stream { display:flex; flex-direction:column; gap:11px; animation:problemProfileFlow 9s linear infinite; }
         .problem-resume-card { display:flex; flex-direction:column; gap:8px; padding:11px 14px; border:1px solid rgba(10,10,15,0.07); background:rgba(255,255,255,0.78); box-shadow:0 14px 30px rgba(10,10,15,0.06); backdrop-filter:blur(4px); font-family:${T.mono}; }
         .problem-resume-card-top { display:flex; align-items:center; gap:10px; }
