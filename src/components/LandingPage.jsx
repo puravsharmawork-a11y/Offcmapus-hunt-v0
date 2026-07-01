@@ -371,7 +371,7 @@ function Problem({ mode }) {
     { type:'profile' },
     null,
     isStudent ? null : { type:'timer' },
-    null,
+    isStudent ? { type:'grid' } : { type:'progress' },
   ];
 
   // ── Random candidate profile cards for panel index 1 (Credential filter) ──
@@ -478,6 +478,74 @@ function Problem({ mode }) {
       </div>
     );
   };
+
+  // ── GitHub grid component (candidate panel 4) ──
+  function GitHubGrid() {
+    const COLS = 15, ROWS = 7;
+    const cells = React.useMemo(() =>
+      Array.from({length: ROWS * COLS}, () =>
+        Math.random() > 0.35 ? Math.floor(Math.random()*3)+1 : 0
+      ), []);
+    const total = ROWS * COLS;
+    return (
+      <div className="problem-motion problem-motion-grid" aria-hidden="true">
+        <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
+          {Array.from({length:ROWS}, (_, r) => (
+            <div key={r} style={{ display:'flex', gap:3 }}>
+              {Array.from({length:COLS}, (_, c) => {
+                const idx = r * COLS + c;
+                const intensity = cells[idx];
+                const delay = (idx / total) * 4;
+                const bg = intensity === 3 ? '#1A7A4A'
+                         : intensity === 2 ? '#2EAD6A'
+                         : intensity === 1 ? 'rgba(46,173,106,0.45)'
+                         : 'rgba(10,10,15,0.06)';
+                return (
+                  <div
+                    key={c}
+                    className="grid-cell"
+                    style={{ width:10, height:10, borderRadius:2, background:bg, animationDelay:`${delay.toFixed(2)}s` }}
+                  />
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div style={{ fontFamily:T.mono, fontSize:9, color:'rgba(10,10,15,0.22)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:10 }}>
+          147 contributions · unseen
+        </div>
+      </div>
+    );
+  }
+
+  // ── Progress reset component (startup panel 4) ──
+  function ProgressReset() {
+    const stages = ['Screening…','Shortlisting…','Interviewing…'];
+    const [stage, setStage] = React.useState(0);
+    React.useEffect(() => {
+      const t = setInterval(() => setStage(s => (s+1) % stages.length), 1600);
+      return () => clearInterval(t);
+    }, []);
+    return (
+      <div className="problem-motion problem-motion-progress" aria-hidden="true">
+        <div style={{ width:'100%', maxWidth:200 }}>
+          <div style={{ fontFamily:T.mono, fontSize:9, color:'rgba(10,10,15,0.30)', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:7, height:14, transition:'opacity 0.3s' }}>
+            {stages[stage]}
+          </div>
+          <div style={{ height:3, background:'rgba(10,10,15,0.07)', borderRadius:2, overflow:'hidden' }}>
+            <div className="progress-bar-fill" style={{ height:'100%', borderRadius:2, background:'rgba(10,10,15,0.25)' }}/>
+          </div>
+          <div className="progress-reset-label" style={{ fontFamily:T.mono, fontSize:9, color:'rgba(214,40,40,0.55)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:6 }}>
+            starting over
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (motion.type === 'grid') return <GitHubGrid/>;
+  if (motion.type === 'progress') return <ProgressReset/>;
+
   const problemBoxes = isStudent
     ? [
         {
@@ -561,6 +629,55 @@ function Problem({ mode }) {
         @keyframes timerSecond { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
         @keyframes timerMinute { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
         @keyframes timerSweep  { from{stroke-dashoffset:276.5} to{stroke-dashoffset:0} }
+
+        /* Panel 4 candidate — GitHub grid going dark */
+        @keyframes cellDim {
+          0%,40%   { opacity:1; filter:saturate(1); }
+          60%,100% { opacity:0.12; filter:saturate(0); }
+        }
+        @keyframes cellRevive {
+          0%,5%    { opacity:0.12; filter:saturate(0); }
+          20%,100% { opacity:1; filter:saturate(1); }
+        }
+        .problem-motion-grid {
+          position:absolute!important; left:0; right:0; bottom:74px;
+          z-index:0; pointer-events:none;
+          display:flex; flex-direction:column; align-items:center; gap:0;
+        }
+        .grid-cell {
+          animation: cellDim 5s ease-in-out infinite alternate;
+        }
+
+        /* Panel 4 startup — progress bar reset */
+        @keyframes progressFill {
+          0%           { width:0%;   opacity:1; }
+          72%          { width:90%;  opacity:1; }
+          80%          { width:90%;  opacity:1; }
+          88%,100%     { width:0%;   opacity:0.5; }
+        }
+        @keyframes progressReset {
+          0%,74%   { opacity:0; transform:translateY(4px); }
+          82%,92%  { opacity:1; transform:translateY(0); }
+          100%     { opacity:0; transform:translateY(-2px); }
+        }
+        @keyframes stageLabel {
+          0%,5%    { content:''; }
+          6%,29%   { opacity:1; }
+          30%,59%  { opacity:1; }
+          60%,79%  { opacity:1; }
+          80%,100% { opacity:0; }
+        }
+        .problem-motion-progress {
+          position:absolute!important; left:26px; right:26px; bottom:74px;
+          z-index:0; pointer-events:none;
+          display:flex; flex-direction:column; align-items:flex-start;
+        }
+        .progress-bar-fill {
+          animation: progressFill 5s cubic-bezier(0.4,0,0.2,1) infinite;
+        }
+        .progress-reset-label {
+          animation: progressReset 5s ease-in-out infinite;
+        }
         @keyframes problemProfileFlow { from{transform:translateY(0)} to{transform:translateY(-50%)} }
         .problem-motion { position:absolute!important; inset:70px 22px 86px; z-index:0!important; pointer-events:none; overflow:hidden; opacity:0.95; }
         .problem-motion-pile { inset:68px 26px 44%; -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); }
