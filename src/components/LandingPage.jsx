@@ -339,6 +339,87 @@ const ProblemIcons = {
 };
 
 // ─── PROBLEM PANEL 4 ANIMATIONS (top-level so hooks work) ───────────────────
+const PROFILE_CARDS = [
+  { name:'Aditi Rao',     role:'Frontend Engineer'  },
+  { name:'Mohit Verma',   role:'Backend Developer'  },
+  { name:'Sana Iqbal',    role:'Data Analyst'       },
+  { name:'Kabir Anand',   role:'ML Engineer'        },
+  { name:'Neha Joshi',    role:'Product Designer'   },
+  { name:'Yusuf Sheikh',  role:'DevOps Intern'      },
+];
+
+function problemPanelMotion(motion) {
+  if (!motion) return null;
+
+  if (motion.type === 'pile') {
+    const rows = [...motion.rows, ...motion.rows, ...motion.rows];
+    return (
+      <div className="problem-motion problem-motion-pile" aria-hidden="true">
+        <div className="problem-pile-stream">
+          {rows.map((row, idx) => (
+            <div key={idx} className="problem-profile-pill">
+              <span className="problem-pill-icon">{String(idx + 1).padStart(2, '0')}</span>
+              <span className="problem-pill-copy"><strong>{row}</strong><small>{idx % 2 === 0 ? 'NO SIGNAL FOUND' : 'WAITING IN STACK'}</small></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (motion.type === 'profile') {
+    const cards = [...PROFILE_CARDS, ...PROFILE_CARDS, ...PROFILE_CARDS];
+    return (
+      <div className="problem-motion problem-motion-profile" aria-hidden="true">
+        <div className="problem-profile-stream">
+          {cards.map((c, idx) => (
+            <div key={idx} className="problem-resume-card">
+              <span className="problem-resume-avatar">{c.name.split(' ').map(n=>n[0]).join('')}</span>
+              <span className="problem-resume-namewrap">
+                <strong>{c.name}</strong>
+                <small>{c.role}</small>
+              </span>
+              <span className="problem-resume-right">
+                <span className="problem-resume-no">#{String(idx % PROFILE_CARDS.length + 1).padStart(3,'0')}</span>
+                <span className="problem-resume-status">⏳ Pending</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (motion.type === 'timer') {
+    return (
+      <div className="problem-motion problem-motion-timer" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 4px 12px rgba(10,10,15,0.14)) drop-shadow(0 1px 3px rgba(10,10,15,0.10))' }}>
+          <circle cx="60" cy="64" r="44" fill="white" stroke="rgba(10,10,15,0.10)" strokeWidth="1.5"/>
+          <circle cx="60" cy="64" r="44" stroke="rgba(10,10,15,0.14)" strokeWidth="1.5" strokeDasharray="276.5" strokeDashoffset="276.5" strokeLinecap="round" transform="rotate(-90 60 64)" style={{ animation:'timerSweep 8s linear infinite' }}/>
+          {Array.from({length:12},(_,k)=>{
+            const a=(k/12)*Math.PI*2-Math.PI/2, r1=k%3===0?35:38, r2=42;
+            return <line key={k} x1={60+r1*Math.cos(a)} y1={64+r1*Math.sin(a)} x2={60+r2*Math.cos(a)} y2={64+r2*Math.sin(a)} stroke="rgba(10,10,15,0.18)" strokeWidth={k%3===0?1.5:0.8}/>;
+          })}
+          <rect x="54" y="14" width="12" height="5" rx="2" fill="rgba(10,10,15,0.10)"/>
+          <rect x="57" y="19" width="6" height="3" rx="1" fill="rgba(10,10,15,0.08)"/>
+          <rect x="102" y="46" width="6" height="3" rx="1.5" fill="rgba(10,10,15,0.08)"/>
+          <line x1="60" y1="64" x2="60" y2="36" stroke="rgba(10,10,15,0.35)" strokeWidth="1.5" strokeLinecap="round" style={{ transformOrigin:'60px 64px', animation:'timerMinute 8s linear infinite' }}/>
+          <line x1="60" y1="64" x2="60" y2="26" stroke="rgba(10,10,15,0.65)" strokeWidth="1" strokeLinecap="round" style={{ transformOrigin:'60px 64px', animation:'timerSecond 1.6s linear infinite' }}/>
+          <circle cx="60" cy="64" r="2.5" fill="rgba(10,10,15,0.45)"/>
+        </svg>
+        <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:9, color:'rgba(10,10,15,0.25)', letterSpacing:'0.14em', textTransform:'uppercase' }}>
+          screening…
+        </div>
+      </div>
+    );
+  }
+
+  if (motion.type === 'grid') return <GitHubGrid/>;
+  if (motion.type === 'progress') return <ProgressReset/>;
+  return null;
+}
+
+
 function GitHubGrid() {
   const COLS = 15, ROWS = 7;
   const cells = React.useMemo(() =>
@@ -436,113 +517,8 @@ function Problem({ mode }) {
   ];
 
   // ── Random candidate profile cards for panel index 1 (Credential filter) ──
-  const PROFILE_CARDS = [
-    { name:'Aditi Rao',     role:'Frontend Engineer',     tag:'Tier-3 college',  meta:'CGPA 7.4 · 2 yrs exp' },
-    { name:'Mohit Verma',   role:'Backend Developer',     tag:'No referral',     meta:'CGPA 8.1 · 1 yr exp' },
-    { name:'Sana Iqbal',    role:'Data Analyst',          tag:'Unlisted college',meta:'CGPA 7.9 · Fresher' },
-    { name:'Kabir Anand',   role:'ML Engineer',           tag:'Tier-2 college',  meta:'CGPA 8.6 · 6 mo exp' },
-    { name:'Neha Joshi',    role:'Product Designer',      tag:'Career switcher', meta:'CGPA 7.2 · Fresher' },
-    { name:'Yusuf Sheikh',  role:'DevOps Intern',         tag:'No LinkedIn',     meta:'CGPA 7.7 · 3 mo exp' },
-  ];
 
-  const renderProblemPanelMotion = (i) => {
-    const motion = panelMotions[i];
-    if (!motion) return null;
-
-    if (motion.type === 'pile') {
-      const rows = [...motion.rows, ...motion.rows, ...motion.rows];
-      return (
-        <div className="problem-motion problem-motion-pile" aria-hidden="true">
-          <div className="problem-pile-stream">
-            {rows.map((row, idx) => (
-              <div key={idx} className="problem-profile-pill">
-                <span className="problem-pill-icon">{String(idx + 1).padStart(2, '0')}</span>
-                <span className="problem-pill-copy"><strong>{row}</strong><small>{idx % 2 === 0 ? 'NO SIGNAL FOUND' : 'WAITING IN STACK'}</small></span>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    if (motion.type === 'profile') {
-      const cards = [...PROFILE_CARDS, ...PROFILE_CARDS, ...PROFILE_CARDS];
-      return (
-        <div className="problem-motion problem-motion-profile" aria-hidden="true">
-          <div className="problem-profile-stream">
-            {cards.map((c, idx) => (
-              <div key={idx} className="problem-resume-card">
-                <span className="problem-resume-avatar">{c.name.split(' ').map(n=>n[0]).join('')}</span>
-                <span className="problem-resume-namewrap">
-                  <strong>{c.name}</strong>
-                  <small>{c.role}</small>
-                </span>
-                <span className="problem-resume-right">
-                  <span className="problem-resume-no">#{String(idx % PROFILE_CARDS.length + 1).padStart(3,'0')}</span>
-                  <span className="problem-resume-status">⏳ Pending</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    // timer — minimal stopwatch for "Weeks lost" (startup only)
-    return (
-      <div className="problem-motion problem-motion-timer" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 4px 12px rgba(10,10,15,0.14)) drop-shadow(0 1px 3px rgba(10,10,15,0.10))' }}>
-          {/* white clock face */}
-          <circle cx="60" cy="64" r="44" fill="white" stroke="rgba(10,10,15,0.10)" strokeWidth="1.5"/>
-          {/* sweep arc */}
-          <circle cx="60" cy="64" r="44"
-            stroke="rgba(10,10,15,0.14)" strokeWidth="1.5"
-            strokeDasharray="276.5" strokeDashoffset="276.5"
-            strokeLinecap="round"
-            transform="rotate(-90 60 64)"
-            style={{ animation:'timerSweep 8s linear infinite' }}
-          />
-          {/* tick marks */}
-          {Array.from({length:12},(_,k)=>{
-            const a = (k/12)*Math.PI*2 - Math.PI/2;
-            const r1 = k%3===0 ? 35 : 38;
-            const r2 = 42;
-            return (
-              <line key={k}
-                x1={60+r1*Math.cos(a)} y1={64+r1*Math.sin(a)}
-                x2={60+r2*Math.cos(a)} y2={64+r2*Math.sin(a)}
-                stroke="rgba(10,10,15,0.18)" strokeWidth={k%3===0?1.5:0.8}
-              />
-            );
-          })}
-          {/* crown */}
-          <rect x="54" y="14" width="12" height="5" rx="2" fill="rgba(10,10,15,0.10)"/>
-          <rect x="57" y="19" width="6" height="3" rx="1" fill="rgba(10,10,15,0.08)"/>
-          {/* side button */}
-          <rect x="102" y="46" width="6" height="3" rx="1.5" fill="rgba(10,10,15,0.08)"/>
-          {/* minute hand */}
-          <line x1="60" y1="64" x2="60" y2="36"
-            stroke="rgba(10,10,15,0.35)" strokeWidth="1.5" strokeLinecap="round"
-            style={{ transformOrigin:'60px 64px', animation:'timerMinute 8s linear infinite' }}
-          />
-          {/* second hand */}
-          <line x1="60" y1="64" x2="60" y2="26"
-            stroke="rgba(10,10,15,0.65)" strokeWidth="1" strokeLinecap="round"
-            style={{ transformOrigin:'60px 64px', animation:'timerSecond 1.6s linear infinite' }}
-          />
-          {/* centre dot */}
-          <circle cx="60" cy="64" r="2.5" fill="rgba(10,10,15,0.45)"/>
-        </svg>
-        <div style={{ fontFamily:T.mono, fontSize:9, color:'rgba(10,10,15,0.25)', letterSpacing:'0.14em', textTransform:'uppercase' }}>
-          screening…
-        </div>
-      </div>
-    );
-  };
-
-  if (motion.type === 'grid') return <GitHubGrid/>;
-  if (motion.type === 'progress') return <ProgressReset/>;
-
+  const renderProblemPanelMotion = (i) => problemPanelMotion(panelMotions[i]);
   const problemBoxes = isStudent
     ? [
         {
