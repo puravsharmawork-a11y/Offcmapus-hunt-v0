@@ -338,6 +338,67 @@ const ProblemIcons = {
   Shrug:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M4 14c0-3 2-5 5-5s5 2 5 5" stroke="currentColor" strokeWidth="1.2"/><line x1="1" y1="9" x2="4" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="17" y1="9" x2="14" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
 };
 
+// ─── PROBLEM PANEL 4 ANIMATIONS (top-level so hooks work) ───────────────────
+function GitHubGrid() {
+  const COLS = 15, ROWS = 7;
+  const cells = React.useMemo(() =>
+    Array.from({length: ROWS * COLS}, () =>
+      Math.random() > 0.35 ? Math.floor(Math.random()*3)+1 : 0
+    ), []);
+  const total = ROWS * COLS;
+  return (
+    <div className="problem-motion problem-motion-grid" aria-hidden="true">
+      <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
+        {Array.from({length:ROWS}, (_, r) => (
+          <div key={r} style={{ display:'flex', gap:3 }}>
+            {Array.from({length:COLS}, (_, c) => {
+              const idx = r * COLS + c;
+              const intensity = cells[idx];
+              const delay = (idx / total) * 4;
+              const bg = intensity === 3 ? '#1A7A4A'
+                       : intensity === 2 ? '#2EAD6A'
+                       : intensity === 1 ? 'rgba(46,173,106,0.45)'
+                       : 'rgba(10,10,15,0.06)';
+              return (
+                <div key={c} className="grid-cell"
+                  style={{ width:10, height:10, borderRadius:2, background:bg, animationDelay:`${delay.toFixed(2)}s` }}
+                />
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <div style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:9, color:'rgba(10,10,15,0.22)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:10 }}>
+        147 contributions · unseen
+      </div>
+    </div>
+  );
+}
+
+function ProgressReset() {
+  const stages = ['Screening…','Shortlisting…','Interviewing…'];
+  const [stage, setStage] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setStage(s => (s+1) % stages.length), 1600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="problem-motion problem-motion-progress" aria-hidden="true">
+      <div style={{ width:'100%', maxWidth:200 }}>
+        <div style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:9, color:'rgba(10,10,15,0.30)', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:7, height:14, transition:'opacity 0.3s' }}>
+          {stages[stage]}
+        </div>
+        <div style={{ height:3, background:'rgba(10,10,15,0.07)', borderRadius:2, overflow:'hidden' }}>
+          <div className="progress-bar-fill" style={{ height:'100%', borderRadius:2, background:'rgba(10,10,15,0.25)' }}/>
+        </div>
+        <div className="progress-reset-label" style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:9, color:'rgba(214,40,40,0.55)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:6 }}>
+          starting over
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Problem({ mode }) {
   const isStudent = mode === 'candidate';
 
@@ -478,70 +539,6 @@ function Problem({ mode }) {
       </div>
     );
   };
-
-  // ── GitHub grid component (candidate panel 4) ──
-  function GitHubGrid() {
-    const COLS = 15, ROWS = 7;
-    const cells = React.useMemo(() =>
-      Array.from({length: ROWS * COLS}, () =>
-        Math.random() > 0.35 ? Math.floor(Math.random()*3)+1 : 0
-      ), []);
-    const total = ROWS * COLS;
-    return (
-      <div className="problem-motion problem-motion-grid" aria-hidden="true">
-        <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
-          {Array.from({length:ROWS}, (_, r) => (
-            <div key={r} style={{ display:'flex', gap:3 }}>
-              {Array.from({length:COLS}, (_, c) => {
-                const idx = r * COLS + c;
-                const intensity = cells[idx];
-                const delay = (idx / total) * 4;
-                const bg = intensity === 3 ? '#1A7A4A'
-                         : intensity === 2 ? '#2EAD6A'
-                         : intensity === 1 ? 'rgba(46,173,106,0.45)'
-                         : 'rgba(10,10,15,0.06)';
-                return (
-                  <div
-                    key={c}
-                    className="grid-cell"
-                    style={{ width:10, height:10, borderRadius:2, background:bg, animationDelay:`${delay.toFixed(2)}s` }}
-                  />
-                );
-              })}
-            </div>
-          ))}
-        </div>
-        <div style={{ fontFamily:T.mono, fontSize:9, color:'rgba(10,10,15,0.22)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:10 }}>
-          147 contributions · unseen
-        </div>
-      </div>
-    );
-  }
-
-  // ── Progress reset component (startup panel 4) ──
-  function ProgressReset() {
-    const stages = ['Screening…','Shortlisting…','Interviewing…'];
-    const [stage, setStage] = React.useState(0);
-    React.useEffect(() => {
-      const t = setInterval(() => setStage(s => (s+1) % stages.length), 1600);
-      return () => clearInterval(t);
-    }, []);
-    return (
-      <div className="problem-motion problem-motion-progress" aria-hidden="true">
-        <div style={{ width:'100%', maxWidth:200 }}>
-          <div style={{ fontFamily:T.mono, fontSize:9, color:'rgba(10,10,15,0.30)', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:7, height:14, transition:'opacity 0.3s' }}>
-            {stages[stage]}
-          </div>
-          <div style={{ height:3, background:'rgba(10,10,15,0.07)', borderRadius:2, overflow:'hidden' }}>
-            <div className="progress-bar-fill" style={{ height:'100%', borderRadius:2, background:'rgba(10,10,15,0.25)' }}/>
-          </div>
-          <div className="progress-reset-label" style={{ fontFamily:T.mono, fontSize:9, color:'rgba(214,40,40,0.55)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:6 }}>
-            starting over
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   if (motion.type === 'grid') return <GitHubGrid/>;
   if (motion.type === 'progress') return <ProgressReset/>;
