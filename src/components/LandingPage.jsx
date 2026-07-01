@@ -703,7 +703,7 @@ function Problem({ mode }) {
         }
 
         /* Panel 3 — Silent rejection: smooth sine wave */
-        .problem-motion-timer { position:absolute!important; left:0; right:0; bottom:50px; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; opacity:0.7; }
+        .problem-motion-timer { position:absolute!important; left:0; right:0; bottom:44px; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; opacity:0.7; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
@@ -761,8 +761,8 @@ function Problem({ mode }) {
             key={title}
             className="problem-box-card"
             style={{
-              minHeight:(i === 1 || i === 2) ? 440 : 500,
-              padding: i === 3 ? '0' : '30px 26px 28px',
+              minHeight:(i === 1 || i === 2) ? 240 : 320,
+              padding: i === 3 ? '0' : '20px 20px 18px',
               borderRight:i === 3 ? 'none' : `1px solid ${T.rule}`,
               borderBottom:i === 1 ? `1px solid ${T.rule}` : 'none',
               position:'relative',
@@ -776,27 +776,27 @@ function Problem({ mode }) {
             }}
           >
             {renderProblemPanelMotion(i)}
-            <div style={{ padding: i === 3 ? '30px 26px 28px' : '0' }}>
-            <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:44 }}>
+            <div style={{ padding: i === 3 ? '20px 20px 18px' : '0' }}>
+            <div style={{ fontSize:9, color:T.blue, textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:22 }}>
               {kicker}
             </div>
             {!(i === 1 || i === 2) && (
-              <div style={{ position: i === 3 ? 'static' : 'absolute', top:28, right:26, width:32, height:32, display:'flex', alignItems:'center', justifyContent: i === 3 ? 'flex-start' : 'center', color:T.blue, marginBottom: i === 3 ? 16 : 0 }}>
+              <div style={{ position: i === 3 ? 'static' : 'absolute', top:18, right:18, width:24, height:24, display:'flex', alignItems:'center', justifyContent: i === 3 ? 'flex-start' : 'center', color:T.blue, marginBottom: i === 3 ? 10 : 0 }}>
                 <Icon/>
               </div>
             )}
-            <h3 style={{ fontFamily:T.display, fontSize:'clamp(22px,2.2vw,30px)', lineHeight:1.08, letterSpacing:'-0.03em', fontWeight:500, color:T.ink, margin:'0 0 14px' }}>
+            <h3 style={{ fontFamily:T.display, fontSize:'clamp(16px,1.6vw,22px)', lineHeight:1.1, letterSpacing:'-0.02em', fontWeight:500, color:T.ink, margin:'0 0 8px' }}>
               {title}
             </h3>
-            <p style={{ fontFamily:T.mono, fontSize:12.5, lineHeight:1.65, color:T.ink2, margin:0, maxWidth:300, paddingBottom:(i === 1) ? 92 : (i === 2 && isStudent) ? 92 : 0 }}>
+            <p style={{ fontFamily:T.mono, fontSize:11, lineHeight:1.55, color:T.ink2, margin:0, maxWidth:260, paddingBottom:(i === 1) ? 60 : (i === 2 && isStudent) ? 60 : 0 }}>
               {body}
             </p>
             {/* Panel 0 inline chips */}
             {i === 0 && (
-              <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
+              <div style={{ marginTop:10, display:'flex', flexDirection:'column', gap:4 }}>
                 {chips.map((chip, j) => (
-                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:7, fontFamily:T.mono, fontSize:9.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
-                    <span style={{ width:4, height:4, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
+                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:6, fontFamily:T.mono, fontSize:8.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
+                    <span style={{ width:3, height:3, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
                     {chip}
                   </div>
                 ))}
@@ -804,10 +804,10 @@ function Problem({ mode }) {
             )}
             {/* Panel 3 inline chips */}
             {i === 3 && (
-              <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
+              <div style={{ marginTop:10, display:'flex', flexDirection:'column', gap:4 }}>
                 {chips.map((chip, j) => (
-                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:7, fontFamily:T.mono, fontSize:9.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
-                    <span style={{ width:4, height:4, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
+                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:6, fontFamily:T.mono, fontSize:8.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
+                    <span style={{ width:3, height:3, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
                     {chip}
                   </div>
                 ))}
@@ -815,29 +815,25 @@ function Problem({ mode }) {
             )}
             {/* Startup panel 2 (Weeks lost) — chips inline under body, above clock */}
             {i === 2 && !isStudent && (
-              <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
+              <div style={{ marginTop:10, display:'flex', flexDirection:'column', gap:4 }}>
                 {chips.map((chip, j) => (
-                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:7, fontFamily:T.mono, fontSize:9.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
-                    <span style={{ width:4, height:4, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
+                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:6, fontFamily:T.mono, fontSize:8.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
+                    <span style={{ width:3, height:3, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
                     {chip}
                   </div>
                 ))}
               </div>
             )}
-            <div style={{ position: i === 3 ? 'static' : 'absolute', left:26, right:26, bottom:26, display:'flex', flexDirection:'column', gap:11, marginTop: i === 3 ? 0 : 0 }}>
+            <div style={{ position: i === 3 ? 'static' : 'absolute', left:20, right:20, bottom:18, display:'flex', flexDirection:'column', gap:7 }}>
               {(i !== 0 && i !== 3 && !(i === 2 && !isStudent)) && chips.map((chip, j) => (
                 <div
                   key={chip}
                   className="problem-chip-row"
                   style={{
-                    display:'flex',
-                    alignItems:'center',
-                    gap:9,
+                    display:'flex', alignItems:'center', gap:7,
                     color:j === 0 ? T.ink : 'rgba(42,42,53,0.48)',
-                    fontFamily:T.mono,
-                    fontSize:9.5,
-                    textTransform:'uppercase',
-                    letterSpacing:'0.06em',
+                    fontFamily:T.mono, fontSize:8.5,
+                    textTransform:'uppercase', letterSpacing:'0.06em',
                   }}
                 >
                   {!(i === 1 || i === 2) && (
