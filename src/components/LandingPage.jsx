@@ -430,7 +430,7 @@ function Problem({ mode }) {
     // timer — minimal stopwatch for "Weeks lost" (startup only)
     return (
       <div className="problem-motion problem-motion-timer" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 120 120" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 4px 12px rgba(10,10,15,0.14)) drop-shadow(0 1px 3px rgba(10,10,15,0.10))' }}>
           {/* white clock face */}
           <circle cx="60" cy="64" r="44" fill="white" stroke="rgba(10,10,15,0.10)" strokeWidth="1.5"/>
           {/* sweep arc */}
@@ -581,10 +581,10 @@ function Problem({ mode }) {
         .problem-resume-card {
           display:flex; align-items:center; gap:10px;
           padding:9px 12px;
-          border:1px solid rgba(10,10,15,0.07);
+          border:1px solid rgba(10,10,15,0.06);
           border-radius:10px;
-          background:rgba(255,255,255,0.82);
-          box-shadow:0 2px 10px rgba(10,10,15,0.05);
+          background:rgba(255,255,255,0.92);
+          box-shadow:0 2px 0 rgba(10,10,15,0.06), 0 6px 16px rgba(10,10,15,0.10), 0 1px 3px rgba(10,10,15,0.08);
           font-family:${T.mono};
           width:100%;
         }
@@ -672,7 +672,7 @@ function Problem({ mode }) {
             className="problem-box-card"
             style={{
               minHeight:(i === 1 || i === 2) ? 440 : 500,
-              padding:'30px 26px 28px',
+              padding: i === 3 ? '0' : '30px 26px 28px',
               borderRight:i === 3 ? 'none' : `1px solid ${T.rule}`,
               borderBottom:i === 1 ? `1px solid ${T.rule}` : 'none',
               position:'relative',
@@ -680,14 +680,18 @@ function Problem({ mode }) {
               background:i % 2 === 1 ? 'rgba(255,255,255,0.16)' : 'transparent',
               gridColumn:i === 0 ? 1 : i === 3 ? 3 : 2,
               gridRow:i === 0 || i === 3 ? '1 / span 2' : 'auto',
+              display: i === 3 ? 'flex' : 'block',
+              flexDirection: i === 3 ? 'column' : undefined,
+              justifyContent: i === 3 ? 'flex-end' : undefined,
             }}
           >
             {renderProblemPanelMotion(i)}
+            <div style={{ padding: i === 3 ? '30px 26px 28px' : '0' }}>
             <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:T.mono, marginBottom:44 }}>
               {kicker}
             </div>
             {!(i === 1 || i === 2) && (
-              <div style={{ position:'absolute', top:28, right:26, width:32, height:32, display:'flex', alignItems:'center', justifyContent:'center', color:T.blue }}>
+              <div style={{ position: i === 3 ? 'static' : 'absolute', top:28, right:26, width:32, height:32, display:'flex', alignItems:'center', justifyContent: i === 3 ? 'flex-start' : 'center', color:T.blue, marginBottom: i === 3 ? 16 : 0 }}>
                 <Icon/>
               </div>
             )}
@@ -708,6 +712,17 @@ function Problem({ mode }) {
                 ))}
               </div>
             )}
+            {/* Panel 3 inline chips */}
+            {i === 3 && (
+              <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
+                {chips.map((chip, j) => (
+                  <div key={chip} style={{ display:'flex', alignItems:'center', gap:7, fontFamily:T.mono, fontSize:9.5, textTransform:'uppercase', letterSpacing:'0.07em', color: j===0 ? T.ink : 'rgba(42,42,53,0.45)' }}>
+                    <span style={{ width:4, height:4, borderRadius:'50%', background: j===0 ? T.ink : 'rgba(42,42,53,0.3)', flexShrink:0, display:'inline-block' }}/>
+                    {chip}
+                  </div>
+                ))}
+              </div>
+            )}
             {/* Startup panel 2 (Weeks lost) — chips inline under body, above clock */}
             {i === 2 && !isStudent && (
               <div style={{ marginTop:14, display:'flex', flexDirection:'column', gap:6 }}>
@@ -719,8 +734,8 @@ function Problem({ mode }) {
                 ))}
               </div>
             )}
-            <div style={{ position:'absolute', left:26, right:26, bottom:26, display:'flex', flexDirection:'column', gap:11 }}>
-              {(i !== 0 && !(i === 2 && !isStudent)) && chips.map((chip, j) => (
+            <div style={{ position: i === 3 ? 'static' : 'absolute', left:26, right:26, bottom:26, display:'flex', flexDirection:'column', gap:11, marginTop: i === 3 ? 0 : 0 }}>
+              {(i !== 0 && i !== 3 && !(i === 2 && !isStudent)) && chips.map((chip, j) => (
                 <div
                   key={chip}
                   className="problem-chip-row"
@@ -741,6 +756,7 @@ function Problem({ mode }) {
                   <span>{chip}</span>
                 </div>
               ))}
+            </div>
             </div>
           </div>
         ))}
