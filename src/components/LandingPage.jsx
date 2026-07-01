@@ -368,15 +368,26 @@ function Problem({ mode }) {
   const icons = isStudent ? studentIcons : startupFloatingIcons;
   const iconColors = ['#1A35E8', '#0F8B8D', '#7C4DFF', '#C2410C', '#D62828', '#6A4C93'];
   const panelMotions = [
-    { type:'pile', rows:['PROFILE REVIEWED','RESUME RECEIVED','APPLICATION #247','PORTFOLIO ATTACHED'] },
+    { type:'profile' },
     null,
     { type:'reject', logos:['G','S','N','F','L','C','A'] },
     null,
   ];
 
+  // ── Random candidate profile cards for panel index 1 (Credential filter) ──
+  const PROFILE_CARDS = [
+    { name:'Aditi Rao',     role:'Frontend Engineer',     tag:'Tier-3 college',  meta:'CGPA 7.4 · 2 yrs exp' },
+    { name:'Mohit Verma',   role:'Backend Developer',     tag:'No referral',     meta:'CGPA 8.1 · 1 yr exp' },
+    { name:'Sana Iqbal',    role:'Data Analyst',          tag:'Unlisted college',meta:'CGPA 7.9 · Fresher' },
+    { name:'Kabir Anand',   role:'ML Engineer',           tag:'Tier-2 college',  meta:'CGPA 8.6 · 6 mo exp' },
+    { name:'Neha Joshi',    role:'Product Designer',      tag:'Career switcher', meta:'CGPA 7.2 · Fresher' },
+    { name:'Yusuf Sheikh',  role:'DevOps Intern',         tag:'No LinkedIn',     meta:'CGPA 7.7 · 3 mo exp' },
+  ];
+
   const renderProblemPanelMotion = (i) => {
     const motion = panelMotions[i];
     if (!motion) return null;
+
     if (motion.type === 'pile') {
       const rows = [...motion.rows, ...motion.rows, ...motion.rows];
       return (
@@ -392,11 +403,48 @@ function Problem({ mode }) {
         </div>
       );
     }
+
+    if (motion.type === 'profile') {
+      const cards = [...PROFILE_CARDS, ...PROFILE_CARDS];
+      return (
+        <div className="problem-motion problem-motion-profile" aria-hidden="true">
+          <div className="problem-profile-stream">
+            {cards.map((c, idx) => (
+              <div key={idx} className="problem-resume-card">
+                <div className="problem-resume-card-top">
+                  <span className="problem-resume-avatar">{c.name.split(' ').map(n=>n[0]).join('')}</span>
+                  <span className="problem-resume-namewrap">
+                    <strong>{c.name}</strong>
+                    <small>{c.role}</small>
+                  </span>
+                  <span className="problem-resume-lock">⊘</span>
+                </div>
+                <div className="problem-resume-card-bottom">
+                  <span className="problem-resume-tag">{c.tag}</span>
+                  <span className="problem-resume-meta">{c.meta}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // reject — circular pills moving in a horizontal wave
     return (
       <div className="problem-motion problem-motion-reject" aria-hidden="true">
         <div className="problem-reject-line"/>
         {motion.logos.map((logo, idx) => (
-          <span key={logo} className="problem-reject-pill" style={{ animationDelay: (idx * 0.42) + 's' }}>{logo}</span>
+          <span
+            key={logo}
+            className="problem-reject-pill"
+            style={{
+              animationDelay: (idx * (4.2 / motion.logos.length)) + 's',
+              top: `calc(50% + ${Math.sin(idx * 1.15) * 34}px)`,
+            }}
+          >
+            {logo}
+          </span>
         ))}
       </div>
     );
@@ -485,6 +533,7 @@ function Problem({ mode }) {
         .problem-chip-row:nth-child(1){animation-delay:0.18s}.problem-chip-row:nth-child(2){animation-delay:0.28s}.problem-chip-row:nth-child(3){animation-delay:0.38s}
         @keyframes problemPileFlow { from{transform:translateY(-34%)} to{transform:translateY(0)} }
         @keyframes problemRejectWave { 0%{transform:translateX(180%) scale(0.86);color:rgba(10,10,15,0.24);border-color:rgba(10,10,15,0.08);background:rgba(255,255,255,0.62);box-shadow:0 8px 22px rgba(10,10,15,0.04)} 44%{color:rgba(10,10,15,0.34);border-color:rgba(10,10,15,0.10);background:rgba(255,255,255,0.78)} 52%{transform:translateX(0) scale(1);color:#D62828;border-color:rgba(214,40,40,0.22);background:rgba(255,255,255,0.94);box-shadow:0 12px 30px rgba(214,40,40,0.10)} 100%{transform:translateX(-180%) scale(0.92);color:#D62828;border-color:rgba(214,40,40,0.18);background:rgba(255,255,255,0.72);box-shadow:0 8px 22px rgba(214,40,40,0.06)} }
+        @keyframes problemProfileFlow { from{transform:translateY(-34%)} to{transform:translateY(0)} }
         .problem-motion { position:absolute!important; inset:70px 22px 86px; z-index:0!important; pointer-events:none; overflow:hidden; opacity:0.95; }
         .problem-motion-pile { inset:68px 26px 44%; -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); }
         .problem-pile-stream { display:flex; flex-direction:column; gap:12px; animation:problemPileFlow 8s linear infinite; }
@@ -493,9 +542,25 @@ function Problem({ mode }) {
         .problem-pill-copy { display:flex; flex-direction:column; gap:4px; text-align:left; min-width:0; }
         .problem-pill-copy strong { font-size:11px; letter-spacing:0.03em; color:rgba(10,10,15,0.56); white-space:nowrap; }
         .problem-pill-copy small { font-size:9px; color:rgba(42,42,53,0.28); letter-spacing:0.04em; white-space:nowrap; }
+
+        /* Panel 2 — Credential filter: candidate/resume cards drifting downward */
+        .problem-motion-profile { inset:68px 26px 44%; -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); mask-image:linear-gradient(180deg, #000 0%, #000 48%, transparent 100%); }
+        .problem-profile-stream { display:flex; flex-direction:column; gap:11px; animation:problemProfileFlow 9s linear infinite; }
+        .problem-resume-card { display:flex; flex-direction:column; gap:8px; padding:11px 14px; border:1px solid rgba(10,10,15,0.07); background:rgba(255,255,255,0.78); box-shadow:0 14px 30px rgba(10,10,15,0.06); backdrop-filter:blur(4px); font-family:${T.mono}; }
+        .problem-resume-card-top { display:flex; align-items:center; gap:10px; }
+        .problem-resume-avatar { width:26px; height:26px; flex:0 0 auto; border-radius:50%; background:rgba(194,65,12,0.10); border:1px solid rgba(194,65,12,0.22); color:#C2410C; font-size:9px; font-weight:700; display:flex; align-items:center; justify-content:center; letter-spacing:0.02em; }
+        .problem-resume-namewrap { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+        .problem-resume-namewrap strong { font-size:10.5px; color:rgba(10,10,15,0.62); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0.01em; }
+        .problem-resume-namewrap small { font-size:9px; color:rgba(42,42,53,0.36); white-space:nowrap; letter-spacing:0.02em; }
+        .problem-resume-lock { flex:0 0 auto; font-size:11px; color:rgba(214,40,40,0.45); }
+        .problem-resume-card-bottom { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:7px; border-top:1px dashed rgba(10,10,15,0.08); }
+        .problem-resume-tag { font-size:8.5px; padding:2px 7px; border:1px solid rgba(194,65,12,0.25); background:rgba(194,65,12,0.06); color:#C2410C; text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; }
+        .problem-resume-meta { font-size:8.5px; color:rgba(42,42,53,0.32); white-space:nowrap; letter-spacing:0.02em; }
+
+        /* Panel 3 — Silent rejection: circular pills moving in a wave */
         .problem-motion-reject { inset:36% 0 28%; display:flex; align-items:center; justify-content:center; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
         .problem-reject-line { position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(180deg, transparent, rgba(214,40,40,0.28), transparent); }
-        .problem-reject-pill { position:absolute; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid rgba(10,10,15,0.08); background:rgba(255,255,255,0.72); color:rgba(10,10,15,0.26); font-family:${T.display}; font-size:13px; font-weight:700; animation:problemRejectWave 4.2s linear infinite; }
+        .problem-reject-pill { position:absolute; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid rgba(10,10,15,0.08); background:rgba(255,255,255,0.72); color:rgba(10,10,15,0.26); font-family:${T.display}; font-size:13px; font-weight:700; animation:problemRejectWave 4.2s linear infinite; will-change:transform, top; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
