@@ -393,7 +393,7 @@ function problemPanelMotion(motion) {
   if (motion.type === 'timer') {
     return (
       <div className="problem-motion problem-motion-timer" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 4px 12px rgba(10,10,15,0.14)) drop-shadow(0 1px 3px rgba(10,10,15,0.10))' }}>
+        <svg viewBox="0 0 120 120" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 4px 14px rgba(10,10,15,0.14)) drop-shadow(0 1px 3px rgba(10,10,15,0.10))' }}>
           <circle cx="60" cy="64" r="44" fill="white" stroke="rgba(10,10,15,0.10)" strokeWidth="1.5"/>
           <circle cx="60" cy="64" r="44" stroke="rgba(10,10,15,0.14)" strokeWidth="1.5" strokeDasharray="276.5" strokeDashoffset="276.5" strokeLinecap="round" transform="rotate(-90 60 64)" style={{ animation:'timerSweep 8s linear infinite' }}/>
           {Array.from({length:12},(_,k)=>{
@@ -407,7 +407,7 @@ function problemPanelMotion(motion) {
           <line x1="60" y1="64" x2="60" y2="26" stroke="rgba(10,10,15,0.65)" strokeWidth="1" strokeLinecap="round" style={{ transformOrigin:'60px 64px', animation:'timerSecond 1.6s linear infinite' }}/>
           <circle cx="60" cy="64" r="2.5" fill="rgba(10,10,15,0.45)"/>
         </svg>
-        <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:9, color:'rgba(10,10,15,0.25)', letterSpacing:'0.14em', textTransform:'uppercase' }}>
+        <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:8, color:'rgba(10,10,15,0.20)', letterSpacing:'0.14em', textTransform:'uppercase', marginTop:5 }}>
           screening…
         </div>
       </div>
@@ -442,7 +442,13 @@ function GitHubGrid() {
                        : 'rgba(10,10,15,0.06)';
               return (
                 <div key={c} className="grid-cell"
-                  style={{ width:10, height:10, borderRadius:2, background:bg, animationDelay:`${delay.toFixed(2)}s` }}
+                  style={{
+                    width:10, height:10, borderRadius:2, background:bg,
+                    animationDelay:`${delay.toFixed(2)}s`,
+                    boxShadow: intensity > 0
+                      ? '0 1px 0 rgba(10,10,15,0.18), 0 2px 6px rgba(10,10,15,0.14), inset 0 1px 0 rgba(255,255,255,0.22)'
+                      : 'inset 0 1px 2px rgba(10,10,15,0.08)',
+                  }}
                 />
               );
             })}
@@ -465,14 +471,20 @@ function ProgressReset() {
   }, []);
   return (
     <div className="problem-motion problem-motion-progress" aria-hidden="true">
-      <div style={{ width:'100%', maxWidth:200 }}>
-        <div style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:9, color:'rgba(10,10,15,0.30)', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:7, height:14, transition:'opacity 0.3s' }}>
+      <div style={{ width:'100%' }}>
+        <div style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:9, color:'rgba(10,10,15,0.32)', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:10, height:14, transition:'opacity 0.3s' }}>
           {stages[stage]}
         </div>
-        <div style={{ height:3, background:'rgba(10,10,15,0.07)', borderRadius:2, overflow:'hidden' }}>
-          <div className="progress-bar-fill" style={{ height:'100%', borderRadius:2, background:'rgba(10,10,15,0.25)' }}/>
+        {/* track */}
+        <div style={{ height:6, background:'rgba(10,10,15,0.06)', borderRadius:4, overflow:'hidden', boxShadow:'inset 0 1px 3px rgba(10,10,15,0.10)' }}>
+          {/* fill */}
+          <div className="progress-bar-fill" style={{
+            height:'100%', borderRadius:4,
+            background:'rgba(255,255,255,0.95)',
+            boxShadow:'0 2px 8px rgba(10,10,15,0.18), 0 1px 3px rgba(10,10,15,0.12), inset 0 1px 0 rgba(255,255,255,0.6)',
+          }}/>
         </div>
-        <div className="progress-reset-label" style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:9, color:'rgba(214,40,40,0.55)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:6 }}>
+        <div className="progress-reset-label" style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:8.5, color:'rgba(214,40,40,0.55)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:8 }}>
           starting over
         </div>
       </div>
@@ -613,7 +625,7 @@ function Problem({ mode }) {
           20%,100% { opacity:1; filter:saturate(1); }
         }
         .problem-motion-grid {
-          position:absolute!important; left:0; right:0; bottom:74px;
+          position:absolute!important; left:0; right:0; bottom:52px;
           z-index:0; pointer-events:none;
           display:flex; flex-direction:column; align-items:center; gap:0;
         }
@@ -641,7 +653,7 @@ function Problem({ mode }) {
           80%,100% { opacity:0; }
         }
         .problem-motion-progress {
-          position:absolute!important; left:26px; right:26px; bottom:74px;
+          position:absolute!important; left:20px; right:20px; bottom:52px;
           z-index:0; pointer-events:none;
           display:flex; flex-direction:column; align-items:flex-start;
         }
@@ -703,7 +715,7 @@ function Problem({ mode }) {
         }
 
         /* Panel 3 — Silent rejection: smooth sine wave */
-        .problem-motion-timer { position:absolute!important; left:0; right:0; bottom:44px; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; opacity:0.7; }
+        .problem-motion-timer { position:absolute!important; top:16px; right:16px; left:auto; bottom:auto; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:4px; opacity:0.65; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
