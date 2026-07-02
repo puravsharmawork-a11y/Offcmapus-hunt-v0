@@ -1928,33 +1928,33 @@ function HuntScore() {
           <div className="hunt-reveal-scale" style={{ transform:`scale(${scale})`, transition:'transform 0.12s linear', marginBottom:36, flexShrink:0 }}>
             <div style={{ position:'relative', width:200, height:200, display:'flex', alignItems:'center', justifyContent:'center' }}>
               <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible' }} viewBox="0 0 200 200">
-                <rect x="1" y="1" width="198" height="198" fill="rgba(255,255,255,0.03)" stroke={D.blue} strokeWidth="1.5"/>
-                <rect x="14" y="14" width="172" height="172" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="0.5" strokeOpacity="0.5"/>
-                {[
-                  'M 100 1 L 100 34',   'M 100 166 L 100 199',
-                  'M 1 100 L 34 100',   'M 166 100 L 199 100',
-                  'M 14 14 L 46 46',    'M 186 14 L 154 46',
-                  'M 14 186 L 46 154',  'M 186 186 L 154 154',
-                  'M 100 34 L 100 60',  'M 100 140 L 100 166',
-                  'M 34 100 L 60 100',  'M 140 100 L 166 100',
-                ].map((d, i) => (
-                  <path key={i} d={d} fill="none" stroke={i % 2 === 0 ? D.blue : '#F2F0E8'} strokeWidth="1"
-                    strokeDasharray="6 4"
-                    style={{ animation:`chipDash ${2 + i*0.25}s linear infinite`, animationDelay:`${i*0.15}s` }}/>
-                ))}
-                {[[14,14],[186,14],[14,186],[186,186]].map(([cx,cy],i) => (
-                  <g key={i}>
-                    <rect x={cx-6} y={cy-6} width="12" height="12" fill={i % 2 === 0 ? 'rgba(107,131,255,0.12)' : 'rgba(255,255,255,0.10)'} stroke={i % 2 === 0 ? D.blue : '#F2F0E8'} strokeWidth="1"
-                      style={{ animation:`chipGlow 2.2s ease-in-out infinite`, animationDelay:`${i*0.45}s` }}/>
-                  </g>
-                ))}
-                {[[100,34],[100,166],[34,100],[166,100]].map(([cx,cy],i) => (
-                  <circle key={i} cx={cx} cy={cy} r="4" fill={i % 2 === 0 ? D.blue : '#F2F0E8'}
-                    style={{ animation:`chipGlow 1.8s ease-in-out infinite`, animationDelay:`${i*0.3}s` }}/>
-                ))}
-                <circle cx="100" cy="100" r="50" fill="none" stroke="#F2F0E8" strokeWidth="0.5" strokeOpacity="0.18" style={{ animation:'chipPulse 3s ease-in-out infinite' }}/>
-                <circle cx="100" cy="100" r="36" fill="none" stroke={D.blue} strokeWidth="0.5" strokeOpacity="0.25" style={{ animation:'chipPulse 3s ease-in-out infinite 0.8s' }}/>
-              </svg>
+                  <rect x="1" y="1" width="198" height="198" fill="rgba(255,255,255,0.03)" stroke="#F2F0E8" strokeWidth="1.5"/>
+                  <rect x="14" y="14" width="172" height="172" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="0.5" strokeOpacity="0.5"/>
+                  {[
+                    'M 100 1 L 100 34',   'M 100 166 L 100 199',
+                    'M 1 100 L 34 100',   'M 166 100 L 199 100',
+                    'M 14 14 L 46 46',    'M 186 14 L 154 46',
+                    'M 14 186 L 46 154',  'M 186 186 L 154 154',
+                    'M 100 34 L 100 60',  'M 100 140 L 100 166',
+                    'M 34 100 L 60 100',  'M 140 100 L 166 100',
+                  ].map((d, i) => (
+                    <path key={i} d={d} fill="none" stroke="#F2F0E8" strokeWidth="1"
+                      strokeDasharray="6 4"
+                      style={{ animation:`chipDash ${2 + i*0.25}s linear infinite`, animationDelay:`${i*0.15}s` }}/>
+                  ))}
+                  {[[14,14],[186,14],[14,186],[186,186]].map(([cx,cy],i) => (
+                    <g key={i}>
+                      <rect x={cx-6} y={cy-6} width="12" height="12" fill="rgba(255,255,255,0.10)" stroke="#F2F0E8" strokeWidth="1"
+                        style={{ animation:`chipGlow 2.2s ease-in-out infinite`, animationDelay:`${i*0.45}s` }}/>
+                    </g>
+                  ))}
+                  {[[100,34],[100,166],[34,100],[166,100]].map(([cx,cy],i) => (
+                    <circle key={i} cx={cx} cy={cy} r="4" fill="#F2F0E8"
+                      style={{ animation:`chipGlow 1.8s ease-in-out infinite`, animationDelay:`${i*0.3}s` }}/>
+                  ))}
+                  <circle cx="100" cy="100" r="50" fill="none" stroke="#F2F0E8" strokeWidth="0.5" strokeOpacity="0.18" style={{ animation:'chipPulse 3s ease-in-out infinite' }}/>
+                  <circle cx="100" cy="100" r="36" fill="none" stroke="#F2F0E8" strokeWidth="0.5" strokeOpacity="0.25" style={{ animation:'chipPulse 3s ease-in-out infinite 0.8s' }}/>
+                </svg>
               <div style={{ position:'relative', zIndex:2, textAlign:'center', animation: boxIn ? 'scoreIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards' : 'none', opacity: boxIn ? 1 : 0 }}>
                 <div style={{ fontFamily:T.display, fontSize:64, fontWeight:600, color:D.ink, letterSpacing:'-0.05em', lineHeight:1 }}>91</div>
                 <div style={{ fontSize:9, color:D.ink, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginTop:4 }}>Hunt Score</div>
