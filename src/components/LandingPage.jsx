@@ -2041,7 +2041,7 @@ function WhyHunt({ mode }) {
         const focus = 1 - norm;                 // 1 = dead center, 0 = far away
         const scale = 0.94 + focus * 0.12;       // 0.94 → 1.06
         const opacity = 0.36 + focus * 0.64;     // 0.36 → 1.0
-        const blur = (1 - focus) * 1.3;          // 2.2px → 0px //now you can cehck between 1.6 or 1.4 or 1.2 accordingly
+        const blur = (1 - focus) * 1.2;          // 2.2px → 0px //now you can cehck between 1.6 or 1.4 or 1.2 accordingly
 
         [leftEl, rightEl].forEach(el => {
           el.style.transform = `scale(${scale})`;
