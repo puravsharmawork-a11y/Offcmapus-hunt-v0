@@ -357,6 +357,24 @@ function Stats({ mode }) {
     </div>
   );
 }
+
+// ─── PROBLEM ──────────────────────────────────────────────────────────────────
+// Minimal SVG icon components — no emoji, clean geometric
+const ProblemIcons = {
+  Resume: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="5" y1="5" x2="13" y2="5" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="11" x2="9" y2="11" stroke="currentColor" strokeWidth="1"/></svg>,
+  Clock:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><polyline points="9,5 9,9 12,11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Lock:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="9" rx="1" stroke="currentColor" strokeWidth="1.2"/><path d="M6 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/></svg>,
+  Cross:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><line x1="6" y1="6" x2="12" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="6" x2="6" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Chart:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="10" width="3" height="6" stroke="currentColor" strokeWidth="1.2"/><rect x="7.5" y="6" width="3" height="10" stroke="currentColor" strokeWidth="1.2"/><rect x="13" y="3" width="3" height="13" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Mail:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><polyline points="2,4 9,10 16,4" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Stack:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="8" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="13" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/></svg>,
+  Search: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="1.2"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Cal:    () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="13" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="2" y1="7" x2="16" y2="7" stroke="currentColor" strokeWidth="1"/><line x1="6" y1="1" x2="6" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="1" x2="12" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Repeat: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9a6 6 0 0 1 6-6h4l-2-2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><path d="M15 9a6 6 0 0 1-6 6H5l2 2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+  Cash:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="5" width="16" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="10" r="2.5" stroke="currentColor" strokeWidth="1"/><line x1="4" y1="10" x2="4" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><line x1="14" y1="10" x2="14" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
+  Shrug:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M4 14c0-3 2-5 5-5s5 2 5 5" stroke="currentColor" strokeWidth="1.2"/><line x1="1" y1="9" x2="4" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="17" y1="9" x2="14" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
+};
+
 // ─── PROBLEM PANEL 4 ANIMATIONS (top-level so hooks work) ───────────────────
 const PROFILE_CARDS = [
   { name:'Aditi Rao',     role:'Frontend Engineer'  },
