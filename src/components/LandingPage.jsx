@@ -1898,10 +1898,10 @@ function HuntScore() {
           display:flex; align-items:center; gap:10px; padding:14px 0;
           border-bottom:1px solid ${D.rule}; font-family:${T.mono};
           font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
-          color:${D.blue}; text-decoration:none; transition:gap 0.25s, color 0.2s;
+          color:${D.ink}; text-decoration:none; transition:gap 0.25s, color 0.2s;
         }
-        .hs-link:hover { gap:18px; color:#8FA3FF; }
-        .hs-tag-blue { font-size:10px; padding:4px 10px; border:1px solid ${D.blue}; color:${D.blue}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; background:${D.blueTint}; display:inline-block; }
+        .hs-link:hover { gap:18px; color:#FFFFFF; }
+        .hs-tag-blue { font-size:10px; padding:4px 10px; border:1px solid ${D.rule}; color:${D.ink}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; background:transparent; display:inline-block; }
         .hs-tag-rule { font-size:10px; padding:4px 10px; border:1px solid ${D.rule}; color:${D.ink2}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; display:inline-block; }
       `}</style>
 
@@ -1942,8 +1942,8 @@ function HuntScore() {
                 <circle cx="100" cy="100" r="36" fill="none" stroke={D.blue} strokeWidth="0.5" strokeOpacity="0.25" style={{ animation:'chipPulse 3s ease-in-out infinite 0.8s' }}/>
               </svg>
               <div style={{ position:'relative', zIndex:2, textAlign:'center', animation: boxIn ? 'scoreIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards' : 'none', opacity: boxIn ? 1 : 0 }}>
-                <div style={{ fontFamily:T.display, fontSize:64, fontWeight:600, color:D.blue, letterSpacing:'-0.05em', lineHeight:1 }}>91</div>
-                <div style={{ fontSize:9, color:D.blue, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginTop:4 }}>Hunt Score</div>
+                <div style={{ fontFamily:T.display, fontSize:64, fontWeight:600, color:D.ink, letterSpacing:'-0.05em', lineHeight:1 }}>91</div>
+                <div style={{ fontSize:9, color:D.ink, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginTop:4 }}>Hunt Score</div>
               </div>
             </div>
           </div>
@@ -1952,7 +1952,7 @@ function HuntScore() {
           <div key={activePanel} className="hs-panel-enter" style={{ width:'100%', maxWidth:380 }}>
             <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>{panel.kicker}</div>
             <h2 style={{ fontFamily:T.display, fontSize:'clamp(24px,2.8vw,38px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 14px', lineHeight:1.05, color:D.ink }}>
-              {panel.title}<br/><em style={{ fontStyle:'italic', color:D.blue }}>{panel.titleBlue}</em>
+              {panel.title}<br/><em style={{ fontStyle:'italic', color:D.ink }}>{panel.titleBlue}</em>
             </h2>
             <p style={{ fontSize:14, color:D.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 20px' }}>{panel.body}</p>
             <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
@@ -1980,7 +1980,7 @@ function HuntScore() {
               Hunt reads through GitHub activity, shipped projects, coding profiles, and real experience — not just what's listed, but whether the skills have actually been <span style={{ color:D.ink, fontWeight:500 }}>used and proven</span>.
             </p>
             <div style={{ padding:'22px 24px', borderLeft:`3px solid ${D.blue}`, background:D.blueTint, marginBottom:28 }}>
-              <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.1em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>It's never static</div>
+              <div style={{ fontSize:10, color:D.ink, letterSpacing:'0.1em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>It's never static</div>
               <p style={{ fontSize:13, color:D.ink2, lineHeight:1.65, fontFamily:T.mono, margin:0 }}>Every shipped project, every verified skill, every post-hire rating feeds back in. It's a live reputation, not a one-time snapshot.</p>
             </div>
             <div style={{ display:'flex', flexDirection:'column' }}>
