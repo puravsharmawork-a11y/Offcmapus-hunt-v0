@@ -381,7 +381,7 @@ function problemPanelMotion(motion) {
               </span>
               <span className="problem-resume-right">
                 <span className="problem-resume-no">#{String(idx % PROFILE_CARDS.length + 1).padStart(3,'0')}</span>
-                <span className="problem-resume-status">⏳ Pending</span>
+                <span className="problem-resume-status">Pending</span>
               </span>
             </div>
           ))}
@@ -393,7 +393,7 @@ function problemPanelMotion(motion) {
   if (motion.type === 'timer') {
     return (
       <div className="problem-motion problem-motion-timer" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 4px 14px rgba(10,10,15,0.14)) drop-shadow(0 1px 3px rgba(10,10,15,0.10))' }}>
+        <svg viewBox="0 0 120 120" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 3px 10px rgba(10,10,15,0.13)) drop-shadow(0 1px 2px rgba(10,10,15,0.08))' }}>
           <circle cx="60" cy="64" r="44" fill="white" stroke="rgba(10,10,15,0.10)" strokeWidth="1.5"/>
           <circle cx="60" cy="64" r="44" stroke="rgba(10,10,15,0.14)" strokeWidth="1.5" strokeDasharray="276.5" strokeDashoffset="276.5" strokeLinecap="round" transform="rotate(-90 60 64)" style={{ animation:'timerSweep 8s linear infinite' }}/>
           {Array.from({length:12},(_,k)=>{
@@ -583,7 +583,7 @@ function Problem({ mode }) {
 
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }}>
-      <div style={css.sectionHead}><span>The Problem</span><span>Sheet 02 / 05</span></div>
+      <div style={css.sectionHead}><span>The Problem</span></div>
       <style>{`
         @keyframes chipFloat0 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-10px)} }
         @keyframes chipFloat1 { 0%,100%{transform:translateY(-5px)} 50%{transform:translateY(7px)} }
@@ -702,7 +702,7 @@ function Problem({ mode }) {
         }
 
         /* Panel 3 — Silent rejection: smooth sine wave */
-        .problem-motion-timer { position:absolute!important; top:16px; right:16px; left:auto; bottom:auto; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:4px; opacity:0.65; }
+        .problem-motion-timer { position:absolute!important; top:30px; right:30px; left:auto; bottom:auto; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:4px; opacity:0.65; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'64px 28px 56px', minHeight:340, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
