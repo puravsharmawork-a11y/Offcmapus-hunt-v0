@@ -478,11 +478,11 @@ function ProgressReset() {
         {/* track */}
         <div style={{ height:6, background:'rgba(10,10,15,0.06)', borderRadius:4, overflow:'hidden', boxShadow:'inset 0 1px 3px rgba(10,10,15,0.10)' }}>
           {/* fill */}
-          <div className="progress-bar-fill" style={{
-            height:'100%', borderRadius:4,
-            background:'rgba(255,255,255,0.95)',
-            boxShadow:'0 2px 8px rgba(10,10,15,0.18), 0 1px 3px rgba(10,10,15,0.12), inset 0 1px 0 rgba(255,255,255,0.6)',
-          }}/>
+         <div className="progress-bar-fill" style={{
+      height:'100%', borderRadius:4,
+      background:'linear-gradient(90deg, #9DB7FF 0%, #1A35E8 55%, #0052FF 100%)',
+      boxShadow:'0 2px 8px rgba(26,53,232,0.35), 0 1px 3px rgba(26,53,232,0.22), inset 0 1px 0 rgba(255,255,255,0.35)',
+    }}/>
         </div>
         <div className="progress-reset-label" style={{ fontFamily:'"JetBrains Mono", monospace', fontSize:8.5, color:'rgba(214,40,40,0.55)', letterSpacing:'0.12em', textTransform:'uppercase', marginTop:8 }}>
           starting over
@@ -977,7 +977,15 @@ function HowItWorks({ mode }) {
                 style={{ maxWidth:'100%', maxHeight:'100%', width:'auto', height:'auto', objectFit:'contain', display:'block' }}
               />
             ) : (
-              <div style={{ textAlign:'center', padding:56, border:`1px solid ${T.rule}`, width:'100%', height:'100%', boxSizing:'border-box', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
+              <div style={{
+              textAlign:'center', padding:56, border:`1px solid ${T.rule}`,
+              width:'100%', height:'100%', boxSizing:'border-box',
+              display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center',
+              backgroundColor:'rgba(0,82,255,0.03)',
+              backgroundImage:'radial-gradient(circle, rgba(26,53,232,0.30) 1.1px, transparent 1.4px), linear-gradient(135deg, rgba(157,183,255,0.14) 0%, rgba(26,53,232,0.02) 60%, transparent 100%)',
+              backgroundSize:'10px 10px, 100% 100%',
+              backgroundPosition:'0 0, 0 0',
+            }}>
                 <div style={{ marginBottom:32 }}>
                   {active===0 && (
                     <svg width="120" height="120" viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" fill="none" stroke={T.blue} strokeWidth="1.5"/><rect x="18" y="18" width="44" height="44" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.4"/><line x1="40" y1="8" x2="40" y2="18" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="40" y1="62" x2="40" y2="72" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="8" y1="40" x2="18" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><line x1="62" y1="40" x2="72" y2="40" stroke={T.blue} strokeWidth="1" strokeDasharray="3 3"/><circle cx="40" cy="40" r="10" fill="rgba(26,53,232,0.1)" stroke={T.blue} strokeWidth="1.5"/><text x="40" y="44" textAnchor="middle" fontSize="10" fill={T.blue} fontFamily="monospace">91</text></svg>
