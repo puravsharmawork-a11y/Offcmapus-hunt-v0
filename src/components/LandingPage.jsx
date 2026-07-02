@@ -2031,22 +2031,59 @@ function WhyHunt({ mode }) {
 
   return (
     <section style={{ borderBottom:`1px solid ${T.rule}` }} id="why">
+      <style>{`
+        @keyframes whyHuntGlow1 {
+          0%   { transform: translate(-6%, -4%) scale(1); }
+          50%  { transform: translate(6%, 8%) scale(1.15); }
+          100% { transform: translate(-6%, -4%) scale(1); }
+        }
+        @keyframes whyHuntGlow2 {
+          0%   { transform: translate(4%, 6%) scale(1); }
+          50%  { transform: translate(-8%, -6%) scale(1.1); }
+          100% { transform: translate(4%, 6%) scale(1); }
+        }
+      `}</style>
       <div style={css.sectionHead}><span>Why HUNT</span><span>Two Ways to Hire. Pick One.</span></div>
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
-        {/* Old system */}
-        <div className="hunt-reveal-left" style={{ padding:'36px 28px', borderRight:`1px solid ${T.rule}` }}>
-          <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:24 }}>Everywhere else / The old system</div>
-          <h2 style={{ fontFamily:T.display, fontSize:'clamp(22px,3vw,36px)', fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 6px' }}>How hiring works everywhere else.</h2>
-          <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Every friction point, numbered.</div>
-          {WHY_OLD.map((r, i) => <Row key={i} n={i+1} t={r.t} d={r.d} bad/>)}
+
+      <div style={{ position:'relative' }}>
+        {/* Animated gradient wash behind the right ("On HUNT") column only */}
+        <div style={{ position:'absolute', top:0, bottom:0, left:'50%', right:0, overflow:'hidden', zIndex:0, pointerEvents:'none' }}>
+          <div style={{ position:'absolute', inset:0, background:T.blueTint }}/>
+          <div style={{ position:'absolute', inset:'-20%', background:'radial-gradient(60% 55% at 35% 30%, rgba(190,205,255,0.95) 0%, rgba(157,183,255,0.55) 35%, transparent 72%)', animation:'whyHuntGlow1 14s ease-in-out infinite', willChange:'transform' }}/>
+          <div style={{ position:'absolute', inset:'-20%', background:'radial-gradient(55% 50% at 75% 80%, rgba(26,53,232,0.28) 0%, rgba(157,183,255,0.15) 40%, transparent 75%)', animation:'whyHuntGlow2 17s ease-in-out infinite', willChange:'transform' }}/>
         </div>
-        {/* On HUNT — subtle blue tint */}
-        <div className="hunt-reveal-right" style={{ padding:'36px 28px', background:T.blueTint }}>
-          <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:24 }}>On HUNT</div>
-          <h2 style={{ fontFamily:T.display, fontSize:'clamp(22px,3vw,36px)', fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 6px' }}>How hiring works <em style={{ fontStyle:'italic', color:T.blue }}>on hunt.</em></h2>
-          <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Output over credentials.</div>
-          {WHY_NEW.map((r, i) => <Row key={i} n={i+1} t={r.t} d={r.d} bad={false}/>)}
-          <div style={{ marginTop:24, paddingTop:20, borderTop:`1px solid ${T.rule}`, fontSize:13, color:T.ink2, lineHeight:1.65, fontStyle:'italic', fontFamily:T.mono }}>{closing}</div>
+
+        <div style={{ position:'relative', zIndex:1, display:'grid', gridTemplateColumns:'1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
+
+          {/* Headers */}
+          <div className="hunt-reveal-left" style={{ padding:'36px 28px 0', borderRight:`1px solid ${T.rule}` }}>
+            <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:24 }}>Everywhere else / The old system</div>
+            <h2 style={{ fontFamily:T.display, fontSize:'clamp(22px,3vw,36px)', fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 6px' }}>How hiring works everywhere else.</h2>
+            <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Every friction point, numbered.</div>
+          </div>
+          <div className="hunt-reveal-right" style={{ padding:'36px 28px 0' }}>
+            <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:24 }}>On HUNT</div>
+            <h2 style={{ fontFamily:T.display, fontSize:'clamp(22px,3vw,36px)', fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 6px' }}>How hiring works <em style={{ fontStyle:'italic', color:T.blue }}>on hunt.</em></h2>
+            <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Output over credentials.</div>
+          </div>
+
+          {/* Rows — paired per point so left/right heights always match */}
+          {WHY_OLD.map((r, i) => (
+            <React.Fragment key={i}>
+              <div style={{ padding:'0 28px', borderRight:`1px solid ${T.rule}` }}>
+                <Row n={i+1} t={r.t} d={r.d} bad/>
+              </div>
+              <div style={{ padding:'0 28px' }}>
+                <Row n={i+1} t={WHY_NEW[i].t} d={WHY_NEW[i].d} bad={false}/>
+              </div>
+            </React.Fragment>
+          ))}
+
+          {/* Footer */}
+          <div style={{ borderRight:`1px solid ${T.rule}`, padding:'0 28px 36px' }}/>
+          <div style={{ padding:'0 28px 36px' }}>
+            <div style={{ marginTop:24, paddingTop:20, borderTop:`1px solid ${T.rule}`, fontSize:13, color:T.ink2, lineHeight:1.65, fontStyle:'italic', fontFamily:T.mono }}>{closing}</div>
+          </div>
         </div>
       </div>
     </section>
