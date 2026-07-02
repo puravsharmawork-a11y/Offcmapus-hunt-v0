@@ -414,6 +414,53 @@ function problemPanelMotion(motion) {
     );
   }
 
+  if (motion.type === 'typing') {
+    return (
+      <div className="problem-motion problem-motion-typing" aria-hidden="true">
+        <svg width="92" height="72" viewBox="0 0 92 72" xmlns="http://www.w3.org/2000/svg"
+          style={{ filter:'drop-shadow(0 3px 10px rgba(10,10,15,0.13)) drop-shadow(0 1px 2px rgba(10,10,15,0.08))' }}>
+          <defs>
+            <linearGradient id="bubbleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF"/>
+              <stop offset="100%" stopColor="#EDEBE3"/>
+            </linearGradient>
+            <radialGradient id="dotGrad" cx="35%" cy="28%" r="80%">
+              <stop offset="0%" stopColor="#6B83FF"/>
+              <stop offset="100%" stopColor="#1A35E8"/>
+            </radialGradient>
+          </defs>
+          {/* chat bubble body, with tail */}
+          <path
+            d="M18 6 H74 a10 10 0 0 1 10 10 V38 a10 10 0 0 1 -10 10 H40 L24 60 V48 H18 a10 10 0 0 1 -10 -10 V16 a10 10 0 0 1 10 -10 Z"
+            fill="url(#bubbleGrad)" stroke="rgba(10,10,15,0.09)" strokeWidth="1"
+          />
+          {/* subtle top highlight for glassy 3D pop */}
+          <path
+            d="M20 9 H72 a7 7 0 0 1 7 7 v3 H13 v-3 a7 7 0 0 1 7 -7 Z"
+            fill="rgba(255,255,255,0.55)"
+          />
+          {/* three bouncing dots */}
+          {[0, 1, 2].map(i => (
+            <circle
+              key={i}
+              cx={34 + i * 14}
+              cy="27"
+              r="5"
+              fill="url(#dotGrad)"
+              style={{
+                animation: 'typingDotBounce 1.3s ease-in-out infinite',
+                animationDelay: `${i * 0.16}s`,
+                transformOrigin: `${34 + i * 14}px 27px`,
+              }}
+            />
+          ))}
+        </svg>
+        <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:8, color:'rgba(10,10,15,0.20)', letterSpacing:'0.14em', textTransform:'uppercase', marginTop:6 }}>
+          awaiting reply…
+        </div>
+      </div>
+    );
+  }
   if (motion.type === 'grid') return <GitHubGrid/>;
   if (motion.type === 'progress') return <ProgressReset/>;
   return null;
@@ -512,7 +559,7 @@ function Problem({ mode }) {
   const panelMotions = [
     { type:'profile' },
     null,
-    isStudent ? null : { type:'timer' },
+    isStudent ? { type:'typing' } : { type:'timer' },
     isStudent ? { type:'grid' } : { type:'progress' },
   ];
 
@@ -701,9 +748,26 @@ function Problem({ mode }) {
           text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap;
         }
 
-        /* Panel 3 — Silent rejection: smooth sine wave */
-        .problem-motion-timer { position:absolute!important; top:30px; right:30px; left:auto; bottom:auto; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:4px; opacity:0.65; }
-        @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
+        /* Panel 3 student — typing indicator that fades in, bounces, then vanishes */
+          @keyframes typingDotBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+            30%           { transform: translateY(-4px); opacity: 1; }
+          }
+          @keyframes typingCycle {
+            0%   { opacity: 0; transform: translateY(4px); }
+            10%  { opacity: 1; transform: translateY(0); }
+            60%  { opacity: 1; transform: translateY(0); }
+            75%  { opacity: 0; transform: translateY(-4px); }
+            100% { opacity: 0; transform: translateY(-4px); }
+          }
+          .problem-motion-typing {
+            position: absolute !important;
+            top: 30px; right: 30px; left: auto; bottom: auto;
+            z-index: 0; pointer-events: none;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            animation: typingCycle 4.5s ease-in-out infinite;
+          }
+          @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'64px 28px 56px', minHeight:340, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
 
