@@ -2037,17 +2037,21 @@ function WhyHunt({ mode }) {
         const elCenter = rect.top + rect.height / 2;
         const dist = Math.abs(elCenter - centerY);
 
-        // reach: how far from center a row can be and still get some focus
-        const norm = Math.min(1, dist / (vh * 0.42));
-        const focus = 1 - norm;                    // 1 = dead center, 0 = far away
-        const scale = 1 + focus * 0.07;             // subtle dock-style grow
-        const opacity = 0.42 + focus * 0.58;         // dim when far, full when centered
-        const glow = Math.max(0, (focus - 0.45) / 0.55); // glass highlight kicks in near center
+        const norm = Math.min(1, dist / (vh * 0.38));
+        const focus = 1 - norm;                 // 1 = dead center, 0 = far away
+        const scale = 0.94 + focus * 0.12;       // 0.94 → 1.06
+        const opacity = 0.36 + focus * 0.64;     // 0.36 → 1.0
+        const blur = (1 - focus) * 2.2;          // 2.2px → 0px
 
         [leftEl, rightEl].forEach(el => {
           el.style.transform = `scale(${scale})`;
           el.style.opacity = opacity;
-          el.style.setProperty('--why-glow', glow);
+          el.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
+          const bar = el.querySelector('.why-accent-bar');
+          if (bar) {
+            bar.style.transform = `scaleY(${focus})`;
+            bar.style.opacity = focus;
+          }
         });
       }
       rafRef.current = null;
@@ -2068,7 +2072,8 @@ function WhyHunt({ mode }) {
   }, [rowCount]);
 
   const Row = ({ n, t, d, bad }) => (
-    <div style={{ display:'grid', gridTemplateColumns:'30px 1fr', gap:14, padding:'14px 0', borderTop:`1px solid ${T.rule}` }}>
+    <div style={{ position:'relative', display:'grid', gridTemplateColumns:'30px 1fr', gap:14, padding:'14px 0' }}>
+      <div className="why-accent-bar" style={{ position:'absolute', left:-2, top:10, bottom:10, width:2, background:T.blue, borderRadius:2, transform:'scaleY(0)', opacity:0, transformOrigin:'center' }}/>
       <div style={{ fontSize:10, color: bad ? T.ink2 : T.blue, fontFamily:T.mono, paddingTop:3 }}>{String(n).padStart(2,'0')}</div>
       <div>
         <div style={{ fontFamily:T.display, fontSize:16, fontWeight:500, letterSpacing:'-0.01em', textDecoration: bad ? 'line-through' : 'none', textDecorationColor: T.blue, textDecorationThickness:2 }}>{t}</div>
@@ -2092,21 +2097,11 @@ function WhyHunt({ mode }) {
         }
         .why-focus-row {
           transform-origin: center center;
-          transition: transform 0.14s ease-out, opacity 0.14s ease-out;
-          will-change: transform, opacity;
-          position: relative;
-          z-index: 1;
+          transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease-out, filter 0.2s ease-out;
+          will-change: transform, opacity, filter;
         }
-        .why-focus-row::before {
-          content: '';
-          position: absolute;
-          inset: -8px -14px;
-          background: linear-gradient(120deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.15) 45%, rgba(255,255,255,0) 75%);
-          opacity: var(--why-glow, 0);
-          border-radius: 10px;
-          pointer-events: none;
-          transition: opacity 0.16s ease-out;
-          z-index: -1;
+        .why-accent-bar {
+          transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease-out;
         }
       `}</style>
       <div style={css.sectionHead}><span>Why HUNT</span><span>Two Ways to Hire. Pick One.</span></div>
@@ -2119,10 +2114,13 @@ function WhyHunt({ mode }) {
           <div style={{ position:'absolute', inset:'-20%', background:'radial-gradient(55% 50% at 75% 80%, rgba(26,53,232,0.28) 0%, rgba(157,183,255,0.15) 40%, transparent 75%)', animation:'whyHuntGlow2 17s ease-in-out infinite', willChange:'transform' }}/>
         </div>
 
+        {/* Static full-height column divider — never moves, never scales */}
+        <div style={{ position:'absolute', top:0, bottom:0, left:'50%', width:1, background:T.rule, zIndex:2, pointerEvents:'none' }}/>
+
         <div style={{ position:'relative', zIndex:1, display:'grid', gridTemplateColumns:'1fr 1fr', borderTop:`1px solid ${T.rule}` }}>
 
           {/* Headers */}
-          <div className="hunt-reveal-left" style={{ padding:'36px 28px 0', borderRight:`1px solid ${T.rule}` }}>
+          <div className="hunt-reveal-left" style={{ padding:'36px 28px 0' }}>
             <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:24 }}>Everywhere else / The old system</div>
             <h2 style={{ fontFamily:T.display, fontSize:'clamp(22px,3vw,36px)', fontWeight:500, letterSpacing:'-0.02em', margin:'0 0 6px' }}>How hiring works everywhere else.</h2>
             <div style={{ fontSize:10, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Every friction point, numbered.</div>
@@ -2133,28 +2131,24 @@ function WhyHunt({ mode }) {
             <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Output over credentials.</div>
           </div>
 
-          {/* Rows — paired per point, magnified as they cross viewport center */}
+          {/* Rows — static shell (border) + scaling inner content, paired per point */}
           {WHY_OLD.map((r, i) => (
             <React.Fragment key={i}>
-              <div
-                className="why-focus-row"
-                ref={el => { leftRefs.current[i] = el; }}
-                style={{ padding:'0 28px', borderRight:`1px solid ${T.rule}` }}
-              >
-                <Row n={i+1} t={r.t} d={r.d} bad/>
+              <div style={{ borderTop:`1px solid ${T.rule}`, padding:'0 28px' }}>
+                <div className="why-focus-row" ref={el => { leftRefs.current[i] = el; }}>
+                  <Row n={i+1} t={r.t} d={r.d} bad/>
+                </div>
               </div>
-              <div
-                className="why-focus-row"
-                ref={el => { rightRefs.current[i] = el; }}
-                style={{ padding:'0 28px' }}
-              >
-                <Row n={i+1} t={WHY_NEW[i].t} d={WHY_NEW[i].d} bad={false}/>
+              <div style={{ borderTop:`1px solid ${T.rule}`, padding:'0 28px' }}>
+                <div className="why-focus-row" ref={el => { rightRefs.current[i] = el; }}>
+                  <Row n={i+1} t={WHY_NEW[i].t} d={WHY_NEW[i].d} bad={false}/>
+                </div>
               </div>
             </React.Fragment>
           ))}
 
           {/* Footer */}
-          <div style={{ borderRight:`1px solid ${T.rule}`, padding:'0 28px 36px' }}/>
+          <div style={{ padding:'0 28px 36px' }}/>
           <div style={{ padding:'0 28px 36px' }}>
             <div style={{ marginTop:24, paddingTop:20, borderTop:`1px solid ${T.rule}`, fontSize:13, color:T.ink2, lineHeight:1.65, fontStyle:'italic', fontFamily:T.mono }}>{closing}</div>
           </div>
@@ -2163,7 +2157,6 @@ function WhyHunt({ mode }) {
     </section>
   );
 }
-
 // ─── TESTIMONIALS (horizontal scroll) ────────────────────────────────────────
 const TESTIMONIALS = [
   { id:'TM.001', quote: 'I shipped the brief in 36 hours, got an offer the next week.', hl:'brief in 36 hours', name:'Aanya Raghavan', role:'Hired — Ligma Labs', initials:'AR' },
