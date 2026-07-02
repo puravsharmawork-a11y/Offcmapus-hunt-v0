@@ -1854,27 +1854,7 @@ function HuntScore() {
       }}
       id="hunt-score"
     >
-      {/* Blurred shark background layer */}
-      <div
-        style={{
-          position:'absolute', inset:0,
-          backgroundImage:`url(${SHARK_IMG})`,
-          backgroundSize:'cover',
-          backgroundPosition:'center',
-          backgroundRepeat:'no-repeat',
-          filter:'blur(18px) saturate(0.7) brightness(0.5)',
-          transform:'scale(1.1)', // avoids blurred edge artifacts
-          opacity:0.5,
-          pointerEvents:'none',
-          zIndex:0,
-        }}
-      />
-      {/* Dark overlay to keep text readable + solid black feel */}
-      <div style={{ position:'absolute', inset:0, background:'rgba(10,10,15,0.86)', pointerEvents:'none', zIndex:0 }}/>
-
-      {/* wrap all existing content in a relative z-index:1 container */}
       <div style={{ position:'relative', zIndex:1 }}>
-        
       <div style={{ ...css.sectionHead, background:'#0A0A0F', borderBottom:`1px solid ${D.rule}`, color:D.ink2 }}>
         <span>Hunt Score</span><span>Sheet 04 / 05</span>
       </div>
@@ -2045,6 +2025,7 @@ function HuntScore() {
     </section>
   );
 }
+
 // ─── WHY HUNT ─────────────────────────────────────────────────────────────────
 const WHY_OLD = [
   { t:'The resume', d:'A one-page fiction, graded in six seconds.' },
