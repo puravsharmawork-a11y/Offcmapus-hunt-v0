@@ -492,35 +492,23 @@ function ProgressReset() {
   );
 }
 
+function ProblemLeadIn({ mode }) {
+  const isStudent = mode === 'candidate';
+  return (
+    <div style={{ padding:'26px 28px', textAlign:'center', background:T.paper2, borderBottom:`1px solid ${T.rule}` }}>
+      <div style={{ display:'inline-flex', alignItems:'center', gap:14 }}>
+        <span style={{ width:32, height:1, background:T.ink2, opacity:0.4, display:'inline-block' }}/>
+        <span style={{ fontSize:11, color:T.ink2, textTransform:'uppercase', letterSpacing:'0.14em', fontFamily:T.mono }}>
+          {isStudent ? "But first, here's what you're up against" : "But first, here's what's slowing you down"}
+        </span>
+        <span style={{ width:32, height:1, background:T.ink2, opacity:0.4, display:'inline-block' }}/>
+      </div>
+    </div>
+  );
+}
+
 function Problem({ mode }) {
   const isStudent = mode === 'candidate';
-
-  const studentIcons = [
-    { Icon: ProblemIcons.Resume, label:'Resume #247', sub:'of 400 ignored',   pos:{ top:'10%', left:'10%' }, anim:0, color:'#1A35E8' },
-    { Icon: ProblemIcons.Clock,  label:'2 weeks later',sub:'no reply',        pos:{ top:'12%', right:'10%' }, anim:1, color:'#7C4DFF' },
-    { Icon: ProblemIcons.Lock,   label:'Tier-1 only', sub:'screened out',     pos:{ bottom:'13%', left:'11%' }, anim:2, color:'#C2410C' },
-    { Icon: ProblemIcons.Cross,  label:'Rejected',    sub:'no reason given',  pos:{ bottom:'11%', right:'11%' }, anim:3, color:'#D62828' },
-    { Icon: ProblemIcons.Chart,  label:'CGPA: 7.8',   sub:'not good enough',  pos:{ top:'57%', left:'7%' }, anim:0, color:'#0F8B8D' },
-    { Icon: ProblemIcons.Mail,   label:'0 callbacks', sub:'this week',        pos:{ top:'59%', right:'7%' }, anim:2, color:'#6A4C93' },
-  ];
-  const startupIcons = [
-    { Icon: ProblemIcons.Stack,  label:'400 resumes', sub:'in one afternoon', pos:{ top:'10%', left:'10%' }, anim:0, color:'#1A35E8' },
-    { Icon: ProblemIcons.Search, label:'Screening call',sub:'wrong fit',      pos:{ top:'12%', right:'10%' }, anim:1, color:'#0F8B8D' },
-    { Icon: ProblemIcons.Cal,    label:'2–3 weeks',   sub:'just to shortlist',pos:{ bottom:'13%', left:'8%' }, anim:2 },
-    { Icon: ProblemIcons.Cash,   label:'Wrong hire',  sub:'costs 3× salary',  pos:{ bottom:'10%', right:'8%' }, anim:3 },
-    { Icon: ProblemIcons.Shrug,  label:'No signal',   sub:'resume ≠ skill',   pos:{ top:'56%', left:'6%'  }, anim:1 },
-    { Icon: ProblemIcons.Repeat, label:'Start over',  sub:'again',            pos:{ top:'58%', right:'7%' }, anim:3, color:'#6A4C93' },
-  ];
-  const startupFloatingIcons = startupIcons.map((item, i) => [
-    item,
-    item,
-    { ...item, label:'2-3 weeks', sub:'just to shortlist', pos:{ bottom:'13%', left:'11%' } },
-    { ...item, sub:'costs 3x salary', pos:{ bottom:'11%', right:'11%' } },
-    { ...item, sub:'resume != skill', pos:{ top:'57%', left:'7%' } },
-    item,
-  ][i]);
-  const icons = isStudent ? studentIcons : startupFloatingIcons;
-  const iconColors = ['#1A35E8', '#0F8B8D', '#7C4DFF', '#C2410C', '#D62828', '#6A4C93'];
   const panelMotions = [
     { type:'profile' },
     null,
@@ -718,7 +706,7 @@ function Problem({ mode }) {
         .problem-motion-timer { position:absolute!important; top:16px; right:16px; left:auto; bottom:auto; z-index:0; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:4px; opacity:0.65; }
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
-      <div style={{ position:'relative', padding:'80px 28px 88px', minHeight:520, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
+      <div style={{ position:'relative', padding:'64px 28px 56px', minHeight:340, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
 
         {/* Background decorative lines */}
         <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none' }} preserveAspectRatio="none">
@@ -729,21 +717,9 @@ function Problem({ mode }) {
           <circle cx="50%" cy="50%" r="300" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.05"/>
         </svg>
 
-        {/* Floating SVG icon chips */}
-        {icons.map(({ Icon, label, sub, pos, anim, color }, i) => (
-          <div key={i} style={{ position:'absolute', ...pos, animation:`chipFloat${anim} ${3.8 + i*0.5}s ease-in-out infinite`, zIndex:2 }}>
-            <div style={{ minWidth:96, display:'flex', flexDirection:'column', alignItems:'center', gap:7, color:color || iconColors[i % iconColors.length] }}>
-              <span style={{ display:'flex', transform:'scale(1.35)', transformOrigin:'center' }}><Icon/></span>
-              <div style={{ textAlign:'center' }}>
-                <div style={{ fontSize:10, fontFamily:T.mono, color:T.ink, fontWeight:600, lineHeight:1.2 }}>{label}</div>
-                <div style={{ fontSize:9, fontFamily:T.mono, color:T.ink2, marginTop:3 }}>{sub}</div>
-              </div>
-            </div>
-          </div>
-        ))}
 
         {/* Centre content */}
-        <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:720 }}>
+        <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:680, margin:'0 auto' }}>
           <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.14em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:20 }}>
             {isStudent ? 'The candidate reality' : 'The recruiter reality'}
           </div>
@@ -2547,6 +2523,7 @@ export default function LandingPage() {
         </div>
         <Marquee/>
         <Stats mode={mode}/>
+        <ProblemLeadIn mode={mode}/>
         <Problem mode={mode}/>
         <HowItWorks mode={mode}/>
         <HuntScore/>
