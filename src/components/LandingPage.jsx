@@ -2019,6 +2019,54 @@ function WhyHunt({ mode }) {
     ? 'Your score grows with you. Every project you ship and rating you earn updates your Hunt Score — so your effort actually compounds, instead of disappearing into a pile.'
     : 'Scores aren\'t just earned. They\'re maintained. Post-placement ratings feed back into Hunt Score — so it reflects real performance, not just a good test day.';
 
+  const rowCount = WHY_OLD.length;
+  const leftRefs = useRef([]);
+  const rightRefs = useRef([]);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    const updateFocus = () => {
+      const vh = window.innerHeight;
+      const centerY = vh / 2;
+      for (let i = 0; i < rowCount; i++) {
+        const leftEl = leftRefs.current[i];
+        const rightEl = rightRefs.current[i];
+        if (!leftEl || !rightEl) continue;
+
+        const rect = leftEl.getBoundingClientRect();
+        const elCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(elCenter - centerY);
+
+        // reach: how far from center a row can be and still get some focus
+        const norm = Math.min(1, dist / (vh * 0.42));
+        const focus = 1 - norm;                    // 1 = dead center, 0 = far away
+        const scale = 1 + focus * 0.07;             // subtle dock-style grow
+        const opacity = 0.42 + focus * 0.58;         // dim when far, full when centered
+        const glow = Math.max(0, (focus - 0.45) / 0.55); // glass highlight kicks in near center
+
+        [leftEl, rightEl].forEach(el => {
+          el.style.transform = `scale(${scale})`;
+          el.style.opacity = opacity;
+          el.style.setProperty('--why-glow', glow);
+        });
+      }
+      rafRef.current = null;
+    };
+
+    const onScroll = () => {
+      if (rafRef.current == null) rafRef.current = requestAnimationFrame(updateFocus);
+    };
+
+    updateFocus();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [rowCount]);
+
   const Row = ({ n, t, d, bad }) => (
     <div style={{ display:'grid', gridTemplateColumns:'30px 1fr', gap:14, padding:'14px 0', borderTop:`1px solid ${T.rule}` }}>
       <div style={{ fontSize:10, color: bad ? T.ink2 : T.blue, fontFamily:T.mono, paddingTop:3 }}>{String(n).padStart(2,'0')}</div>
@@ -2041,6 +2089,24 @@ function WhyHunt({ mode }) {
           0%   { transform: translate(4%, 6%) scale(1); }
           50%  { transform: translate(-8%, -6%) scale(1.1); }
           100% { transform: translate(4%, 6%) scale(1); }
+        }
+        .why-focus-row {
+          transform-origin: center center;
+          transition: transform 0.14s ease-out, opacity 0.14s ease-out;
+          will-change: transform, opacity;
+          position: relative;
+          z-index: 1;
+        }
+        .why-focus-row::before {
+          content: '';
+          position: absolute;
+          inset: -8px -14px;
+          background: linear-gradient(120deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.15) 45%, rgba(255,255,255,0) 75%);
+          opacity: var(--why-glow, 0);
+          border-radius: 10px;
+          pointer-events: none;
+          transition: opacity 0.16s ease-out;
+          z-index: -1;
         }
       `}</style>
       <div style={css.sectionHead}><span>Why HUNT</span><span>Two Ways to Hire. Pick One.</span></div>
@@ -2067,13 +2133,21 @@ function WhyHunt({ mode }) {
             <div style={{ fontSize:10, color:T.blue, textTransform:'uppercase', letterSpacing:'0.1em', fontFamily:T.mono, marginBottom:28 }}>Output over credentials.</div>
           </div>
 
-          {/* Rows — paired per point so left/right heights always match */}
+          {/* Rows — paired per point, magnified as they cross viewport center */}
           {WHY_OLD.map((r, i) => (
             <React.Fragment key={i}>
-              <div style={{ padding:'0 28px', borderRight:`1px solid ${T.rule}` }}>
+              <div
+                className="why-focus-row"
+                ref={el => { leftRefs.current[i] = el; }}
+                style={{ padding:'0 28px', borderRight:`1px solid ${T.rule}` }}
+              >
                 <Row n={i+1} t={r.t} d={r.d} bad/>
               </div>
-              <div style={{ padding:'0 28px' }}>
+              <div
+                className="why-focus-row"
+                ref={el => { rightRefs.current[i] = el; }}
+                style={{ padding:'0 28px' }}
+              >
                 <Row n={i+1} t={WHY_NEW[i].t} d={WHY_NEW[i].d} bad={false}/>
               </div>
             </React.Fragment>
