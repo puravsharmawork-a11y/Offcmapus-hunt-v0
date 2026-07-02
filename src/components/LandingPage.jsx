@@ -1804,6 +1804,17 @@ function HuntScore() {
   const [scale, setScale] = useState(0.9);
   const [boxIn, setBoxIn] = useState(false);
 
+  // ── DARK THEME TOKENS (scoped to this section only) ──
+  const D = {
+    ink:      '#F2F0E8',
+    ink2:     'rgba(242,240,232,0.58)',
+    ink3:     'rgba(242,240,232,0.36)',
+    rule:     'rgba(242,240,232,0.12)',
+    blue:     '#6B83FF',
+    blueTint: 'rgba(107,131,255,0.08)',
+    hl:       T.hl,
+  };
+
   useEffect(() => {
     const onScroll = () => {
       if (!sectionRef.current) return;
@@ -1833,8 +1844,18 @@ function HuntScore() {
   const panel = SCORE_PANELS[activePanel];
 
   return (
-    <section ref={sectionRef} style={{ borderBottom:`1px solid ${T.rule}` }} id="hunt-score">
-      <div style={css.sectionHead}><span>Hunt Score</span><span>Sheet 04 / 05</span></div>
+    <section
+      ref={sectionRef}
+      style={{
+        borderBottom:`1px solid ${D.rule}`,
+        background:'linear-gradient(180deg, #0A0A0F 0%, #131320 55%, #0D0D14 100%)',
+        color:D.ink,
+      }}
+      id="hunt-score"
+    >
+      <div style={{ ...css.sectionHead, background:'#0A0A0F', borderBottom:`1px solid ${D.rule}`, color:D.ink2 }}>
+        <span>Hunt Score</span><span>Sheet 04 / 05</span>
+      </div>
       <style>{`
         @keyframes chipDash    { to { stroke-dashoffset: -60; } }
         @keyframes chipPulse   { 0%,100%{opacity:0.12} 50%{opacity:0.5} }
@@ -1844,29 +1865,26 @@ function HuntScore() {
         .hs-panel-enter { animation: panelSlideIn 0.45s cubic-bezier(0.22,1,0.36,1) forwards; }
         .hs-link {
           display:flex; align-items:center; gap:10px; padding:14px 0;
-          border-bottom:1px solid ${T.rule}; font-family:${T.mono};
+          border-bottom:1px solid ${D.rule}; font-family:${T.mono};
           font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
-          color:${T.blue}; text-decoration:none; transition:gap 0.25s, color 0.2s;
+          color:${D.blue}; text-decoration:none; transition:gap 0.25s, color 0.2s;
         }
-        .hs-link:hover { gap:18px; }
-        .hs-tag-blue { font-size:10px; padding:4px 10px; border:1px solid ${T.blue}; color:${T.blue}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; background:rgba(26,53,232,0.04); display:inline-block; }
-        .hs-tag-rule { font-size:10px; padding:4px 10px; border:1px solid ${T.rule}; color:${T.ink2}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; display:inline-block; }
+        .hs-link:hover { gap:18px; color:#8FA3FF; }
+        .hs-tag-blue { font-size:10px; padding:4px 10px; border:1px solid ${D.blue}; color:${D.blue}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; background:${D.blueTint}; display:inline-block; }
+        .hs-tag-rule { font-size:10px; padding:4px 10px; border:1px solid ${D.rule}; color:${D.ink2}; font-family:${T.mono}; letter-spacing:0.06em; text-transform:uppercase; display:inline-block; }
       `}</style>
 
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr' }}>
 
         {/* LEFT: sticky */}
-        <div style={{ position:'sticky', top:58, height:'100vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'40px', borderRight:`1px solid ${T.rule}`, boxSizing:'border-box', overflow:'hidden' }}>
+        <div style={{ position:'sticky', top:58, height:'100vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'40px', borderRight:`1px solid ${D.rule}`, boxSizing:'border-box', overflow:'hidden' }}>
 
           {/* Chip + score — zoom on scroll */}
           <div className="hunt-reveal-scale" style={{ transform:`scale(${scale})`, transition:'transform 0.12s linear', marginBottom:36, flexShrink:0 }}>
             <div style={{ position:'relative', width:200, height:200, display:'flex', alignItems:'center', justifyContent:'center' }}>
               <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible' }} viewBox="0 0 200 200">
-                {/* outer */}
-                <rect x="1" y="1" width="198" height="198" fill="rgba(26,53,232,0.03)" stroke={T.blue} strokeWidth="1.5"/>
-                {/* inner */}
-                <rect x="14" y="14" width="172" height="172" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.3"/>
-                {/* traces */}
+                <rect x="1" y="1" width="198" height="198" fill="rgba(107,131,255,0.05)" stroke={D.blue} strokeWidth="1.5"/>
+                <rect x="14" y="14" width="172" height="172" fill="none" stroke={D.blue} strokeWidth="0.5" strokeOpacity="0.3"/>
                 {[
                   'M 100 1 L 100 34',   'M 100 166 L 100 199',
                   'M 1 100 L 34 100',   'M 166 100 L 199 100',
@@ -1875,41 +1893,37 @@ function HuntScore() {
                   'M 100 34 L 100 60',  'M 100 140 L 100 166',
                   'M 34 100 L 60 100',  'M 140 100 L 166 100',
                 ].map((d, i) => (
-                  <path key={i} d={d} fill="none" stroke={T.blue} strokeWidth="1"
+                  <path key={i} d={d} fill="none" stroke={D.blue} strokeWidth="1"
                     strokeDasharray="6 4"
                     style={{ animation:`chipDash ${2 + i*0.25}s linear infinite`, animationDelay:`${i*0.15}s` }}/>
                 ))}
-                {/* corner pads */}
                 {[[14,14],[186,14],[14,186],[186,186]].map(([cx,cy],i) => (
                   <g key={i}>
-                    <rect x={cx-6} y={cy-6} width="12" height="12" fill="rgba(26,53,232,0.06)" stroke={T.blue} strokeWidth="1"
+                    <rect x={cx-6} y={cy-6} width="12" height="12" fill="rgba(107,131,255,0.10)" stroke={D.blue} strokeWidth="1"
                       style={{ animation:`chipGlow 2.2s ease-in-out infinite`, animationDelay:`${i*0.45}s` }}/>
                   </g>
                 ))}
-                {/* mid pads */}
                 {[[100,34],[100,166],[34,100],[166,100]].map(([cx,cy],i) => (
-                  <circle key={i} cx={cx} cy={cy} r="4" fill={T.blue}
+                  <circle key={i} cx={cx} cy={cy} r="4" fill={D.blue}
                     style={{ animation:`chipGlow 1.8s ease-in-out infinite`, animationDelay:`${i*0.3}s` }}/>
                 ))}
-                {/* pulse rings */}
-                <circle cx="100" cy="100" r="50" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.15" style={{ animation:'chipPulse 3s ease-in-out infinite' }}/>
-                <circle cx="100" cy="100" r="36" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.1" style={{ animation:'chipPulse 3s ease-in-out infinite 0.8s' }}/>
+                <circle cx="100" cy="100" r="50" fill="none" stroke={D.blue} strokeWidth="0.5" strokeOpacity="0.2" style={{ animation:'chipPulse 3s ease-in-out infinite' }}/>
+                <circle cx="100" cy="100" r="36" fill="none" stroke={D.blue} strokeWidth="0.5" strokeOpacity="0.15" style={{ animation:'chipPulse 3s ease-in-out infinite 0.8s' }}/>
               </svg>
-              {/* score */}
               <div style={{ position:'relative', zIndex:2, textAlign:'center', animation: boxIn ? 'scoreIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards' : 'none', opacity: boxIn ? 1 : 0 }}>
-                <div style={{ fontFamily:T.display, fontSize:64, fontWeight:600, color:T.blue, letterSpacing:'-0.05em', lineHeight:1 }}>91</div>
-                <div style={{ fontSize:9, color:T.blue, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginTop:4 }}>Hunt Score</div>
+                <div style={{ fontFamily:T.display, fontSize:64, fontWeight:600, color:D.blue, letterSpacing:'-0.05em', lineHeight:1 }}>91</div>
+                <div style={{ fontSize:9, color:D.blue, letterSpacing:'0.18em', textTransform:'uppercase', fontFamily:T.mono, marginTop:4 }}>Hunt Score</div>
               </div>
             </div>
           </div>
 
           {/* Active panel text — animates on change */}
           <div key={activePanel} className="hs-panel-enter" style={{ width:'100%', maxWidth:380 }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>{panel.kicker}</div>
-            <h2 style={{ fontFamily:T.display, fontSize:'clamp(24px,2.8vw,38px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 14px', lineHeight:1.05 }}>
-              {panel.title}<br/><em style={{ fontStyle:'italic', color:T.blue }}>{panel.titleBlue}</em>
+            <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:14 }}>{panel.kicker}</div>
+            <h2 style={{ fontFamily:T.display, fontSize:'clamp(24px,2.8vw,38px)', fontWeight:500, letterSpacing:'-0.025em', margin:'0 0 14px', lineHeight:1.05, color:D.ink }}>
+              {panel.title}<br/><em style={{ fontStyle:'italic', color:D.blue }}>{panel.titleBlue}</em>
             </h2>
-            <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 20px' }}>{panel.body}</p>
+            <p style={{ fontSize:14, color:D.ink2, lineHeight:1.7, fontFamily:T.mono, margin:'0 0 20px' }}>{panel.body}</p>
             <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
               {panel.tags.map((tag, i) => (
                 <span key={tag} className={i < 2 ? 'hs-tag-blue' : 'hs-tag-rule'}>{tag}</span>
@@ -1920,28 +1934,28 @@ function HuntScore() {
           {/* Progress indicator */}
           <div style={{ display:'flex', gap:8, alignItems:'center', marginTop:32 }}>
             {SCORE_PANELS.map((_, i) => (
-              <div key={i} style={{ width: i === activePanel ? 24 : 6, height:6, background: i === activePanel ? T.blue : T.rule, transition:'all 0.4s cubic-bezier(0.4,0,0.2,1)', borderRadius:1 }}/>
+              <div key={i} style={{ width: i === activePanel ? 24 : 6, height:6, background: i === activePanel ? D.blue : D.rule, transition:'all 0.4s cubic-bezier(0.4,0,0.2,1)', borderRadius:1 }}/>
             ))}
-            <span style={{ fontSize:10, color:T.ink2, fontFamily:T.mono, letterSpacing:'0.1em', marginLeft:4 }}>{String(activePanel+1).padStart(2,'0')} / 0{SCORE_PANELS.length}</span>
+            <span style={{ fontSize:10, color:D.ink2, fontFamily:T.mono, letterSpacing:'0.1em', marginLeft:4 }}>{String(activePanel+1).padStart(2,'0')} / 0{SCORE_PANELS.length}</span>
           </div>
         </div>
 
         {/* RIGHT: scrollable panels */}
         <div>
           {/* Panel 1 — what it is */}
-          <div ref={el => panelRefs.current[0] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${T.rule}` }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>What Hunt Score is</div>
-            <p style={{ fontSize:15, color:T.ink2, lineHeight:1.8, fontFamily:T.mono, margin:'0 0 28px', maxWidth:420 }}>
-              Hunt reads through GitHub activity, shipped projects, coding profiles, and real experience — not just what's listed, but whether the skills have actually been <span style={{ color:T.ink, fontWeight:500 }}>used and proven</span>.
+          <div ref={el => panelRefs.current[0] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${D.rule}` }}>
+            <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>What Hunt Score is</div>
+            <p style={{ fontSize:15, color:D.ink2, lineHeight:1.8, fontFamily:T.mono, margin:'0 0 28px', maxWidth:420 }}>
+              Hunt reads through GitHub activity, shipped projects, coding profiles, and real experience — not just what's listed, but whether the skills have actually been <span style={{ color:D.ink, fontWeight:500 }}>used and proven</span>.
             </p>
-            <div style={{ padding:'22px 24px', borderLeft:`3px solid ${T.blue}`, background:'rgba(26,53,232,0.03)', marginBottom:28 }}>
-              <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.1em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>It's never static</div>
-              <p style={{ fontSize:13, color:T.ink2, lineHeight:1.65, fontFamily:T.mono, margin:0 }}>Every shipped project, every verified skill, every post-hire rating feeds back in. It's a live reputation, not a one-time snapshot.</p>
+            <div style={{ padding:'22px 24px', borderLeft:`3px solid ${D.blue}`, background:D.blueTint, marginBottom:28 }}>
+              <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.1em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:8 }}>It's never static</div>
+              <p style={{ fontSize:13, color:D.ink2, lineHeight:1.65, fontFamily:T.mono, margin:0 }}>Every shipped project, every verified skill, every post-hire rating feeds back in. It's a live reputation, not a one-time snapshot.</p>
             </div>
             <div style={{ display:'flex', flexDirection:'column' }}>
               {['How Hunt Score is calculated','What signals we use and why','Can the score be gamed? (And why not)'].map((label, i) => (
                 <a key={i} href="#" className="hs-link">
-                  <span style={{ width:5, height:5, background:T.blue, borderRadius:'50%', flexShrink:0 }}/>
+                  <span style={{ width:5, height:5, background:D.blue, borderRadius:'50%', flexShrink:0 }}/>
                   {label}
                   <span style={{ marginLeft:'auto' }}>→</span>
                 </a>
@@ -1950,52 +1964,52 @@ function HuntScore() {
           </div>
 
           {/* Panel 2 — candidates */}
-          <div ref={el => panelRefs.current[1] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${T.rule}` }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>For candidates</div>
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:1, border:`1px solid ${T.rule}`, marginBottom:28 }}>
+          <div ref={el => panelRefs.current[1] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${D.rule}` }}>
+            <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>For candidates</div>
+            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:1, border:`1px solid ${D.rule}`, marginBottom:28 }}>
               {['GitHub activity','Shipped projects','Skill assessments','Post-hire ratings'].map((item, i) => (
-                <div key={i} style={{ padding:'20px', borderRight: i%2===0 ? `1px solid ${T.rule}` : 'none', borderBottom: i<2 ? `1px solid ${T.rule}` : 'none', background: i===0 ? 'rgba(26,53,232,0.04)' : 'transparent' }}>
-                  <div style={{ width:24, height:24, border:`1px solid ${T.blue}`, display:'flex', alignItems:'center', justifyContent:'center', marginBottom:10 }}>
-                    <div style={{ width:8, height:8, background:T.blue, borderRadius:'50%' }}/>
+                <div key={i} style={{ padding:'20px', borderRight: i%2===0 ? `1px solid ${D.rule}` : 'none', borderBottom: i<2 ? `1px solid ${D.rule}` : 'none', background: i===0 ? D.blueTint : 'transparent' }}>
+                  <div style={{ width:24, height:24, border:`1px solid ${D.blue}`, display:'flex', alignItems:'center', justifyContent:'center', marginBottom:10 }}>
+                    <div style={{ width:8, height:8, background:D.blue, borderRadius:'50%' }}/>
                   </div>
-                  <div style={{ fontSize:12, fontFamily:T.mono, fontWeight:500, color:T.ink }}>{item}</div>
+                  <div style={{ fontSize:12, fontFamily:T.mono, fontWeight:500, color:D.ink }}>{item}</div>
                 </div>
               ))}
             </div>
-            <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:0, maxWidth:400 }}>
+            <p style={{ fontSize:14, color:D.ink2, lineHeight:1.7, fontFamily:T.mono, margin:0, maxWidth:400 }}>
               The score builds itself — and grows with every project you add, every skill you prove, every good review you earn after hire.
             </p>
           </div>
 
           {/* Panel 3 — startups */}
-          <div ref={el => panelRefs.current[2] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${T.rule}` }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>For startups</div>
-            <div style={{ border:`1px solid ${T.rule}`, padding:'24px', marginBottom:28 }}>
-              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16, paddingBottom:16, borderBottom:`1px solid ${T.rule}` }}>
-                <div style={{ fontFamily:T.mono, fontSize:12, color:T.ink2 }}>Priya Sharma · VJTI Mumbai</div>
-                <div style={{ fontFamily:T.display, fontSize:22, fontWeight:600, color:T.blue, letterSpacing:'-0.03em' }}>91%</div>
+          <div ref={el => panelRefs.current[2] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px', borderBottom:`1px solid ${D.rule}` }}>
+            <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>For startups</div>
+            <div style={{ border:`1px solid ${D.rule}`, padding:'24px', marginBottom:28 }}>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16, paddingBottom:16, borderBottom:`1px solid ${D.rule}` }}>
+                <div style={{ fontFamily:T.mono, fontSize:12, color:D.ink2 }}>Priya Sharma · VJTI Mumbai</div>
+                <div style={{ fontFamily:T.display, fontSize:22, fontWeight:600, color:D.blue, letterSpacing:'-0.03em' }}>91%</div>
               </div>
               {['Node.js','PostgreSQL','REST APIs','Git'].map(s => (
-                <div key={s} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'8px 0', borderBottom:`1px solid ${T.rule}` }}>
-                  <span style={{ fontSize:12, fontFamily:T.mono, color:T.ink2 }}>{s}</span>
-                  <div style={{ display:'flex', gap:3 }}>{[1,2,3,4].map(d => <div key={d} style={{ width:10, height:10, background: d<=3 ? T.blue : T.rule }}/>)}</div>
+                <div key={s} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'8px 0', borderBottom:`1px solid ${D.rule}` }}>
+                  <span style={{ fontSize:12, fontFamily:T.mono, color:D.ink2 }}>{s}</span>
+                  <div style={{ display:'flex', gap:3 }}>{[1,2,3,4].map(d => <div key={d} style={{ width:10, height:10, background: d<=3 ? D.blue : D.rule }}/>)}</div>
                 </div>
               ))}
-              <div style={{ marginTop:14, fontSize:11, color:T.blue, fontFamily:T.mono, letterSpacing:'0.08em', textTransform:'uppercase' }}>Verified output · No resume</div>
+              <div style={{ marginTop:14, fontSize:11, color:D.blue, fontFamily:T.mono, letterSpacing:'0.08em', textTransform:'uppercase' }}>Verified output · No resume</div>
             </div>
-            <p style={{ fontSize:14, color:T.ink2, lineHeight:1.7, fontFamily:T.mono, margin:0, maxWidth:400 }}>
+            <p style={{ fontSize:14, color:D.ink2, lineHeight:1.7, fontFamily:T.mono, margin:0, maxWidth:400 }}>
               No resume parsing, no guesswork — a verified signal you can shortlist from in seconds, not days.
             </p>
           </div>
 
           {/* Panel 4 — beyond number */}
           <div ref={el => panelRefs.current[3] = el} style={{ minHeight:'100vh', display:'flex', flexDirection:'column', justifyContent:'center', padding:'60px 44px' }}>
-            <div style={{ fontSize:10, color:T.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>Beyond the number</div>
-            <blockquote style={{ fontFamily:T.display, fontSize:'clamp(18px,2.5vw,26px)', fontWeight:500, letterSpacing:'-0.015em', color:T.ink, lineHeight:1.35, margin:'0 0 24px', borderLeft:`3px solid ${T.blue}`, paddingLeft:22, fontStyle:'italic' }}>
+            <div style={{ fontSize:10, color:D.blue, letterSpacing:'0.12em', textTransform:'uppercase', fontFamily:T.mono, marginBottom:24 }}>Beyond the number</div>
+            <blockquote style={{ fontFamily:T.display, fontSize:'clamp(18px,2.5vw,26px)', fontWeight:500, letterSpacing:'-0.015em', color:D.ink, lineHeight:1.35, margin:'0 0 24px', borderLeft:`3px solid ${D.blue}`, paddingLeft:22, fontStyle:'italic' }}>
               "Hiring isn't just about what someone can do — it's about why they're doing it."
             </blockquote>
-            <p style={{ fontSize:14, color:T.ink2, lineHeight:1.75, fontFamily:T.mono, margin:'0 0 28px', maxWidth:420 }}>
-              Every Hunt profile has a section for the person's <span style={{ color:T.ink, fontWeight:500 }}>why</span> — what drives them, what they're building toward. That context is part of what startups see, and part of what makes candidates readable as people.
+            <p style={{ fontSize:14, color:D.ink2, lineHeight:1.75, fontFamily:T.mono, margin:'0 0 28px', maxWidth:420 }}>
+              Every Hunt profile has a section for the person's <span style={{ color:D.ink, fontWeight:500 }}>why</span> — what drives them, what they're building toward. That context is part of what startups see, and part of what makes candidates readable as people.
             </p>
             <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
               {['Mindset visible','Two-way ratings','Live reputation','Never static'].map(tag => (
@@ -2008,7 +2022,6 @@ function HuntScore() {
     </section>
   );
 }
-
 // ─── WHY HUNT ─────────────────────────────────────────────────────────────────
 const WHY_OLD = [
   { t:'The resume', d:'A one-page fiction, graded in six seconds.' },
