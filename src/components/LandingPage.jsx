@@ -969,10 +969,7 @@ function HowItWorks({ mode }) {
         <div
           style={{
           height:FIXED_PANEL_HEIGHT, display:'flex', alignItems:'center', justifyContent:'center', padding:'40px', overflow:'hidden',
-          backgroundColor:'rgba(0,82,255,0.03)',
-          backgroundImage:'radial-gradient(circle, rgba(26,53,232,0.30) 1.1px, transparent 1.4px), linear-gradient(135deg, rgba(157,183,255,0.14) 0%, rgba(26,53,232,0.02) 60%, transparent 100%)',
-          backgroundSize:'10px 10px, 100% 100%',
-          backgroundPosition:'0 0, 0 0',
+          background:'radial-gradient(120% 90% at 30% 20%, rgba(190,205,255,0.9) 0%, rgba(157,183,255,0.55) 30%, rgba(214,222,250,0.35) 55%, rgba(242,240,232,0) 78%), radial-gradient(100% 80% at 80% 85%, rgba(26,53,232,0.22) 0%, rgba(157,183,255,0.12) 40%, transparent 75%), #F2F0E8',
         }}
           onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <div key={animKey} className="how-panel-enter" style={{ width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center' }}>
