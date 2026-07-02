@@ -976,6 +976,7 @@ function HowItWorks({ mode }) {
         </div>
  
         {/* RIGHT: fixed-size visual panel — height never changes between steps */}
+        {/* RIGHT: fixed-size visual panel — height never changes between steps */}
         <div
           style={{ height:FIXED_PANEL_HEIGHT, width:'100%', position:'relative', display:'flex', alignItems:'center', justifyContent:'center', padding:'40px', overflow:'hidden', background:'#F2F0E8', boxSizing:'border-box' }}
           onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
@@ -1010,6 +1011,10 @@ function HowItWorks({ mode }) {
             )}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
     </section>
   );
 }
