@@ -312,43 +312,43 @@ function Stats({ mode }) {
       style={{
         position:'relative',
         paddingTop:56, paddingBottom:56,
-        borderBottom:`1px solid rgba(10,20,90,0.14)`,
+        borderBottom:`1px solid rgba(10,10,15,0.10)`,
         overflow:'hidden',
-        // washed blue gradient — anchored to your T.blue (#1A35E8)
-        background:'linear-gradient(165deg, #EEF2FF 0%, #DEE7FF 32%, #CCDBFF 62%, #BDCFFF 100%)',
+        // very light, washed blue gradient
+        background:'linear-gradient(165deg, #FBFCFF 0%, #F5F7FF 35%, #EFF2FF 68%, #EAEEFF 100%)',
       }}
     >
-      {/* soft top-left glow, like light hitting the gradient */}
+      {/* soft white glow top-left */}
       <div style={{
         position:'absolute', top:'-60%', left:'8%', width:'55%', height:'180%',
-        background:'radial-gradient(circle, rgba(255,255,255,0.65) 0%, transparent 62%)',
+        background:'radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 62%)',
         pointerEvents:'none',
       }}/>
-      {/* deeper blue bloom bottom-right for depth */}
+      {/* barely-there blue bloom bottom-right for depth */}
       <div style={{
         position:'absolute', bottom:'-70%', right:'6%', width:'50%', height:'170%',
-        background:'radial-gradient(circle, rgba(26,53,232,0.22) 0%, transparent 65%)',
+        background:'radial-gradient(circle, rgba(26,53,232,0.06) 0%, transparent 65%)',
         pointerEvents:'none',
       }}/>
       {/* fine grain so the gradient doesn't band or look flat */}
-      <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', opacity:0.5, mixBlendMode:'multiply', pointerEvents:'none' }}>
+      <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', opacity:0.35, mixBlendMode:'multiply', pointerEvents:'none' }}>
         <filter id="statsGrain">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
-          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.16  0 0 0 0 0.55  0 0 0 0.04 0"/>
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.16  0 0 0 0 0.55  0 0 0 0.025 0"/>
         </filter>
         <rect width="100%" height="100%" filter="url(#statsGrain)"/>
       </svg>
 
       <div className="hunt-stagger" style={{ position:'relative', zIndex:1, display:'grid', gridTemplateColumns:'repeat(4,1fr)' }}>
         {items.map((s, i) => (
-          <div key={i} className="hunt-reveal" style={{ textAlign:'center', padding:'0 20px', borderRight: i < 3 ? `1px solid rgba(10,20,90,0.12)` : 'none' }}>
+          <div key={i} className="hunt-reveal" style={{ textAlign:'center', padding:'0 20px', borderRight: i < 3 ? `1px solid rgba(10,10,15,0.10)` : 'none' }}>
             <div style={{
               fontFamily:T.display, fontSize:'clamp(48px,5.5vw,80px)', fontWeight:500,
-              letterSpacing:'-0.04em', lineHeight:1, color:'#0A1250', marginBottom:10,
+              letterSpacing:'-0.04em', lineHeight:1, color:T.ink, marginBottom:10,
             }}>
-              {s.n}<span style={{ fontSize:'0.45em', color:T.blue, letterSpacing:'-0.02em' }}>{s.unit}</span>
+              {s.n}<span style={{ fontSize:'0.45em', color:T.ink, letterSpacing:'-0.02em' }}>{s.unit}</span>
             </div>
-            <div style={{ fontSize:11, color:'rgba(10,18,70,0.6)', fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', lineHeight:1.4 }}>
+            <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', lineHeight:1.4 }}>
               {s.label}
             </div>
           </div>
@@ -357,7 +357,6 @@ function Stats({ mode }) {
     </div>
   );
 }
-
 // ─── PROBLEM ──────────────────────────────────────────────────────────────────
 // Minimal SVG icon components — no emoji, clean geometric
 const ProblemIcons = {
