@@ -2041,17 +2041,12 @@ function WhyHunt({ mode }) {
         const focus = 1 - norm;                 // 1 = dead center, 0 = far away
         const scale = 0.94 + focus * 0.12;       // 0.94 → 1.06
         const opacity = 0.36 + focus * 0.64;     // 0.36 → 1.0
-        const blur = (1 - focus) * 2.2;          // 2.2px → 0px
+        const blur = (1 - focus) * 1.6;          // 2.2px → 0px
 
         [leftEl, rightEl].forEach(el => {
           el.style.transform = `scale(${scale})`;
           el.style.opacity = opacity;
           el.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
-          const bar = el.querySelector('.why-accent-bar');
-          if (bar) {
-            bar.style.transform = `scaleY(${focus})`;
-            bar.style.opacity = focus;
-          }
         });
       }
       rafRef.current = null;
@@ -2073,7 +2068,6 @@ function WhyHunt({ mode }) {
 
   const Row = ({ n, t, d, bad }) => (
     <div style={{ position:'relative', display:'grid', gridTemplateColumns:'30px 1fr', gap:14, padding:'14px 0' }}>
-      <div className="why-accent-bar" style={{ position:'absolute', left:-2, top:10, bottom:10, width:2, background:T.blue, borderRadius:2, transform:'scaleY(0)', opacity:0, transformOrigin:'center' }}/>
       <div style={{ fontSize:10, color: bad ? T.ink2 : T.blue, fontFamily:T.mono, paddingTop:3 }}>{String(n).padStart(2,'0')}</div>
       <div>
         <div style={{ fontFamily:T.display, fontSize:16, fontWeight:500, letterSpacing:'-0.01em', textDecoration: bad ? 'line-through' : 'none', textDecorationColor: T.blue, textDecorationThickness:2 }}>{t}</div>
@@ -2099,9 +2093,6 @@ function WhyHunt({ mode }) {
           transform-origin: center center;
           transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease-out, filter 0.2s ease-out;
           will-change: transform, opacity, filter;
-        }
-        .why-accent-bar {
-          transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease-out;
         }
       `}</style>
       <div style={css.sectionHead}><span>Why HUNT</span><span>Two Ways to Hire. Pick One.</span></div>
