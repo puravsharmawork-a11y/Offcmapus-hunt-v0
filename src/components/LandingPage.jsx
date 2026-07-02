@@ -393,7 +393,7 @@ function problemPanelMotion(motion) {
   if (motion.type === 'timer') {
     return (
       <div className="problem-motion problem-motion-timer" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 3px 10px rgba(10,10,15,0.13)) drop-shadow(0 1px 2px rgba(10,10,15,0.08))' }}>
+        <svg viewBox="0 0 120 120" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter:'drop-shadow(0 4px 12px rgba(10,10,15,0.12))' }}>
           <circle cx="60" cy="64" r="44" fill="white" stroke="rgba(10,10,15,0.10)" strokeWidth="1.5"/>
           <circle cx="60" cy="64" r="44" stroke="rgba(10,10,15,0.14)" strokeWidth="1.5" strokeDasharray="276.5" strokeDashoffset="276.5" strokeLinecap="round" transform="rotate(-90 60 64)" style={{ animation:'timerSweep 8s linear infinite' }}/>
           {Array.from({length:12},(_,k)=>{
@@ -418,7 +418,7 @@ function problemPanelMotion(motion) {
     return (
       <div className="problem-motion problem-motion-typing" aria-hidden="true">
         <svg width="92" height="72" viewBox="0 0 92 72" xmlns="http://www.w3.org/2000/svg"
-          style={{ filter:'drop-shadow(0 3px 10px rgba(10,10,15,0.13)) drop-shadow(0 1px 2px rgba(10,10,15,0.08))' }}>
+          style={{ filter:'drop-shadow(0 4px 12px rgba(10,10,15,0.12))' }}>
           <defs>
             <linearGradient id="bubbleGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#FFFFFF"/>
@@ -764,6 +764,7 @@ function Problem({ mode }) {
             position: absolute !important;
             top: 30px; right: 30px; left: auto; bottom: auto;
             z-index: 0; pointer-events: none;
+            overflow: visible;
             display: flex; flex-direction: column; align-items: center; gap: 4px;
             animation: typingCycle 4.5s ease-in-out infinite;
           }
@@ -774,6 +775,7 @@ function Problem({ mode }) {
             left: auto;
             bottom: auto;
             z-index: 0;
+            overflow: visible;
             display: flex;
             flex-direction: column;
             align-items: center;
