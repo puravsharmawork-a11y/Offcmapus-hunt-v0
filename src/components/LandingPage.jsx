@@ -305,39 +305,58 @@ function Stats({ mode }) {
        { n:'48',  unit:'h',    label:'Shortlist turnaround' },
        { n:'₹0',  unit:'',     label:'During early access' },
        { n:'0',   unit:'',     label:'Resumes you need to read' }];
+
   return (
-    <div className="hunt-section-enter" style={{ paddingTop:40, paddingBottom:40, borderBottom:`1px solid ${T.rule}` }}>
-      <div className="hunt-stagger" style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)' }}>
+    <div
+      className="hunt-section-enter"
+      style={{
+        position:'relative',
+        paddingTop:56, paddingBottom:56,
+        borderBottom:`1px solid rgba(10,20,90,0.14)`,
+        overflow:'hidden',
+        // washed blue gradient — anchored to your T.blue (#1A35E8)
+        background:'linear-gradient(165deg, #EEF2FF 0%, #DEE7FF 32%, #CCDBFF 62%, #BDCFFF 100%)',
+      }}
+    >
+      {/* soft top-left glow, like light hitting the gradient */}
+      <div style={{
+        position:'absolute', top:'-60%', left:'8%', width:'55%', height:'180%',
+        background:'radial-gradient(circle, rgba(255,255,255,0.65) 0%, transparent 62%)',
+        pointerEvents:'none',
+      }}/>
+      {/* deeper blue bloom bottom-right for depth */}
+      <div style={{
+        position:'absolute', bottom:'-70%', right:'6%', width:'50%', height:'170%',
+        background:'radial-gradient(circle, rgba(26,53,232,0.22) 0%, transparent 65%)',
+        pointerEvents:'none',
+      }}/>
+      {/* fine grain so the gradient doesn't band or look flat */}
+      <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', opacity:0.5, mixBlendMode:'multiply', pointerEvents:'none' }}>
+        <filter id="statsGrain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.16  0 0 0 0 0.55  0 0 0 0.04 0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#statsGrain)"/>
+      </svg>
+
+      <div className="hunt-stagger" style={{ position:'relative', zIndex:1, display:'grid', gridTemplateColumns:'repeat(4,1fr)' }}>
         {items.map((s, i) => (
-          <div key={i} className="hunt-reveal" style={{ textAlign:'center', padding:'0 20px', borderRight: i < 3 ? `1px solid ${T.rule}` : 'none' }}>
-            <div style={{ fontFamily:T.display, fontSize:'clamp(48px,5.5vw,80px)', fontWeight:500, letterSpacing:'-0.04em', lineHeight:1, color:T.ink, marginBottom:10 }}>
+          <div key={i} className="hunt-reveal" style={{ textAlign:'center', padding:'0 20px', borderRight: i < 3 ? `1px solid rgba(10,20,90,0.12)` : 'none' }}>
+            <div style={{
+              fontFamily:T.display, fontSize:'clamp(48px,5.5vw,80px)', fontWeight:500,
+              letterSpacing:'-0.04em', lineHeight:1, color:'#0A1250', marginBottom:10,
+            }}>
               {s.n}<span style={{ fontSize:'0.45em', color:T.blue, letterSpacing:'-0.02em' }}>{s.unit}</span>
             </div>
-            <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', lineHeight:1.4 }}>{s.label}</div>
+            <div style={{ fontSize:11, color:'rgba(10,18,70,0.6)', fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', lineHeight:1.4 }}>
+              {s.label}
+            </div>
           </div>
         ))}
       </div>
     </div>
   );
 }
-
-// ─── PROBLEM ──────────────────────────────────────────────────────────────────
-// Minimal SVG icon components — no emoji, clean geometric
-const ProblemIcons = {
-  Resume: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="5" y1="5" x2="13" y2="5" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="currentColor" strokeWidth="1"/><line x1="5" y1="11" x2="9" y2="11" stroke="currentColor" strokeWidth="1"/></svg>,
-  Clock:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><polyline points="9,5 9,9 12,11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Lock:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="9" rx="1" stroke="currentColor" strokeWidth="1.2"/><path d="M6 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/></svg>,
-  Cross:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.2"/><line x1="6" y1="6" x2="12" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="6" x2="6" y2="12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Chart:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="10" width="3" height="6" stroke="currentColor" strokeWidth="1.2"/><rect x="7.5" y="6" width="3" height="10" stroke="currentColor" strokeWidth="1.2"/><rect x="13" y="3" width="3" height="13" stroke="currentColor" strokeWidth="1.2"/></svg>,
-  Mail:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><polyline points="2,4 9,10 16,4" stroke="currentColor" strokeWidth="1.2"/></svg>,
-  Stack:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="8" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/><rect x="2" y="13" width="14" height="3" rx="0.5" stroke="currentColor" strokeWidth="1.2"/></svg>,
-  Search: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="1.2"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Cal:    () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="13" rx="1" stroke="currentColor" strokeWidth="1.2"/><line x1="2" y1="7" x2="16" y2="7" stroke="currentColor" strokeWidth="1"/><line x1="6" y1="1" x2="6" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="12" y1="1" x2="12" y2="5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Repeat: () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9a6 6 0 0 1 6-6h4l-2-2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><path d="M15 9a6 6 0 0 1-6 6H5l2 2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-  Cash:   () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="5" width="16" height="10" rx="1" stroke="currentColor" strokeWidth="1.2"/><circle cx="9" cy="10" r="2.5" stroke="currentColor" strokeWidth="1"/><line x1="4" y1="10" x2="4" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><line x1="14" y1="10" x2="14" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>,
-  Shrug:  () => <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M4 14c0-3 2-5 5-5s5 2 5 5" stroke="currentColor" strokeWidth="1.2"/><line x1="1" y1="9" x2="4" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/><line x1="17" y1="9" x2="14" y2="11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>,
-};
-
 // ─── PROBLEM PANEL 4 ANIMATIONS (top-level so hooks work) ───────────────────
 const PROFILE_CARDS = [
   { name:'Aditi Rao',     role:'Frontend Engineer'  },
