@@ -1015,9 +1015,6 @@ function HowItWorks({ mode }) {
     </section>
   );
 }
-    </section>
-  );
-}
 
 // ─── INTERACTIVE STUDENT DEMO ────────────────────────────────────────────────
 const DEMO_JOBS = [
