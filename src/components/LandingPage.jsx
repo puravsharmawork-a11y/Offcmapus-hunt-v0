@@ -311,7 +311,7 @@ function Stats({ mode }) {
         {items.map((s, i) => (
           <div key={i} className="hunt-reveal" style={{ textAlign:'center', padding:'0 20px', borderRight: i < 3 ? `1px solid ${T.rule}` : 'none' }}>
             <div style={{ fontFamily:T.display, fontSize:'clamp(48px,5.5vw,80px)', fontWeight:500, letterSpacing:'-0.04em', lineHeight:1, color:T.ink, marginBottom:10 }}>
-              {s.n}<span style={{ fontSize:'0.45em', color:T.blue, letterSpacing:'-0.02em' }}>{s.unit}</span>
+              {s.n}<span style={{ fontSize:'0.45em', color:T.ink2, letterSpacing:'-0.02em' }}>{s.unit}</span>
             </div>
             <div style={{ fontSize:11, color:T.ink2, fontFamily:T.mono, textTransform:'uppercase', letterSpacing:'0.1em', lineHeight:1.4 }}>{s.label}</div>
           </div>
@@ -589,7 +589,6 @@ function Problem({ mode }) {
         @keyframes chipFloat1 { 0%,100%{transform:translateY(-5px)} 50%{transform:translateY(7px)} }
         @keyframes chipFloat2 { 0%,100%{transform:translateY(-3px)} 50%{transform:translateY(9px)} }
         @keyframes chipFloat3 { 0%,100%{transform:translateY(5px)} 50%{transform:translateY(-7px)} }
-        @keyframes lineFloat  { 0%,100%{opacity:0.06} 50%{opacity:0.14} }
         @keyframes problemPanelIn { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:translateY(0)} }
         @keyframes problemPanelScan { 0%{transform:translateX(-130%) skewX(-12deg);opacity:0} 35%{opacity:1} 100%{transform:translateX(170%) skewX(-12deg);opacity:0} }
         @keyframes problemChipIn { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
@@ -707,16 +706,6 @@ function Problem({ mode }) {
         @media(max-width:900px){ .problem-box-layout{grid-template-columns:1fr!important} .problem-box-card{grid-column:auto!important;grid-row:auto!important;min-height:260px!important;border-right:none!important;border-bottom:1px solid ${T.rule}!important} }
       `}</style>
       <div style={{ position:'relative', padding:'64px 28px 56px', minHeight:340, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', overflow:'hidden' }}>
-
-        {/* Background decorative lines */}
-        <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none' }} preserveAspectRatio="none">
-          <line x1="20%" y1="0" x2="35%" y2="100%" stroke={T.blue} strokeWidth="0.5" style={{ animation:'lineFloat 4s ease-in-out infinite' }}/>
-          <line x1="80%" y1="0" x2="65%" y2="100%" stroke={T.blue} strokeWidth="0.5" style={{ animation:'lineFloat 4s ease-in-out infinite 1s' }}/>
-          <line x1="50%" y1="0" x2="50%" y2="100%" stroke={T.rule} strokeWidth="1" strokeDasharray="4 8" style={{ animation:'lineFloat 6s ease-in-out infinite 0.5s' }}/>
-          <circle cx="50%" cy="50%" r="200" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.08"/>
-          <circle cx="50%" cy="50%" r="300" fill="none" stroke={T.blue} strokeWidth="0.5" strokeOpacity="0.05"/>
-        </svg>
-
 
         {/* Centre content */}
         <div className="hunt-reveal" style={{ position:'relative', zIndex:1, maxWidth:680, margin:'0 auto' }}>
