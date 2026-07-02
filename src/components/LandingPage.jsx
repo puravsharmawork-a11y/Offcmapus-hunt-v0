@@ -582,8 +582,8 @@ function Problem({ mode }) {
       ];
 
   return (
-    <section style={{ borderBottom:`1px solid ${T.rule}`, background:T.paper2 }}>
-      <div style={{ ...css.sectionHead, background:T.paper2 }}><span>The Problem</span><span>Sheet 02 / 05</span></div>
+    <section style={{ borderBottom:`1px solid ${T.rule}` }}>
+      <div style={css.sectionHead}><span>The Problem</span><span>Sheet 02 / 05</span></div>
       <style>{`
         @keyframes chipFloat0 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-10px)} }
         @keyframes chipFloat1 { 0%,100%{transform:translateY(-5px)} 50%{transform:translateY(7px)} }
