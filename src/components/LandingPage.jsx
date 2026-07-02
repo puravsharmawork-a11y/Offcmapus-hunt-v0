@@ -243,7 +243,7 @@ function Hero({ mode, onSignIn, onPreBook, onFounder }) {
       </h1>
       <p style={{ fontSize:20, lineHeight:1.7, color:T.ink2, maxWidth:'min(820px,88vw)', margin:'0 auto 14px', fontFamily:T.mono }}>
         {isStudent ? (
-          <><span style={{ background:T.hl, padding:'0 3px', color:T.lightBlue }}>Get hired on what you can actually build</span>{' — not the resume, not the college, not the LinkedIn theatre. You ship proof. Companies read output. The '}<span style={{ background:T.hl, padding:'0 3px', color:T.lightBlue }}>paperwork gets skipped.</span></>
+          <><span style={{ background:T.lightBlue, padding:'0 3px', color:T.ink }}>Get hired on what you can actually build</span>{' — not the resume, not the college, not the LinkedIn theatre. You ship proof. Companies read output. The '}<span style={{ background:T.lightBlue, padding:'0 3px', color:T.ink }}>paperwork gets skipped.</span></>
         ) : (
           <><span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>Stop reviewing 400 applications to hire one candidate.</span>{' HUNT lets startups '}<span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>hire</span>{' skilled candidates '}<span style={{ background:T.hl, padding:'0 3px', color:T.ink }}>without touching a resume</span>{' — you get a shortlist of 6, ranked by skill, ready to review in 48 hours.'}</>
         )}
